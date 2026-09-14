@@ -1,0 +1,1345 @@
+{
+  "0": {
+    "name": {
+      "nl": "Lavendel",
+      "en": "Lavender",
+      "fr": "Lavande",
+      "de": "Lavendel"
+    },
+    "values": {
+      "note": {
+        "nl": "Droogtebestendig; goed voor bijen",
+        "en": "Drought tolerant; good for bees",
+        "fr": "Résiste à la sécheresse ; favorable aux abeilles",
+        "de": "Trockenheitsverträglich; gut für Bienen"
+      }
+    },
+    "sourceName": "Lavendel"
+  },
+  "1": {
+    "name": {
+      "nl": "Salvia nemorosa",
+      "en": "Salvia nemorosa",
+      "fr": "Salvia nemorosa",
+      "de": "Salvia nemorosa"
+    },
+    "values": {
+      "note": {
+        "nl": "Lange bloei; goed voor bestuivers",
+        "en": "Long flowering period; good for pollinators",
+        "fr": "Longue floraison ; favorable aux pollinisateurs",
+        "de": "Lange Blütezeit; gut für Bestäuber"
+      }
+    },
+    "sourceName": "Salvia nemorosa"
+  },
+  "2": {
+    "name": {
+      "nl": "Sierui (Allium)",
+      "en": "Ornamental onion (Allium)",
+      "fr": "Ail d’ornement (Allium)",
+      "de": "Zierlauch (Allium)"
+    },
+    "values": {
+      "note": {
+        "nl": "Plant bollen in het najaar",
+        "en": "Plant bulbs in autumn",
+        "fr": "Planter les bulbes en automne",
+        "de": "Zwiebeln im Herbst pflanzen"
+      }
+    },
+    "sourceName": "Sierui (Allium)"
+  },
+  "3": {
+    "name": {
+      "nl": "Sedum",
+      "en": "Stonecrop (Sedum)",
+      "fr": "Orpin (Sedum)",
+      "de": "Fetthenne (Sedum)"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterk en droogtetolerant",
+        "en": "Hardy and drought tolerant",
+        "fr": "Robuste et résistante à la sécheresse",
+        "de": "Robust und trockenheitsverträglich"
+      }
+    },
+    "sourceName": "Sedum"
+  },
+  "4": {
+    "name": {
+      "nl": "Tijm",
+      "en": "Thyme",
+      "fr": "Thym",
+      "de": "Thymian"
+    },
+    "values": {
+      "note": {
+        "nl": "Eetbaar en geschikt voor pot",
+        "en": "Edible and suitable for pots",
+        "fr": "Comestible et adapté aux pots",
+        "de": "Essbar und für Töpfe geeignet"
+      }
+    },
+    "sourceName": "Tijm"
+  },
+  "5": {
+    "name": {
+      "nl": "Rozemarijn",
+      "en": "Rosemary",
+      "fr": "Romarin",
+      "de": "Rosmarin"
+    },
+    "values": {
+      "note": {
+        "nl": "In koude streken beschut overwinteren",
+        "en": "Overwinter in a sheltered place in cold regions",
+        "fr": "Hiverner à l’abri dans les régions froides",
+        "de": "In kalten Regionen geschützt überwintern"
+      }
+    },
+    "sourceName": "Rozemarijn"
+  },
+  "6": {
+    "name": {
+      "nl": "Oregano",
+      "en": "Oregano",
+      "fr": "Origan",
+      "de": "Oregano"
+    },
+    "values": {
+      "note": {
+        "nl": "Eetbaar; zonnige plek",
+        "en": "Edible; sunny position",
+        "fr": "Comestible ; emplacement ensoleillé",
+        "de": "Essbar; sonniger Standort"
+      }
+    },
+    "sourceName": "Oregano"
+  },
+  "7": {
+    "name": {
+      "nl": "Aardbei",
+      "en": "Strawberry",
+      "fr": "Fraisier",
+      "de": "Erdbeere"
+    },
+    "values": {
+      "note": {
+        "nl": "Ook goed in bakken",
+        "en": "Also suitable for containers",
+        "fr": "Convient aussi aux bacs",
+        "de": "Auch für Kübel geeignet"
+      }
+    },
+    "sourceName": "Aardbei"
+  },
+  "8": {
+    "name": {
+      "nl": "Tomaat",
+      "en": "Tomato",
+      "fr": "Tomate",
+      "de": "Tomate"
+    },
+    "values": {
+      "note": {
+        "nl": "Warmte en regelmatige watergift nodig",
+        "en": "Needs warmth and regular watering",
+        "fr": "Nécessite de la chaleur et un arrosage régulier",
+        "de": "Benötigt Wärme und regelmäßige Wassergaben"
+      }
+    },
+    "sourceName": "Tomaat"
+  },
+  "9": {
+    "name": {
+      "nl": "Paprika",
+      "en": "Sweet pepper",
+      "fr": "Poivron",
+      "de": "Paprika"
+    },
+    "values": {
+      "note": {
+        "nl": "Veel zon en warmte",
+        "en": "Needs plenty of sun and warmth",
+        "fr": "Beaucoup de soleil et de chaleur",
+        "de": "Viel Sonne und Wärme"
+      }
+    },
+    "sourceName": "Paprika"
+  },
+  "10": {
+    "name": {
+      "nl": "Courgette",
+      "en": "Courgette",
+      "fr": "Courgette",
+      "de": "Zucchini"
+    },
+    "values": {
+      "note": {
+        "nl": "Veel ruimte nodig",
+        "en": "Needs plenty of space",
+        "fr": "Nécessite beaucoup d’espace",
+        "de": "Benötigt viel Platz"
+      }
+    },
+    "sourceName": "Courgette"
+  },
+  "11": {
+    "name": {
+      "nl": "Bieslook",
+      "en": "Chives",
+      "fr": "Ciboulette",
+      "de": "Schnittlauch"
+    },
+    "values": {
+      "note": {
+        "nl": "Makkelijk en eetbaar",
+        "en": "Easy to grow and edible",
+        "fr": "Facile à cultiver et comestible",
+        "de": "Pflegeleicht und essbar"
+      }
+    },
+    "sourceName": "Bieslook"
+  },
+  "12": {
+    "name": {
+      "nl": "Munt",
+      "en": "Mint",
+      "fr": "Menthe",
+      "de": "Minze"
+    },
+    "values": {
+      "note": {
+        "nl": "Liever in pot wegens woekeren",
+        "en": "Preferably grown in a pot because it spreads vigorously",
+        "fr": "De préférence en pot car elle se propage rapidement",
+        "de": "Wegen starker Ausbreitung besser im Topf"
+      }
+    },
+    "sourceName": "Munt"
+  },
+  "13": {
+    "name": {
+      "nl": "Peterselie",
+      "en": "Parsley",
+      "fr": "Persil",
+      "de": "Petersilie"
+    },
+    "values": {
+      "note": {
+        "nl": "Geschikt voor halfschaduw",
+        "en": "Suitable for partial shade",
+        "fr": "Convient à la mi-ombre",
+        "de": "Für Halbschatten geeignet"
+      }
+    },
+    "sourceName": "Peterselie"
+  },
+  "14": {
+    "name": {
+      "nl": "Hosta",
+      "en": "Hosta",
+      "fr": "Hosta",
+      "de": "Funkie (Hosta)"
+    },
+    "values": {
+      "note": {
+        "nl": "Liever geen felle middagzon",
+        "en": "Avoid strong midday sun",
+        "fr": "Éviter le soleil intense de midi",
+        "de": "Starke Mittagssonne vermeiden"
+      }
+    },
+    "sourceName": "Hosta"
+  },
+  "15": {
+    "name": {
+      "nl": "Varens",
+      "en": "Ferns",
+      "fr": "Fougères",
+      "de": "Farne"
+    },
+    "values": {
+      "note": {
+        "nl": "Voor schaduw en vochtige plekken",
+        "en": "For shady, moist locations",
+        "fr": "Pour les endroits ombragés et humides",
+        "de": "Für schattige, feuchte Standorte"
+      }
+    },
+    "sourceName": "Varens"
+  },
+  "16": {
+    "name": {
+      "nl": "Astilbe",
+      "en": "Astilbe",
+      "fr": "Astilbe",
+      "de": "Prachtspiere (Astilbe)"
+    },
+    "values": {
+      "note": {
+        "nl": "Bloeit mooi in halfschaduw",
+        "en": "Flowers well in partial shade",
+        "fr": "Belle floraison à la mi-ombre",
+        "de": "Blüht schön im Halbschatten"
+      }
+    },
+    "sourceName": "Astilbe"
+  },
+  "17": {
+    "name": {
+      "nl": "Heuchera",
+      "en": "Coral bells (Heuchera)",
+      "fr": "Heuchère",
+      "de": "Purpurglöckchen (Heuchera)"
+    },
+    "values": {
+      "note": {
+        "nl": "Mooi blad; geschikt voor pot",
+        "en": "Attractive foliage; suitable for pots",
+        "fr": "Beau feuillage ; convient aux pots",
+        "de": "Attraktives Laub; für Töpfe geeignet"
+      }
+    },
+    "sourceName": "Heuchera"
+  },
+  "18": {
+    "name": {
+      "nl": "Hortensia",
+      "en": "Hydrangea",
+      "fr": "Hortensia",
+      "de": "Hortensie"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Niet te droog laten worden",
+        "en": "Do not allow to dry out too much",
+        "fr": "Ne pas laisser trop sécher",
+        "de": "Nicht zu stark austrocknen lassen"
+      }
+    },
+    "sourceName": "Hortensia"
+  },
+  "19": {
+    "name": {
+      "nl": "Buxus",
+      "en": "Boxwood",
+      "fr": "Buis",
+      "de": "Buchsbaum"
+    },
+    "values": {
+      "note": {
+        "nl": "Formeel; gevoelig voor ziekten",
+        "en": "Formal appearance; susceptible to diseases",
+        "fr": "Aspect formel ; sensible aux maladies",
+        "de": "Formale Wirkung; krankheitsanfällig"
+      }
+    },
+    "sourceName": "Buxus"
+  },
+  "20": {
+    "name": {
+      "nl": "Taxus",
+      "en": "Yew",
+      "fr": "If",
+      "de": "Eibe"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterk en goed voor privacy",
+        "en": "Hardy and good for privacy screening",
+        "fr": "Robuste et adaptée comme brise-vue",
+        "de": "Robust und gut als Sichtschutz"
+      }
+    },
+    "sourceName": "Taxus"
+  },
+  "21": {
+    "name": {
+      "nl": "Klimop",
+      "en": "Ivy",
+      "fr": "Lierre",
+      "de": "Efeu"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterke groeier; biedt dekking",
+        "en": "Vigorous grower; provides cover",
+        "fr": "Croissance vigoureuse ; offre une bonne couverture",
+        "de": "Starkwüchsig; bietet Deckung"
+      }
+    },
+    "sourceName": "Klimop"
+  },
+  "22": {
+    "name": {
+      "nl": "Kamperfoelie",
+      "en": "Honeysuckle",
+      "fr": "Chèvrefeuille",
+      "de": "Geißblatt"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Geurend; steun nodig",
+        "en": "Fragrant; needs support",
+        "fr": "Parfumé ; nécessite un support",
+        "de": "Duftend; benötigt eine Rankhilfe"
+      }
+    },
+    "sourceName": "Kamperfoelie"
+  },
+  "23": {
+    "name": {
+      "nl": "Jasmijn",
+      "en": "Jasmine",
+      "fr": "Jasmin",
+      "de": "Jasmin"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Beschutte warme plek",
+        "en": "Sheltered, warm location",
+        "fr": "Emplacement chaud et abrité",
+        "de": "Geschützter, warmer Standort"
+      }
+    },
+    "sourceName": "Jasmijn"
+  },
+  "24": {
+    "name": {
+      "nl": "Vlinderstruik",
+      "en": "Butterfly bush",
+      "fr": "Arbre aux papillons",
+      "de": "Sommerflieder"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Sterke aantrekkingskracht op vlinders",
+        "en": "Highly attractive to butterflies",
+        "fr": "Très attractive pour les papillons",
+        "de": "Sehr attraktiv für Schmetterlinge"
+      }
+    },
+    "sourceName": "Vlinderstruik"
+  },
+  "25": {
+    "name": {
+      "nl": "Roos",
+      "en": "Rose",
+      "fr": "Rosier",
+      "de": "Rose"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Kies ras passend bij pot/tuin",
+        "en": "Choose a variety suited to the pot or garden",
+        "fr": "Choisir une variété adaptée au pot ou au jardin",
+        "de": "Eine für Topf oder Garten geeignete Sorte wählen"
+      }
+    },
+    "sourceName": "Roos"
+  },
+  "26": {
+    "name": {
+      "nl": "Vrouwenmantel",
+      "en": "Lady’s mantle",
+      "fr": "Alchémille",
+      "de": "Frauenmantel"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterk en makkelijk",
+        "en": "Hardy and easy to grow",
+        "fr": "Robuste et facile à cultiver",
+        "de": "Robust und pflegeleicht"
+      }
+    },
+    "sourceName": "Vrouwenmantel"
+  },
+  "27": {
+    "name": {
+      "nl": "Kattenkruid",
+      "en": "Catmint",
+      "fr": "Cataire",
+      "de": "Katzenminze"
+    },
+    "values": {
+      "note": {
+        "nl": "Droogtebestendig",
+        "en": "Drought tolerant",
+        "fr": "Résiste à la sécheresse",
+        "de": "Trockenheitsverträglich"
+      }
+    },
+    "sourceName": "Kattenkruid"
+  },
+  "28": {
+    "name": {
+      "nl": "Zonnehoed (Echinacea)",
+      "en": "Coneflower (Echinacea)",
+      "fr": "Échinacée",
+      "de": "Sonnenhut (Echinacea)"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterk; goed voor bestuivers",
+        "en": "Hardy; good for pollinators",
+        "fr": "Robuste ; favorable aux pollinisateurs",
+        "de": "Robust; gut für Bestäuber"
+      }
+    },
+    "sourceName": "Zonnehoed (Echinacea)"
+  },
+  "29": {
+    "name": {
+      "nl": "IJzerhard (Verbena bonariensis)",
+      "en": "Purpletop vervain (Verbena bonariensis)",
+      "fr": "Verveine de Buenos Aires (Verbena bonariensis)",
+      "de": "Patagonisches Eisenkraut (Verbena bonariensis)"
+    },
+    "values": {
+      "note": {
+        "nl": "Luchtige structuur",
+        "en": "Airy structure",
+        "fr": "Port aérien",
+        "de": "Luftige Struktur"
+      }
+    },
+    "sourceName": "IJzerhard (Verbena bonariensis)"
+  },
+  "30": {
+    "name": {
+      "nl": "Dropplant (Agastache)",
+      "en": "Anise hyssop (Agastache)",
+      "fr": "Agastache",
+      "de": "Duftnessel (Agastache)"
+    },
+    "values": {
+      "note": {
+        "nl": "Zeer aantrekkelijk voor bijen",
+        "en": "Highly attractive to bees",
+        "fr": "Très attractive pour les abeilles",
+        "de": "Sehr attraktiv für Bienen"
+      }
+    },
+    "sourceName": "Dropplant (Agastache)"
+  },
+  "31": {
+    "name": {
+      "nl": "Akelei",
+      "en": "Columbine",
+      "fr": "Ancolie",
+      "de": "Akelei"
+    },
+    "values": {
+      "note": {
+        "nl": "Goede halfschaduwplant",
+        "en": "Good plant for partial shade",
+        "fr": "Bonne plante de mi-ombre",
+        "de": "Gute Pflanze für Halbschatten"
+      }
+    },
+    "sourceName": "Akelei"
+  },
+  "32": {
+    "name": {
+      "nl": "Longkruid",
+      "en": "Lungwort",
+      "fr": "Pulmonaire",
+      "de": "Lungenkraut"
+    },
+    "values": {
+      "note": {
+        "nl": "Vroege bloei in schaduw",
+        "en": "Early flowering in shade",
+        "fr": "Floraison précoce à l’ombre",
+        "de": "Frühe Blüte im Schatten"
+      }
+    },
+    "sourceName": "Longkruid"
+  },
+  "33": {
+    "name": {
+      "nl": "Kruipend zenegroen",
+      "en": "Bugleweed",
+      "fr": "Bugle rampante",
+      "de": "Kriechender Günsel"
+    },
+    "values": {
+      "note": {
+        "nl": "Bodembedekker",
+        "en": "Ground cover",
+        "fr": "Couvre-sol",
+        "de": "Bodendecker"
+      }
+    },
+    "sourceName": "Kruipend zenegroen"
+  },
+  "34": {
+    "name": {
+      "nl": "Sneeuwklokje",
+      "en": "Snowdrop",
+      "fr": "Perce-neige",
+      "de": "Schneeglöckchen"
+    },
+    "values": {
+      "note": {
+        "nl": "Vroege bloei",
+        "en": "Early flowering",
+        "fr": "Floraison précoce",
+        "de": "Frühe Blüte"
+      }
+    },
+    "sourceName": "Sneeuwklokje"
+  },
+  "35": {
+    "name": {
+      "nl": "Narcis",
+      "en": "Daffodil",
+      "fr": "Narcisse",
+      "de": "Narzisse"
+    },
+    "values": {
+      "note": {
+        "nl": "Makkelijk; plant bollen in najaar",
+        "en": "Easy to grow; plant bulbs in autumn",
+        "fr": "Facile ; planter les bulbes en automne",
+        "de": "Pflegeleicht; Zwiebeln im Herbst pflanzen"
+      }
+    },
+    "sourceName": "Narcis"
+  },
+  "36": {
+    "name": {
+      "nl": "Krokus",
+      "en": "Crocus",
+      "fr": "Crocus",
+      "de": "Krokus"
+    },
+    "values": {
+      "note": {
+        "nl": "Vroege voedselbron voor bijen",
+        "en": "Early food source for bees",
+        "fr": "Source précoce de nourriture pour les abeilles",
+        "de": "Frühe Nahrungsquelle für Bienen"
+      }
+    },
+    "sourceName": "Krokus"
+  },
+  "37": {
+    "name": {
+      "nl": "Siergras (Pennisetum)",
+      "en": "Ornamental grass (Pennisetum)",
+      "fr": "Graminée ornementale (Pennisetum)",
+      "de": "Ziergras (Pennisetum)"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Mooi in pot; beschutte plek",
+        "en": "Attractive in pots; sheltered location",
+        "fr": "Jolie en pot ; emplacement abrité",
+        "de": "Schön im Topf; geschützter Standort"
+      }
+    },
+    "sourceName": "Siergras (Pennisetum)"
+  },
+  "38": {
+    "name": {
+      "nl": "Scharlei",
+      "en": "Clary sage",
+      "fr": "Sauge sclarée",
+      "de": "Muskatellersalbei"
+    },
+    "values": {
+      "note": {
+        "nl": "Zonnig en droog",
+        "en": "Sunny and dry",
+        "fr": "Ensoleillé et sec",
+        "de": "Sonnig und trocken"
+      }
+    },
+    "sourceName": "Scharlei"
+  },
+  "39": {
+    "name": {
+      "nl": "Duizendblad",
+      "en": "Yarrow",
+      "fr": "Achillée millefeuille",
+      "de": "Schafgarbe"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterk en droogtetolerant",
+        "en": "Hardy and drought tolerant",
+        "fr": "Robuste et résistante à la sécheresse",
+        "de": "Robust und trockenheitsverträglich"
+      }
+    },
+    "sourceName": "Duizendblad"
+  },
+  "40": {
+    "name": {
+      "nl": "Kogeldistel",
+      "en": "Globe thistle",
+      "fr": "Chardon boule",
+      "de": "Kugeldistel"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterke structuur",
+        "en": "Strong structure",
+        "fr": "Structure marquée",
+        "de": "Markante Struktur"
+      }
+    },
+    "sourceName": "Kogeldistel"
+  },
+  "41": {
+    "name": {
+      "nl": "Pimpernel",
+      "en": "Burnet",
+      "fr": "Pimprenelle",
+      "de": "Wiesenknopf"
+    },
+    "values": {
+      "note": {
+        "nl": "Natuurlijke border",
+        "en": "Naturalistic border plant",
+        "fr": "Plante pour massif naturel",
+        "de": "Für naturnahe Beete"
+      }
+    },
+    "sourceName": "Pimpernel"
+  },
+  "42": {
+    "name": {
+      "nl": "Vingerhoedskruid",
+      "en": "Foxglove",
+      "fr": "Digitale",
+      "de": "Fingerhut"
+    },
+    "values": {
+      "note": {
+        "nl": "Halfschaduw; giftig bij inname",
+        "en": "Partial shade; toxic if ingested",
+        "fr": "Mi-ombre ; toxique en cas d’ingestion",
+        "de": "Halbschatten; giftig bei Verzehr"
+      }
+    },
+    "sourceName": "Vingerhoedskruid"
+  },
+  "43": {
+    "name": {
+      "nl": "Helleborus",
+      "en": "Hellebore",
+      "fr": "Hellébore",
+      "de": "Christrose (Helleborus)"
+    },
+    "values": {
+      "note": {
+        "nl": "Vroege bloei",
+        "en": "Early flowering",
+        "fr": "Floraison précoce",
+        "de": "Frühe Blüte"
+      }
+    },
+    "sourceName": "Helleborus"
+  },
+  "44": {
+    "name": {
+      "nl": "Bergamotplant",
+      "en": "Bee balm",
+      "fr": "Monarde",
+      "de": "Indianernessel"
+    },
+    "values": {
+      "note": {
+        "nl": "Goed voor bestuivers",
+        "en": "Good for pollinators",
+        "fr": "Favorable aux pollinisateurs",
+        "de": "Gut für Bestäuber"
+      }
+    },
+    "sourceName": "Bergamotplant"
+  },
+  "45": {
+    "name": {
+      "nl": "Ooievaarsbek",
+      "en": "Cranesbill",
+      "fr": "Géranium vivace",
+      "de": "Storchschnabel"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterke bodembedekker",
+        "en": "Vigorous ground cover",
+        "fr": "Couvre-sol vigoureux",
+        "de": "Robuster Bodendecker"
+      }
+    },
+    "sourceName": "Ooievaarsbek"
+  },
+  "46": {
+    "name": {
+      "nl": "Phlox",
+      "en": "Phlox",
+      "fr": "Phlox",
+      "de": "Phlox"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Geurende bloei",
+        "en": "Fragrant flowers",
+        "fr": "Floraison parfumée",
+        "de": "Duftende Blüten"
+      }
+    },
+    "sourceName": "Phlox"
+  },
+  "47": {
+    "name": {
+      "nl": "Basilicum",
+      "en": "Basil",
+      "fr": "Basilic",
+      "de": "Basilikum"
+    },
+    "values": {
+      "note": {
+        "nl": "Warm en vorstvrij",
+        "en": "Warm and frost-free",
+        "fr": "Chaud et à l’abri du gel",
+        "de": "Warm und frostfrei"
+      }
+    },
+    "sourceName": "Basilicum"
+  },
+  "48": {
+    "name": {
+      "nl": "Salie",
+      "en": "Sage",
+      "fr": "Sauge",
+      "de": "Salbei"
+    },
+    "values": {
+      "note": {
+        "nl": "Eetbaar en droogtebestendig",
+        "en": "Edible and drought tolerant",
+        "fr": "Comestible et résiste à la sécheresse",
+        "de": "Essbar und trockenheitsverträglich"
+      }
+    },
+    "sourceName": "Salie"
+  },
+  "49": {
+    "name": {
+      "nl": "Citroenmelisse",
+      "en": "Lemon balm",
+      "fr": "Mélisse citronnelle",
+      "de": "Zitronenmelisse"
+    },
+    "values": {
+      "note": {
+        "nl": "Sterke groeier",
+        "en": "Vigorous grower",
+        "fr": "Croissance vigoureuse",
+        "de": "Starkwüchsig"
+      }
+    },
+    "sourceName": "Citroenmelisse"
+  },
+  "50": {
+    "name": {
+      "nl": "Dille",
+      "en": "Dill",
+      "fr": "Aneth",
+      "de": "Dill"
+    },
+    "values": {
+      "note": {
+        "nl": "Eenjarig",
+        "en": "Annual",
+        "fr": "Annuelle",
+        "de": "Einjährig"
+      }
+    },
+    "sourceName": "Dille"
+  },
+  "51": {
+    "name": {
+      "nl": "Radijs",
+      "en": "Radish",
+      "fr": "Radis",
+      "de": "Radieschen"
+    },
+    "values": {
+      "note": {
+        "nl": "Snel oogstbaar",
+        "en": "Quick to harvest",
+        "fr": "Récolte rapide",
+        "de": "Schnell erntereif"
+      }
+    },
+    "sourceName": "Radijs"
+  },
+  "52": {
+    "name": {
+      "nl": "Sla",
+      "en": "Lettuce",
+      "fr": "Laitue",
+      "de": "Salat"
+    },
+    "values": {
+      "note": {
+        "nl": "Vermijd extreme hitte",
+        "en": "Avoid extreme heat",
+        "fr": "Éviter les fortes chaleurs",
+        "de": "Extreme Hitze vermeiden"
+      }
+    },
+    "sourceName": "Sla"
+  },
+  "53": {
+    "name": {
+      "nl": "Boerenkool",
+      "en": "Kale",
+      "fr": "Chou kale",
+      "de": "Grünkohl"
+    },
+    "values": {
+      "note": {
+        "nl": "Koel seizoen",
+        "en": "Cool-season crop",
+        "fr": "Culture de saison fraîche",
+        "de": "Kultur für die kühle Jahreszeit"
+      }
+    },
+    "sourceName": "Boerenkool"
+  },
+  "54": {
+    "name": {
+      "nl": "Bosbes",
+      "en": "Blueberry",
+      "fr": "Myrtille",
+      "de": "Heidelbeere"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Zure grond nodig",
+        "en": "Needs acidic soil",
+        "fr": "Nécessite un sol acide",
+        "de": "Benötigt sauren Boden"
+      }
+    },
+    "sourceName": "Bosbes"
+  },
+  "55": {
+    "name": {
+      "nl": "Framboos",
+      "en": "Raspberry",
+      "fr": "Framboisier",
+      "de": "Himbeere"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Steun en snoei nodig",
+        "en": "Needs support and pruning",
+        "fr": "Nécessite un support et une taille",
+        "de": "Benötigt Rankhilfe und Schnitt"
+      }
+    },
+    "sourceName": "Framboos"
+  },
+  "56": {
+    "name": {
+      "nl": "Druif",
+      "en": "Grape vine",
+      "fr": "Vigne",
+      "de": "Weinrebe"
+    },
+    "values": {
+      "note": {
+        "nl": "Warme muur en steun",
+        "en": "Warm wall and support",
+        "fr": "Mur chaud et support",
+        "de": "Warme Wand und Rankhilfe"
+      }
+    },
+    "sourceName": "Druif"
+  },
+  "57": {
+    "name": {
+      "nl": "Passiebloem",
+      "en": "Passion flower",
+      "fr": "Passiflore",
+      "de": "Passionsblume"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Beschutte plek",
+        "en": "Sheltered location",
+        "fr": "Emplacement abrité",
+        "de": "Geschützter Standort"
+      }
+    },
+    "sourceName": "Passiebloem"
+  },
+  "58": {
+    "name": {
+      "nl": "Klimroos",
+      "en": "Climbing rose",
+      "fr": "Rosier grimpant",
+      "de": "Kletterrose"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Steun en snoei",
+        "en": "Support and pruning",
+        "fr": "Support et taille",
+        "de": "Rankhilfe und Schnitt"
+      }
+    },
+    "sourceName": "Klimroos"
+  },
+  "59": {
+    "name": {
+      "nl": "Laurier",
+      "en": "Bay laurel",
+      "fr": "Laurier-sauce",
+      "de": "Echter Lorbeer"
+    },
+    "values": {
+      "note": {
+        "nl": "Eetbaar blad",
+        "en": "Edible leaves",
+        "fr": "Feuilles comestibles",
+        "de": "Essbare Blätter"
+      }
+    },
+    "sourceName": "Laurier"
+  },
+  "60": {
+    "name": {
+      "nl": "Olijfwilg",
+      "en": "Elaeagnus",
+      "fr": "Chalef (Elaeagnus)",
+      "de": "Ölweide (Elaeagnus)"
+    },
+    "values": {
+      "note": {
+        "nl": "Windtolerant",
+        "en": "Wind tolerant",
+        "fr": "Résiste au vent",
+        "de": "Windverträglich"
+      }
+    },
+    "sourceName": "Olijfwilg"
+  },
+  "61": {
+    "name": {
+      "nl": "Japanse esdoorn",
+      "en": "Japanese maple",
+      "fr": "Érable du Japon",
+      "de": "Japanischer Ahorn"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Beschut",
+        "en": "Sheltered",
+        "fr": "Abrité",
+        "de": "Geschützt"
+      }
+    },
+    "sourceName": "Japanse esdoorn"
+  },
+  "62": {
+    "name": {
+      "nl": "Kornoelje",
+      "en": "Dogwood",
+      "fr": "Cornouiller",
+      "de": "Hartriegel"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Sterk",
+        "en": "Hardy",
+        "fr": "Robuste",
+        "de": "Robust"
+      }
+    },
+    "sourceName": "Kornoelje"
+  },
+  "63": {
+    "name": {
+      "nl": "Sierappel",
+      "en": "Crabapple",
+      "fr": "Pommier d’ornement",
+      "de": "Zierapfel"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Voor grotere tuin",
+        "en": "For larger gardens",
+        "fr": "Pour les grands jardins",
+        "de": "Für größere Gärten"
+      }
+    },
+    "sourceName": "Sierappel"
+  },
+  "64": {
+    "name": {
+      "nl": "Vijg",
+      "en": "Fig tree",
+      "fr": "Figuier",
+      "de": "Feigenbaum"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Warmte nodig",
+        "en": "Needs warmth",
+        "fr": "Nécessite de la chaleur",
+        "de": "Benötigt Wärme"
+      }
+    },
+    "sourceName": "Vijg"
+  },
+  "65": {
+    "name": {
+      "nl": "Kweepeer",
+      "en": "Quince",
+      "fr": "Cognassier",
+      "de": "Quitte"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Eetbare vruchten",
+        "en": "Edible fruit",
+        "fr": "Fruits comestibles",
+        "de": "Essbare Früchte"
+      }
+    },
+    "sourceName": "Kweepeer"
+  },
+  "66": {
+    "name": {
+      "nl": "Sierkwee",
+      "en": "Flowering quince",
+      "fr": "Cognassier du Japon",
+      "de": "Zierquitte"
+    },
+    "values": {
+      "privacy": {
+        "en": "medium",
+        "nl": "Medium",
+        "fr": "moyen",
+        "de": "mittel"
+      },
+      "note": {
+        "nl": "Vroege bloei",
+        "en": "Early flowering",
+        "fr": "Floraison précoce",
+        "de": "Frühe Blüte"
+      }
+    },
+    "sourceName": "Sierkwee"
+  },
+  "67": {
+    "name": {
+      "nl": "Campanula",
+      "en": "Bellflower (Campanula)",
+      "fr": "Campanule",
+      "de": "Glockenblume (Campanula)"
+    },
+    "values": {
+      "note": {
+        "nl": "Goed voor potten",
+        "en": "Good for pots",
+        "fr": "Convient aux pots",
+        "de": "Gut für Töpfe"
+      }
+    },
+    "sourceName": "Campanula"
+  },
+  "68": {
+    "name": {
+      "nl": "Erigeron",
+      "en": "Fleabane (Erigeron)",
+      "fr": "Vergerette (Erigeron)",
+      "de": "Feinstrahl (Erigeron)"
+    },
+    "values": {
+      "note": {
+        "nl": "Lange bloei",
+        "en": "Long flowering period",
+        "fr": "Longue floraison",
+        "de": "Lange Blütezeit"
+      }
+    },
+    "sourceName": "Erigeron"
+  },
+  "69": {
+    "name": {
+      "nl": "Duifkruid",
+      "en": "Scabious",
+      "fr": "Scabieuse",
+      "de": "Skabiose"
+    },
+    "values": {
+      "note": {
+        "nl": "Goed voor bijen",
+        "en": "Good for bees",
+        "fr": "Favorable aux abeilles",
+        "de": "Gut für Bienen"
+      }
+    },
+    "sourceName": "Duifkruid"
+  },
+  "70": {
+    "name": {
+      "nl": "Afrikaantje",
+      "en": "French marigold",
+      "fr": "Œillet d’Inde",
+      "de": "Studentenblume"
+    },
+    "values": {
+      "note": {
+        "nl": "Makkelijk uit zaad",
+        "en": "Easy to grow from seed",
+        "fr": "Facile à semer",
+        "de": "Einfach aus Samen zu ziehen"
+      }
+    },
+    "sourceName": "Afrikaantje"
+  },
+  "71": {
+    "name": {
+      "nl": "Cosmea",
+      "en": "Cosmos",
+      "fr": "Cosmos",
+      "de": "Schmuckkörbchen"
+    },
+    "values": {
+      "note": {
+        "nl": "Luchtig",
+        "en": "Airy habit",
+        "fr": "Port aérien",
+        "de": "Luftiger Wuchs"
+      }
+    },
+    "sourceName": "Cosmea"
+  },
+  "72": {
+    "name": {
+      "nl": "Oost-Indische kers",
+      "en": "Nasturtium",
+      "fr": "Capucine",
+      "de": "Kapuzinerkresse"
+    },
+    "values": {
+      "note": {
+        "nl": "Bloemen en blad eetbaar",
+        "en": "Flowers and leaves are edible",
+        "fr": "Fleurs et feuilles comestibles",
+        "de": "Blüten und Blätter sind essbar"
+      }
+    },
+    "sourceName": "Oost-Indische kers"
+  }
+}

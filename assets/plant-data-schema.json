@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.3",
+  "notes": "Nieuwe velden zijn toegevoegd voor volwassen hoogte/breedte, zonuren, bloeimaanden, bestuiverswaarde en windgevoeligheid. Velden met data_quality='basis/afgeleid' zijn afgeleid uit de bestaande database en moeten voor publicatie botanisch worden geverifieerd. Klimaatprofielvelden zijn toegevoegd als kwalitatieve testlaag en worden nog niet gebruikt voor de definitieve plantenscore.",
+  "fields": {
+    "mature_height_cm": "Volwassen hoogte in cm; nog niet ingevuld waar geen betrouwbare bronwaarde aanwezig is.",
+    "mature_width_cm": "Volwassen breedte in cm; nog niet ingevuld waar geen betrouwbare bronwaarde aanwezig is.",
+    "height_range": "Leesbare hoogteklasse/range voor de combinatietool.",
+    "width_range": "Leesbare breedteklasse/range voor de combinatietool.",
+    "sun_hours": "Richtwaarde voor directe zon per dag, afgeleid uit bestaande zonklasse.",
+    "flowering_months": "Maandnummers afgeleid uit bestaand bloeibereik.",
+    "pollinator_value": "0–3; voorlopig afgeleid uit bestaand bestuiversveld.",
+    "wind_sensitivity": "1–3; voorlopig afgeleid uit bestaande windscore.",
+    "data_quality": "Herkomst/kwaliteit van de verrijkte gegevens.",
+    "temp_profile": "Algemeen temperatuurprofiel, kwalitatief.",
+    "winter_profile": "Profiel voor winterkou/winterhardheid, kwalitatief.",
+    "heat_start_profile": "Profiel voor het moment waarop hitte een aandachtspunt wordt.",
+    "heat_tolerance": "Hittetolerantie, kwalitatief.",
+    "rain_profile": "Voorkeursprofiel voor jaarlijkse neerslag, kwalitatief.",
+    "water_need": "Algemene waterbehoefte, kwalitatief.",
+    "drought_tolerance": "Droogtetolerantie, kwalitatief.",
+    "waterlogging_tolerance": "Tolerantie voor langdurig natte/waterverzadigde omstandigheden, kwalitatief.",
+    "wind_tolerance": "Windtolerantie, kwalitatief.",
+    "climate_confidence": "Betrouwbaarheid van het klimaatprofiel: laag/middel/hoog.",
+    "source_note": "Bron/verificatienotitie voor het klimaatprofiel."
+  },
+  "properties": {
+    "pet_safety": {
+      "type": "object",
+      "properties": {
+        "dog": {
+          "enum": [
+            "safe",
+            "caution",
+            "toxic",
+            "unknown"
+          ]
+        },
+        "cat": {
+          "enum": [
+            "safe",
+            "caution",
+            "toxic",
+            "unknown"
+          ]
+        },
+        "other": {
+          "enum": [
+            "safe",
+            "caution",
+            "toxic",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "child_safety": {
+      "enum": [
+        "safe",
+        "caution",
+        "toxic",
+        "unknown"
+      ]
+    }
+  }
+}

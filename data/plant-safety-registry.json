@@ -1,0 +1,1962 @@
+[
+  {
+    "plant_index": 0,
+    "plant_name": "Lavendel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 1,
+    "plant_name": "Salvia nemorosa",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 2,
+    "plant_name": "Sierui (Allium)",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/news/tips-pet-safe-yard-and-garden"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 3,
+    "plant_name": "Sedum",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 4,
+    "plant_name": "Tijm",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 5,
+    "plant_name": "Rozemarijn",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 6,
+    "plant_name": "Oregano",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 7,
+    "plant_name": "Aardbei",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 8,
+    "plant_name": "Tomaat",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "caution",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tomato-plant"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 9,
+    "plant_name": "Paprika",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 10,
+    "plant_name": "Courgette",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 11,
+    "plant_name": "Bieslook",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chives"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 12,
+    "plant_name": "Munt",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 13,
+    "plant_name": "Peterselie",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 14,
+    "plant_name": "Hosta",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 15,
+    "plant_name": "Varens",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 16,
+    "plant_name": "Astilbe",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 17,
+    "plant_name": "Heuchera",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 18,
+    "plant_name": "Hortensia",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hydrangea"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 19,
+    "plant_name": "Buxus",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/boxwood"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 20,
+    "plant_name": "Taxus",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/japanese-yew"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/Toxinfos/taxus-taxus-baccata/"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 21,
+    "plant_name": "Klimop",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/english-ivy"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 22,
+    "plant_name": "Kamperfoelie",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 23,
+    "plant_name": "Jasmijn",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 24,
+    "plant_name": "Vlinderstruik",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 25,
+    "plant_name": "Roos",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 26,
+    "plant_name": "Vrouwenmantel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 27,
+    "plant_name": "Kattenkruid",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 28,
+    "plant_name": "Zonnehoed (Echinacea)",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 29,
+    "plant_name": "IJzerhard (Verbena bonariensis)",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 30,
+    "plant_name": "Dropplant (Agastache)",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 31,
+    "plant_name": "Akelei",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 32,
+    "plant_name": "Longkruid",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 33,
+    "plant_name": "Kruipend zenegroen",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 34,
+    "plant_name": "Sneeuwklokje",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 35,
+    "plant_name": "Narcis",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/narcissus"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/Toxinfos/narcis-narcissus/"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 36,
+    "plant_name": "Krokus",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 37,
+    "plant_name": "Siergras (Pennisetum)",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 38,
+    "plant_name": "Scharlei",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 39,
+    "plant_name": "Duizendblad",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 40,
+    "plant_name": "Kogeldistel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 41,
+    "plant_name": "Pimpernel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 42,
+    "plant_name": "Vingerhoedskruid",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/foxglove"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/Toxinfos/vingerhoedskruid-digitalis-purpurea/"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 43,
+    "plant_name": "Helleborus",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hellebore"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 44,
+    "plant_name": "Bergamotplant",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 45,
+    "plant_name": "Ooievaarsbek",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 46,
+    "plant_name": "Phlox",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 47,
+    "plant_name": "Basilicum",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 48,
+    "plant_name": "Salie",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 49,
+    "plant_name": "Citroenmelisse",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 50,
+    "plant_name": "Dille",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 51,
+    "plant_name": "Radijs",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 52,
+    "plant_name": "Sla",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 53,
+    "plant_name": "Boerenkool",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 54,
+    "plant_name": "Bosbes",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 55,
+    "plant_name": "Framboos",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 56,
+    "plant_name": "Druif",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 57,
+    "plant_name": "Passiebloem",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 58,
+    "plant_name": "Klimroos",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 59,
+    "plant_name": "Laurier",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 60,
+    "plant_name": "Olijfwilg",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 61,
+    "plant_name": "Japanse esdoorn",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 62,
+    "plant_name": "Kornoelje",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 63,
+    "plant_name": "Sierappel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 64,
+    "plant_name": "Vijg",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 65,
+    "plant_name": "Kweepeer",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 66,
+    "plant_name": "Sierkwee",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 67,
+    "plant_name": "Campanula",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 68,
+    "plant_name": "Erigeron",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 69,
+    "plant_name": "Duifkruid",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 70,
+    "plant_name": "Afrikaantje",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 71,
+    "plant_name": "Cosmea",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 72,
+    "plant_name": "Oost-Indische kers",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 73,
+    "plant_name": "Wikipedia-links",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 74,
+    "plant_name": "Plant",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 75,
+    "plant_name": "Lavendel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 76,
+    "plant_name": "Salvia nemorosa",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 77,
+    "plant_name": "Sierui (Allium)",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/news/tips-pet-safe-yard-and-garden"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 78,
+    "plant_name": "Sedum",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 79,
+    "plant_name": "Tijm",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 80,
+    "plant_name": "Rozemarijn",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 81,
+    "plant_name": "Oregano",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 82,
+    "plant_name": "Aardbei",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 83,
+    "plant_name": "Tomaat",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "caution",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tomato-plant"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 84,
+    "plant_name": "Paprika",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 85,
+    "plant_name": "Courgette",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 86,
+    "plant_name": "Bieslook",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chives"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 87,
+    "plant_name": "Munt",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 88,
+    "plant_name": "Peterselie",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 89,
+    "plant_name": "Hosta",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 90,
+    "plant_name": "Varens",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 91,
+    "plant_name": "Astilbe",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 92,
+    "plant_name": "Heuchera",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 93,
+    "plant_name": "Hortensia",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hydrangea"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 94,
+    "plant_name": "Buxus",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/boxwood"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 95,
+    "plant_name": "Taxus",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/japanese-yew"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/Toxinfos/taxus-taxus-baccata/"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 96,
+    "plant_name": "Klimop",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/english-ivy"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 97,
+    "plant_name": "Kamperfoelie",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 98,
+    "plant_name": "Jasmijn",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 99,
+    "plant_name": "Vlinderstruik",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 100,
+    "plant_name": "Roos",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 101,
+    "plant_name": "Vrouwenmantel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 102,
+    "plant_name": "Kattenkruid",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 103,
+    "plant_name": "Zonnehoed (Echinacea)",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 104,
+    "plant_name": "IJzerhard (Verbena bonariensis)",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 105,
+    "plant_name": "Dropplant (Agastache)",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 106,
+    "plant_name": "Akelei",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 107,
+    "plant_name": "Longkruid",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 108,
+    "plant_name": "Kruipend zenegroen",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 109,
+    "plant_name": "Sneeuwklokje",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 110,
+    "plant_name": "Narcis",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/narcissus"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/Toxinfos/narcis-narcissus/"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 111,
+    "plant_name": "Krokus",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 112,
+    "plant_name": "Siergras (Pennisetum)",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 113,
+    "plant_name": "Scharlei",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 114,
+    "plant_name": "Duizendblad",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 115,
+    "plant_name": "Kogeldistel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 116,
+    "plant_name": "Pimpernel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 117,
+    "plant_name": "Vingerhoedskruid",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/foxglove"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/Toxinfos/vingerhoedskruid-digitalis-purpurea/"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 118,
+    "plant_name": "Helleborus",
+    "pet_safety": {
+      "dog": "toxic",
+      "cat": "toxic",
+      "other": "unknown"
+    },
+    "child_safety": "toxic",
+    "sources": [
+      {
+        "scope": "dog/cat",
+        "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hellebore"
+      },
+      {
+        "scope": "children",
+        "url": "https://www.antigifcentrum.be/sites/default/files/imce/agc_brochure%20NL_def.pdf"
+      }
+    ],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 119,
+    "plant_name": "Bergamotplant",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 120,
+    "plant_name": "Ooievaarsbek",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 121,
+    "plant_name": "Phlox",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 122,
+    "plant_name": "Basilicum",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 123,
+    "plant_name": "Salie",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 124,
+    "plant_name": "Citroenmelisse",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 125,
+    "plant_name": "Dille",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 126,
+    "plant_name": "Radijs",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 127,
+    "plant_name": "Sla",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 128,
+    "plant_name": "Boerenkool",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 129,
+    "plant_name": "Bosbes",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 130,
+    "plant_name": "Framboos",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 131,
+    "plant_name": "Druif",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 132,
+    "plant_name": "Passiebloem",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 133,
+    "plant_name": "Klimroos",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 134,
+    "plant_name": "Laurier",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 135,
+    "plant_name": "Olijfwilg",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 136,
+    "plant_name": "Japanse esdoorn",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 137,
+    "plant_name": "Kornoelje",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 138,
+    "plant_name": "Sierappel",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 139,
+    "plant_name": "Vijg",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 140,
+    "plant_name": "Kweepeer",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 141,
+    "plant_name": "Sierkwee",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 142,
+    "plant_name": "Campanula",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 143,
+    "plant_name": "Erigeron",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 144,
+    "plant_name": "Duifkruid",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 145,
+    "plant_name": "Afrikaantje",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 146,
+    "plant_name": "Cosmea",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  },
+  {
+    "plant_index": 147,
+    "plant_name": "Oost-Indische kers",
+    "pet_safety": {
+      "dog": "unknown",
+      "cat": "unknown",
+      "other": "unknown"
+    },
+    "child_safety": "unknown",
+    "sources": [],
+    "review_status": "source_checked_initial"
+  }
+]

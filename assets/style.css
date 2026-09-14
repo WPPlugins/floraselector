@@ -1,0 +1,328 @@
+/* Tuin & Balkon Plantenadviseur */
+.tbpa-app{max-width:1100px;margin:30px auto;padding:0 18px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#26352a}
+.tbpa-progress{height:6px;background:#e8eee7;border-radius:99px;overflow:hidden;margin-bottom:28px}.tbpa-progress-bar{display:block;height:100%;width:33%;background:#5b8c5a;transition:width .25s}
+.tbpa-step{display:none;background:#fff;border:1px solid #dce4db;border-radius:18px;padding:34px;box-shadow:0 8px 30px rgba(47,79,58,.08)}.tbpa-step.is-active{display:block}
+.tbpa-kicker{color:#5b8c5a;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.tbpa-step h2{margin:6px 0 10px;font-size:30px;color:#2f4f3a}.tbpa-intro{color:#6b756d}
+.tbpa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}.tbpa-grid label{font-weight:650;font-size:14px}.tbpa-grid label small{display:block;margin-top:4px;font-size:12px;font-weight:400;line-height:1.35;color:#6b756d}.tbpa-grid input,.tbpa-grid select{
+display:block !important;
+width:100% !important;
+height:48px !important;
+min-height:48px !important;
+box-sizing:border-box !important;
+margin-top:7px !important;
+padding:10px 42px 10px 13px !important;
+border:1px solid #cfd9ce !important;
+border-radius:10px !important;
+background:#f8faf7 !important;
+font-family:inherit !important;
+font-size:16px !important;
+font-weight:400 !important;
+line-height:26px !important;
+color:#26352a !important;
+vertical-align:middle !important;
+}
+.tbpa-grid select{
+-webkit-appearance:auto !important;
+appearance:auto !important;
+overflow:visible !important;
+white-space:nowrap !important;
+text-overflow:clip !important;
+}
+.tbpa-grid select option{
+font-family:inherit !important;
+font-size:16px !important;
+line-height:normal !important;
+color:#26352a !important;
+background:#ffffff !important;
+}
+.tbpa-actions{display:flex;justify-content:space-between;gap:12px}.tbpa-next,.tbpa-results,.tbpa-reset,.tbpa-back{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}.tbpa-next,.tbpa-results{background:#5b8c5a;color:#fff}.tbpa-back,.tbpa-reset{background:#edf2ec;color:#2f4f3a}
+.tbpa-result-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.tbpa-summary{color:#6b756d}.tbpa-results-list{display:grid;gap:14px;margin-top:22px}.tbpa-card{border:1px solid #dce4db;border-radius:14px;padding:18px;background:#fbfcfa}.tbpa-card-head{display:flex;justify-content:space-between;gap:15px}.tbpa-card h3{margin:0;color:#2f4f3a;font-size:19px}.tbpa-score{font-weight:800;color:#5b8c5a;font-size:18px}.tbpa-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tbpa-pill{background:#edf4eb;border-radius:99px;padding:5px 9px;font-size:12px}.tbpa-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tbpa-link{display:inline-block;text-decoration:none;border-radius:8px;padding:8px 11px;font-size:13px;font-weight:700;background:#f0f4ef;color:#2f4f3a}.tbpa-link.shop{background:#5b8c5a;color:#fff}.tbpa-disclaimer{margin-top:20px;color:#7a827c;font-size:12px}
+@media(max-width:700px){.tbpa-grid{grid-template-columns:1fr}.tbpa-step{padding:22px}.tbpa-result-head{flex-direction:column}.tbpa-step h2{font-size:25px}.tbpa-card-head{flex-direction:column;gap:5px}}
+
+/* v1.0.1: prevent WordPress/theme CSS from clipping dropdown text */
+.tbpa-grid select:focus{
+outline:2px solid rgba(91,140,90,.22) !important;
+outline-offset:1px;
+}
+@media(max-width:700px){
+.tbpa-grid input,.tbpa-grid select{
+height:50px !important;
+min-height:50px !important;
+font-size:16px !important;
+line-height:28px !important;
+}
+}
+
+.tbpa-affiliate-note{margin:16px 0 4px;padding:10px 12px;background:#f7f9f5;border-left:3px solid #5b8c5a;color:#6b756d;font-size:12px;line-height:1.5}
+
+.tbpa-quantity{margin:10px 0 6px;font-size:15px;color:#2f4f3a}
+.tbpa-quantity strong{font-weight:800}
+
+.tbpa-quantity-explainer{margin:20px 0 4px;padding:15px 18px;background:#eaf3e7;border:1px solid #d8ded7;border-left:4px solid #5b8c5a;border-radius:10px;color:#2f4f3a;font-size:13px;line-height:1.55}.tbpa-quantity-explainer strong{font-size:15px}.tbpa-quantity-explainer p{margin:5px 0 0}.tbpa-quantity span{font-size:12px;color:#6b756d;font-weight:400}
+
+.tbpa-combination-panel{
+margin:18px 0;
+padding:18px;
+background:#f7faf5;
+border:1px solid #d8e3d5;
+border-radius:12px;
+}
+.tbpa-combination-panel>div:first-child strong{
+display:block;
+font-size:16px;
+color:#2f4f3a;
+}
+.tbpa-combination-panel p{
+margin:5px 0 0;
+font-size:13px;
+line-height:1.5;
+color:#617066;
+}
+.tbpa-combination-controls{
+display:flex;
+align-items:flex-end;
+gap:12px;
+margin-top:14px;
+}
+.tbpa-combination-controls label{
+font-size:13px;
+font-weight:700;
+color:#2f4f3a;
+}
+.tbpa-combination-controls select{
+display:block !important;
+height:44px !important;
+min-height:44px !important;
+margin-top:6px !important;
+padding:8px 36px 8px 12px !important;
+border:1px solid #cfd9ce !important;
+border-radius:9px !important;
+background:#fff !important;
+font-family:inherit !important;
+font-size:15px !important;
+color:#26352a !important;
+}
+.tbpa-combination-button{
+height:44px;
+padding:10px 16px;
+border:0;
+border-radius:9px;
+background:#5b8c5a;
+color:#fff;
+font-weight:750;
+cursor:pointer;
+}
+.tbpa-combination-result{
+margin-top:16px;
+}
+.tbpa-combination-title{
+font-size:17px;
+font-weight:800;
+color:#2f4f3a;
+}
+.tbpa-combination-summary{
+margin-top:3px !important;
+}
+.tbpa-combination-table{
+margin-top:10px;
+border:1px solid #d8ded7;
+border-radius:9px;
+overflow:hidden;
+background:#fff;
+}
+.tbpa-combination-row{
+display:grid;
+grid-template-columns:minmax(160px,2fr) 80px 100px 80px;
+gap:8px;
+align-items:center;
+padding:9px 11px;
+border-top:1px solid #e4e9e2;
+font-size:13px;
+}
+.tbpa-combination-row:first-child{border-top:0}
+.tbpa-combination-header{
+background:#eaf3e7;
+font-weight:800;
+color:#2f4f3a;
+}
+.tbpa-combination-row small{
+display:block;
+margin-top:2px;
+font-size:11px;
+color:#758078;
+}
+.tbpa-combination-note{
+margin-top:10px !important;
+font-size:12px !important;
+}
+@media(max-width:700px){
+.tbpa-combination-controls{flex-direction:column;align-items:stretch}
+.tbpa-combination-button{width:100%}
+.tbpa-combination-row{grid-template-columns:1fr 60px 85px 60px;font-size:12px}
+.tbpa-combination-row small{font-size:10px}
+}
+
+.tbpa-combination-smartnote{
+margin-top:10px !important;
+padding:9px 11px;
+background:#fff;
+border-radius:8px;
+border:1px solid #e0e6de;
+}
+.tbpa-combination-row{
+grid-template-columns:minmax(160px,2fr) minmax(120px,1.2fr) 70px 70px;
+}
+@media(max-width:700px){
+.tbpa-combination-row{grid-template-columns:minmax(125px,1.7fr) minmax(90px,1.1fr) 52px 58px}
+}
+
+
+/* v1.3.69 — choose plants from the top 20 for a combination */
+.tbpa-combination-picker{
+  margin:14px 0;
+  padding:14px;
+  border:1px solid #d9e0d6;
+  border-radius:12px;
+  background:#fafcf9;
+}
+.tbpa-combination-picker > strong{display:block}
+.tbpa-combination-picker > p{margin:5px 0 10px}
+.tbpa-combination-selected-count{
+  float:right;
+  font-weight:600;
+  opacity:.75;
+}
+.tbpa-top20-picker{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:8px;
+}
+.tbpa-top20-option{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:9px 10px;
+  border:1px solid #dfe5dc;
+  border-radius:9px;
+  background:#fff;
+  cursor:pointer;
+}
+.tbpa-top20-option input{margin-top:3px}
+.tbpa-top20-option span{display:flex;flex-direction:column;gap:2px}
+.tbpa-top20-option small{opacity:.7}
+
+
+/* v1.3.71 — public plant profiles */
+.tbpa-plantprofielen{max-width:1180px;margin:0 auto;padding:24px 0}
+.tbpa-profile-head{margin-bottom:20px}
+.tbpa-profile-toolbar{display:flex;gap:12px;align-items:end;margin:18px 0;padding:14px;border:1px solid #d9e0d6;border-radius:12px;background:#fafcf9}
+.tbpa-profile-toolbar label{display:flex;flex-direction:column;gap:5px;flex:1;font-weight:600}
+.tbpa-profile-search{width:100%;box-sizing:border-box}
+.tbpa-profile-layout{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:20px}
+.tbpa-profile-selection-title{display:flex;justify-content:space-between;margin-bottom:8px}
+.tbpa-profile-count{opacity:.7}
+.tbpa-profile-list{display:flex;flex-direction:column;gap:6px;max-height:650px;overflow:auto;padding-right:4px}
+.tbpa-profile-option{display:flex;gap:9px;align-items:center;padding:9px 10px;border:1px solid #dfe5dc;border-radius:9px;background:#fff;cursor:pointer}
+.tbpa-profile-option:hover{background:#f7faf5}
+.tbpa-profile-option input{margin:0}
+.tbpa-profile-results{min-width:0}
+.tbpa-profile-empty{padding:30px;border:1px dashed #cfd8cc;border-radius:12px;text-align:center;background:#fafcf9}
+.tbpa-profile-card{border:1px solid #d9e0d6;border-radius:14px;padding:18px;margin-bottom:16px;background:#fff}
+.tbpa-profile-card header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #e6ebe4;padding-bottom:10px;margin-bottom:14px}
+.tbpa-profile-card header h3{margin:0}
+.tbpa-profile-card header span{opacity:.7}
+.tbpa-profile-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tbpa-profile-sections section{padding:12px;border-radius:10px;background:#fafcf9}
+.tbpa-profile-sections h4{margin:0 0 8px}
+.tbpa-profile-dl{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.2fr);gap:5px 10px;margin:0}
+.tbpa-profile-dl dt{font-weight:600}
+.tbpa-profile-dl dd{margin:0}
+.tbpa-profile-safety{border:1px solid #eadfca}
+.tbpa-safety{font-weight:700}
+.tbpa-safety.toxic{color:#a12626}
+.tbpa-safety.caution{color:#8a6500}
+.tbpa-safety.safe{color:#2c6b37}
+.tbpa-safety.unknown{color:#6b7280}
+.tbpa-profile-note{margin:14px 0 0;padding-top:12px;border-top:1px solid #e6ebe4}
+@media(max-width:760px){
+  .tbpa-profile-layout,.tbpa-profile-sections{grid-template-columns:1fr}
+  .tbpa-profile-toolbar{align-items:stretch;flex-direction:column}
+}
+
+
+/* v1.3.72 — PDF export */
+.tbpa-result-head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tbpa-pdf-export{white-space:nowrap}
+@media(max-width:700px){.tbpa-result-head-actions{width:100%}.tbpa-result-head-actions button{flex:1}}
+@media print{
+  .tbpa-result-head-actions,.tbpa-combination-picker,.tbpa-combination-controls{display:none!important}
+  .tbpa-card{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* v1.3.73 — PDF popup notice */
+.tbpa-pdf-action{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.tbpa-pdf-action small{font-size:.75rem;line-height:1.25;max-width:240px;text-align:right;opacity:.75}
+@media (max-width:700px){.tbpa-pdf-action{align-items:flex-start}.tbpa-pdf-action small{text-align:left}}
+
+
+/* v1.3.85 — mobile plant profile auto-scroll */
+@media(max-width:760px){
+  .tbpa-profile-card{scroll-margin-top:16px}
+}
+
+/* v1.3.87 — theme-safe public plant profiles (Twenty Twenty-Four and block themes) */
+.tbpa-plantprofielen,
+.tbpa-plantprofielen *{box-sizing:border-box}
+.tbpa-plantprofielen{display:block!important;width:100%;max-width:1180px;margin-left:auto;margin-right:auto;visibility:visible!important;opacity:1!important}
+.tbpa-profile-layout{display:grid!important;width:100%;align-items:start}
+.tbpa-profile-list{display:flex!important;flex-direction:column!important;width:100%;min-width:0;visibility:visible!important;opacity:1!important}
+.tbpa-profile-option{display:flex!important;width:100%;min-height:40px;align-items:center!important;visibility:visible!important;opacity:1!important}
+.tbpa-profile-option input[type="checkbox"]{display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;width:18px!important;height:18px!important;margin:0!important;flex:0 0 18px!important}
+.tbpa-profile-option span{display:block!important;visibility:visible!important;opacity:1!important;color:inherit!important}
+.tbpa-profile-toolbar input[type="search"]{display:block!important;width:100%!important;max-width:none!important;min-height:44px!important}
+.tbpa-profile-clear{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;cursor:pointer}
+.tbpa-profile-no-results{padding:12px;border:1px solid #dfe5dc;border-radius:9px;background:#fafcf9}
+.tbpa-profile-card{display:block!important;width:100%;visibility:visible!important;opacity:1!important}
+.tbpa-profile-sections{display:grid!important;width:100%}
+.tbpa-profile-sections section{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:760px){.tbpa-profile-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.tbpa-profile-list{max-height:none!important;overflow:visible!important}}
+
+/* v1.3.90 — local plant image library */
+.tbpa-card-image-wrap,.tbpa-profile-image-wrap{width:100%;display:flex;justify-content:center;align-items:center;background:#fff;border-radius:12px;overflow:hidden;margin:0 0 14px;min-height:180px}
+.tbpa-plant-image{display:block;width:100%;max-width:420px;height:210px;object-fit:contain;border-radius:12px}
+.tbpa-profile-image{display:block;width:100%;max-width:520px;height:260px;object-fit:contain;border-radius:12px}
+.tbpa-profile-image-wrap{min-height:220px;border:1px solid #edf1eb}
+@media(max-width:700px){.tbpa-plant-image{height:180px}.tbpa-profile-image{height:220px}}
+
+
+.tbpa-card-image-wrap{flex-direction:column;align-items:stretch}
+.tbpa-image-credit{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:0 8px;text-align:center;font-size:12px;line-height:1.4;color:#666;overflow-wrap:anywhere}
+@media(max-width:700px){.tbpa-image-credit{font-size:11px;text-align:center;padding:0 6px}}
+
+/* v1.8.46 — mobile-friendly combination results */
+@media(max-width:700px){
+  .tbpa-combination-table{border:0;background:transparent;overflow:visible}
+  .tbpa-combination-header{display:none}
+  .tbpa-combination-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    margin:8px 0;
+    padding:12px;
+    border:1px solid #d8ded7;
+    border-radius:10px;
+    background:#fff;
+    font-size:13px;
+  }
+  .tbpa-combination-row > span{padding:4px 6px;min-width:0}
+  .tbpa-combination-row > span:first-child{grid-column:1 / -1;padding-bottom:8px;border-bottom:1px solid #edf1eb;margin-bottom:4px}
+  .tbpa-combination-row > span:not(:first-child)::before{content:attr(data-label);display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:#758078;margin-bottom:2px}
+  .tbpa-combination-row small{font-size:11px}
+}
+
+
+/* FloraSelector multilingual selector */
+.tbpa-language-selector{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 12px;border:1px solid #d7ddd9;border-radius:8px;background:#fff}
+.tbpa-language-selector label{margin:0}
+.tbpa-language-selector select{min-width:150px;padding:6px 8px}
+.tbpa-language-brand{margin-left:auto;font-size:12px;color:#667085}
+@media (max-width:600px){.tbpa-language-selector{align-items:stretch}.tbpa-language-brand{margin-left:0;width:100%}}
