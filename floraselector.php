@@ -3,7 +3,7 @@
  * Plugin Name: FloraSelector
  * Plugin URI: https://floraselector.com/
  * Description: Free plant advisor for gardens, balconies and planters, with climate-based recommendations.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Ollicom Belgium
@@ -16,10 +16,10 @@
 if (!defined('ABSPATH')) exit;
 
 define('TBPA_PRO_VERSION', false);
-define('TBPA_VERSION', '1.0.3');
-// Keep the public plugin version at 1.0.3, but change the asset build whenever
-// JavaScript behaviour changes so browsers/CDNs cannot keep an older app.js.
-define('TBPA_BUILD', '1.0.3-i18n.2');
+define('TBPA_VERSION', '1.0.4');
+// Change the asset build whenever JavaScript behaviour changes so
+// browsers/CDNs cannot keep an older app.js.
+define('TBPA_BUILD', '1.0.4-top20-images.1');
 define('TBPA_DIR', plugin_dir_path(__FILE__));
 define('TBPA_URL', plugin_dir_url(__FILE__));
 
@@ -3949,57 +3949,28 @@ add_action('admin_post_tbpa_restore_backup',function(){
 function tbpa_premium_info_page(){
     if(!current_user_can('manage_options')) return;
     $lang=tbpa_current_language('admin');
-    $affiliate_url='https://floraselector.lemonsqueezy.com/checkout/buy/0360a7b7-9bbb-4914-ad0c-493a164908c5';
-    $pro_url='https://floraselector.lemonsqueezy.com/checkout/buy/cc99a442-472b-4af9-923f-8d08378f5069';
     $txt=array(
       'nl'=>array(
-        'title'=>'FloraSelector versies','intro'=>'Je gebruikt FloraSelector Free. Affiliate en Pro zijn afzonderlijke commerciële versies.','feature'=>'Functie','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','price'=>'Prijs','free_price'=>'€0','affiliate_price'=>'€49,95 / jaar','pro_price'=>'€119,95 / jaar','core'=>'Plantendatabase','custom'=>'Eigen planten','images'=>'Eigen afbeeldingen','addons'=>'Add-ons','plant_import'=>'Planten importeren','csv'=>'CSV import / export','shops'=>'Shop / affiliate-links','pdf'=>'PDF / print','pdf_logo'=>'Eigen PDF-logo / whitelabel','projects'=>'Opgeslagen projecten','customer'=>'Klantaccount voor projecten','updates'=>'Toekomstige updates','no'=>'Nee','yes'=>'Ja','max2'=>'Max. 2','max5'=>'Max. 5','max10'=>'Max. 10','buy_affiliate'=>'Affiliate kopen','buy_pro'=>'Pro kopen','included'=>'Gratis','note'=>'Add-ons kunnen in alle versies worden gebruikt en worden afzonderlijk aangeboden.'),
+        'title'=>'FloraSelector versies','intro'=>'Je gebruikt FloraSelector Free. Deze versie werkt zonder licentie en bevat de volledige basisselector. Affiliate en Pro zijn afzonderlijke commerciële versies.','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','core'=>'73 Core-planten met standaardafbeeldingen','countries'=>'Klimaat- en postcodeondersteuning voor Nederland, België, Duitsland en Frankrijk','custom'=>'Eigen planten en eigen afbeeldingen toevoegen','addons'=>'Regionale add-ons ondersteund','languages'=>'Nederlands, Engels, Duits en Frans','csv_no'=>'Geen CSV-import/export','shops_no'=>'Geen webshop- of affiliatelinks','projects_no'=>'Geen klantaccounts of opgeslagen projecten','pdf_no'=>'Geen PDF-export','csv_yes'=>'CSV-import en -export','shops2'=>'Tot 2 webshop- of affiliatelinks','shops5'=>'Tot 5 webshop- of affiliatelinks','projects10'=>'Klantaccounts en maximaal 10 opgeslagen projecten','pdf_yes'=>'PDF-export en afdrukweergave','pdf_logo'=>'Eigen logo in PDF-uitvoer','license'=>'Commerciële versie met licentie','more'=>'Meer informatie op FloraSelector.com','note'=>'Add-ons kunnen in alle versies worden gebruikt en worden afzonderlijk aangeboden.'),
       'en'=>array(
-        'title'=>'FloraSelector editions','intro'=>'You are using FloraSelector Free. Affiliate and Pro are separate commercial editions.','feature'=>'Feature','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','price'=>'Price','free_price'=>'€0','affiliate_price'=>'€49.95 / year','pro_price'=>'€119.95 / year','core'=>'Plant database','custom'=>'Custom plants','images'=>'Custom images','addons'=>'Add-ons','plant_import'=>'Plant import','csv'=>'CSV import / export','shops'=>'Shop / affiliate links','pdf'=>'PDF / print','pdf_logo'=>'Custom PDF logo / white label','projects'=>'Saved projects','customer'=>'Customer account for projects','updates'=>'Future updates','no'=>'No','yes'=>'Yes','max2'=>'Max. 2','max5'=>'Max. 5','max10'=>'Max. 10','buy_affiliate'=>'Buy Affiliate','buy_pro'=>'Buy Pro','included'=>'Free','note'=>'Add-ons can be used with all editions and are offered separately.'),
+        'title'=>'FloraSelector editions','intro'=>'You are using FloraSelector Free. This edition works without a license and includes the complete core selector. Affiliate and Pro are separate commercial editions.','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','core'=>'73 Core plants with standard images','countries'=>'Climate and postcode support for the Netherlands, Belgium, Germany and France','custom'=>'Add custom plants and custom images','addons'=>'Regional add-ons supported','languages'=>'Dutch, English, German and French','csv_no'=>'No CSV import/export','shops_no'=>'No shop or affiliate links','projects_no'=>'No customer accounts or saved projects','pdf_no'=>'No PDF export','csv_yes'=>'CSV import and export','shops2'=>'Up to 2 shop or affiliate links','shops5'=>'Up to 5 shop or affiliate links','projects10'=>'Customer accounts and up to 10 saved projects','pdf_yes'=>'PDF export and print output','pdf_logo'=>'Custom logo in PDF output','license'=>'Commercial edition with license','more'=>'More information on FloraSelector.com','note'=>'Add-ons can be used with all editions and are offered separately.'),
       'fr'=>array(
-        'title'=>'Versions FloraSelector','intro'=>'Vous utilisez FloraSelector Free. Affiliate et Pro sont des versions commerciales distinctes.','feature'=>'Fonction','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','price'=>'Prix','free_price'=>'0 €','affiliate_price'=>'49,95 € / an','pro_price'=>'119,95 € / an','core'=>'Base de données de plantes','custom'=>'Plantes personnalisées','images'=>'Images personnalisées','addons'=>'Add-ons','plant_import'=>'Import de plantes','csv'=>'Import / export CSV','shops'=>'Liens boutique / affiliation','pdf'=>'PDF / impression','pdf_logo'=>'Logo PDF personnalisé / marque blanche','projects'=>'Projets enregistrés','customer'=>'Compte client pour les projets','updates'=>'Mises à jour futures','no'=>'Non','yes'=>'Oui','max2'=>'Max. 2','max5'=>'Max. 5','max10'=>'Max. 10','buy_affiliate'=>'Acheter Affiliate','buy_pro'=>'Acheter Pro','included'=>'Gratuit','note'=>'Les add-ons peuvent être utilisés avec toutes les versions et sont proposés séparément.'),
+        'title'=>'Versions FloraSelector','intro'=>'Vous utilisez FloraSelector Free. Cette version fonctionne sans licence et comprend le sélecteur de base complet. Affiliate et Pro sont des versions commerciales distinctes.','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','core'=>'73 plantes Core avec images standard','countries'=>'Prise en charge du climat et des codes postaux pour les Pays-Bas, la Belgique, l’Allemagne et la France','custom'=>'Ajouter vos propres plantes et images','addons'=>'Add-ons régionaux pris en charge','languages'=>'Néerlandais, anglais, allemand et français','csv_no'=>'Pas d’import/export CSV','shops_no'=>'Pas de liens boutique ou affiliés','projects_no'=>'Pas de comptes clients ni de projets enregistrés','pdf_no'=>'Pas d’export PDF','csv_yes'=>'Import et export CSV','shops2'=>'Jusqu’à 2 liens boutique ou affiliés','shops5'=>'Jusqu’à 5 liens boutique ou affiliés','projects10'=>'Comptes clients et jusqu’à 10 projets enregistrés','pdf_yes'=>'Export PDF et impression','pdf_logo'=>'Logo personnalisé dans les PDF','license'=>'Version commerciale avec licence','more'=>'Plus d’informations sur FloraSelector.com','note'=>'Les add-ons peuvent être utilisés avec toutes les versions et sont proposés séparément.'),
       'de'=>array(
-        'title'=>'FloraSelector-Versionen','intro'=>'Sie verwenden FloraSelector Free. Affiliate und Pro sind separate kommerzielle Versionen.','feature'=>'Funktion','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','price'=>'Preis','free_price'=>'€0','affiliate_price'=>'€49,95 / Jahr','pro_price'=>'€119,95 / Jahr','core'=>'Pflanzendatenbank','custom'=>'Eigene Pflanzen','images'=>'Eigene Bilder','addons'=>'Add-ons','plant_import'=>'Pflanzen importieren','csv'=>'CSV-Import / -Export','shops'=>'Shop- / Affiliate-Links','pdf'=>'PDF / Drucken','pdf_logo'=>'Eigenes PDF-Logo / White-Label','projects'=>'Gespeicherte Projekte','customer'=>'Kundenkonto für Projekte','updates'=>'Zukünftige Updates','no'=>'Nein','yes'=>'Ja','max2'=>'Max. 2','max5'=>'Max. 5','max10'=>'Max. 10','buy_affiliate'=>'Affiliate kaufen','buy_pro'=>'Pro kaufen','included'=>'Kostenlos','note'=>'Add-ons können mit allen Versionen verwendet werden und werden separat angeboten.')
+        'title'=>'FloraSelector-Versionen','intro'=>'Sie verwenden FloraSelector Free. Diese Version funktioniert ohne Lizenz und enthält den vollständigen Basis-Selector. Affiliate und Pro sind separate kommerzielle Versionen.','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','core'=>'73 Core-Pflanzen mit Standardbildern','countries'=>'Klima- und Postleitzahlunterstützung für die Niederlande, Belgien, Deutschland und Frankreich','custom'=>'Eigene Pflanzen und Bilder hinzufügen','addons'=>'Regionale Add-ons werden unterstützt','languages'=>'Niederländisch, Englisch, Deutsch und Französisch','csv_no'=>'Kein CSV-Import/-Export','shops_no'=>'Keine Shop- oder Affiliate-Links','projects_no'=>'Keine Kundenkonten oder gespeicherten Projekte','pdf_no'=>'Kein PDF-Export','csv_yes'=>'CSV-Import und -Export','shops2'=>'Bis zu 2 Shop- oder Affiliate-Links','shops5'=>'Bis zu 5 Shop- oder Affiliate-Links','projects10'=>'Kundenkonten und bis zu 10 gespeicherte Projekte','pdf_yes'=>'PDF-Export und Druckausgabe','pdf_logo'=>'Eigenes Logo in der PDF-Ausgabe','license'=>'Kommerzielle Version mit Lizenz','more'=>'Mehr Informationen auf FloraSelector.com','note'=>'Add-ons können mit allen Versionen verwendet werden und werden separat angeboten.')
     );
     $t=$txt[$lang]??$txt['en'];
-    $yes='&#10003;';
-    $no='&#10005;';
     ?>
     <div class="wrap">
       <h1><?php echo esc_html($t['title']); ?></h1>
       <p><strong><?php echo esc_html($t['intro']); ?></strong></p>
-      <table class="widefat striped" style="max-width:1000px;margin:22px 0;">
-        <thead>
-          <tr>
-            <th><?php echo esc_html($t['feature']); ?></th>
-            <th><?php echo esc_html($t['free']); ?></th>
-            <th><?php echo esc_html($t['affiliate']); ?></th>
-            <th><?php echo esc_html($t['pro']); ?></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th><?php echo esc_html($t['price']); ?></th><td><strong><?php echo esc_html($t['free_price']); ?></strong></td><td><strong><?php echo esc_html($t['affiliate_price']); ?></strong></td><td><strong><?php echo esc_html($t['pro_price']); ?></strong></td></tr>
-          <tr><th><?php echo esc_html($t['core']); ?></th><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['custom']); ?></th><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['images']); ?></th><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['addons']); ?></th><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['plant_import']); ?></th><td><?php echo $no; ?></td><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['csv']); ?></th><td><?php echo $no; ?></td><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['shops']); ?></th><td><?php echo $no; ?></td><td><?php echo esc_html($t['max2']); ?></td><td><?php echo esc_html($t['max5']); ?></td></tr>
-          <tr><th><?php echo esc_html($t['pdf']); ?></th><td><?php echo $no; ?></td><td><?php echo $no; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['pdf_logo']); ?></th><td><?php echo $no; ?></td><td><?php echo $no; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['projects']); ?></th><td><?php echo $no; ?></td><td><?php echo $no; ?></td><td><?php echo esc_html($t['max10']); ?></td></tr>
-          <tr><th><?php echo esc_html($t['customer']); ?></th><td><?php echo $no; ?></td><td><?php echo $no; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr><th><?php echo esc_html($t['updates']); ?></th><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td><td><?php echo $yes; ?></td></tr>
-          <tr>
-            <th><?php echo esc_html($t['price']); ?></th>
-            <td><strong><?php echo esc_html($t['included']); ?></strong></td>
-            <td><a class="button button-primary" href="<?php echo esc_url($affiliate_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($t['buy_affiliate']); ?></a></td>
-            <td><a class="button button-primary" href="<?php echo esc_url($pro_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($t['buy_pro']); ?></a></td>
-          </tr>
-        </tbody>
-      </table>
+      <div style="max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:22px 0;">
+        <div class="card" style="max-width:none"><h2>FloraSelector <?php echo esc_html($t['free']); ?></h2><ul style="list-style:disc;padding-left:20px"><li><?php echo esc_html($t['core']); ?></li><li><?php echo esc_html($t['countries']); ?></li><li><?php echo esc_html($t['custom']); ?></li><li><?php echo esc_html($t['addons']); ?></li><li><?php echo esc_html($t['languages']); ?></li><li><?php echo esc_html($t['csv_no']); ?></li><li><?php echo esc_html($t['shops_no']); ?></li><li><?php echo esc_html($t['projects_no']); ?></li><li><?php echo esc_html($t['pdf_no']); ?></li></ul></div>
+        <div class="card" style="max-width:none"><h2>FloraSelector <?php echo esc_html($t['affiliate']); ?></h2><ul style="list-style:disc;padding-left:20px"><li><?php echo esc_html($t['core']); ?></li><li><?php echo esc_html($t['countries']); ?></li><li><?php echo esc_html($t['custom']); ?></li><li><?php echo esc_html($t['addons']); ?></li><li><?php echo esc_html($t['languages']); ?></li><li><?php echo esc_html($t['csv_yes']); ?></li><li><?php echo esc_html($t['shops2']); ?></li><li><?php echo esc_html($t['pdf_no']); ?></li><li><?php echo esc_html($t['license']); ?></li></ul></div>
+        <div class="card" style="max-width:none"><h2>FloraSelector <?php echo esc_html($t['pro']); ?></h2><ul style="list-style:disc;padding-left:20px"><li><?php echo esc_html($t['core']); ?></li><li><?php echo esc_html($t['countries']); ?></li><li><?php echo esc_html($t['custom']); ?></li><li><?php echo esc_html($t['addons']); ?></li><li><?php echo esc_html($t['languages']); ?></li><li><?php echo esc_html($t['csv_yes']); ?></li><li><?php echo esc_html($t['shops5']); ?></li><li><?php echo esc_html($t['projects10']); ?></li><li><?php echo esc_html($t['pdf_yes']); ?></li><li><?php echo esc_html($t['pdf_logo']); ?></li><li><?php echo esc_html($t['license']); ?></li></ul></div>
+      </div>
       <p><?php echo esc_html($t['note']); ?></p>
+      <p><a class="button button-primary" href="https://floraselector.com/" target="_blank" rel="noopener noreferrer"><?php echo esc_html($t['more']); ?></a></p>
     </div>
     <?php
 }

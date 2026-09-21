@@ -4,7 +4,7 @@ Tags: plants, garden, plant advisor, climate, flora
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,14 +12,12 @@ Climate-based plant advisor for gardens, balconies and planters.
 
 == Description ==
 
-FloraSelector helps visitors find suitable plants for their garden, balcony or planter based on local climate and growing conditions.
-
-Visitors can enter their preferences and growing conditions, and FloraSelector recommends matching plants from the available plant database.
+FloraSelector helps visitors find plants that match their garden, balcony or planter.
 
 The Free edition includes:
 
 * Climate-based plant recommendations
-* Built-in postal-code climate support for Belgium, the Netherlands, Germany and France
+* Postal-code climate support for Belgium, the Netherlands, Germany and France
 * Standard FloraSelector plant database
 * Standard FloraSelector image repository
 * Plant safety information
@@ -28,11 +26,11 @@ The Free edition includes:
 * Unlimited custom plants
 * Unlimited custom images
 * FloraSelector interface in Dutch, English, German and French
-* Support for additional regional data through FloraSelector add-ons
+* Regional add-on support
 
 FloraSelector is a complete standalone plugin and does not require a license.
 
-FloraSelector Affiliate and FloraSelector Pro are separate commercial editions distributed outside WordPress.org. Their premium implementation and commercial licensing functionality are not included in FloraSelector Free.
+FloraSelector Affiliate and FloraSelector Pro are separate commercial editions distributed outside WordPress.org. Premium code and the commercial licensing system are not included in this plugin.
 
 = External service =
 
@@ -44,7 +42,7 @@ This external asset service is used only when a WordPress administrator explicit
 
 The plugin requests only the public image files needed for the standard 73-plant Core catalogue. It does not send visitor profiles, plant-advisor answers, frontend postal codes, analytics data or commercial license information.
 
-Imported Core images are registered as WordPress Media Library attachments, with the image files stored under `wp-content/uploads/floraselector/core/`.
+The images are copied into the site's WordPress Media Library under `wp-content/uploads/floraselector/core/`.
 
 Storage/CDN provider: Cloudflare R2. Service owner: Ollicom Belgium / FloraSelector.com.
 
@@ -70,57 +68,52 @@ An informational page in the FloraSelector administration menu explains the sepa
 
 == Installation ==
 
-1. Install and activate the FloraSelector plugin.
-2. On activation, FloraSelector automatically creates a public `FloraSelector` page containing the plant advisor.
-3. Go to `FloraSelector > 1. Import images` and load the Core image catalogue.
-4. Import the missing standard plant images into your WordPress Media Library.
-5. Go to `FloraSelector > 2. Create pages` to verify or manage the FloraSelector page.
-6. Open the FloraSelector page and test the plant advisor.
+1. Install and activate FloraSelector Free.
+2. Go to `FloraSelector > 1. Import images`.
+3. Load the Core image catalogue and import the missing standard images.
+4. On activation, FloraSelector automatically creates the public `FloraSelector` page.
+5. Go to `FloraSelector > 2. Create pages` to verify or manage that page.
+6. Open the page and test the plant advisor.
 
-The standard plant database, postal-code data and climate data are already included with the plugin. No license is required for FloraSelector Free.
-
-== Screenshots ==
-
-1. FloraSelector plant advisor: visitors enter their location and growing conditions to receive climate-based plant recommendations.
-2. Climate and growing-condition selection, including sunlight, soil moisture, wind exposure, planting type, hardiness and flowering preference.
-3. Create a planting combination manually from the recommended plants or let FloraSelector automatically create a suitable combination and calculate plant quantities.
-4. Planting combination with calculated quantities, placement guidance, plant images, match scores and relevant plant characteristics.
-5. Plant climate data management with climate preferences for temperature, winter conditions, heat, rainfall, water needs, drought, waterlogging and wind.
-6. Multilingual FloraSelector visitor interface with Dutch, English, German and French language support, shown here in German.
+The standard plant database, postal code data and plant climate data are already included in the plugin.
 
 == Frequently Asked Questions ==
 
 = Does FloraSelector require a license? =
 
-No. FloraSelector Free is fully functional without a license.
+No. FloraSelector Free works without a license.
 
-= Does FloraSelector send visitor data to FloraSelector.com? =
+= Does the plugin send visitor data to FloraSelector.com? =
 
-No. Frontend plant-advisor answers and visitor data are not sent to FloraSelector.com or the FloraSelector Image Repository.
+No. The built-in external asset connection is used only when an administrator explicitly loads, verifies or imports standard images. Frontend plant-advisor answers are not sent to the asset service.
 
-The built-in external asset connection is used only when a WordPress administrator explicitly loads the Core image catalogue, verifies image links, or imports standard plant images.
+= Are Affiliate and Pro features locked inside this plugin? =
 
-= Are Affiliate and Pro features locked inside FloraSelector Free? =
-
-No. FloraSelector Affiliate and FloraSelector Pro are separate commercial editions distributed outside WordPress.org. Their premium implementation and licensing functionality are not included in FloraSelector Free.
+No. The commercial editions are distributed separately and their premium implementation is not included in FloraSelector Free.
 
 = How many custom plants and images can I add? =
 
-FloraSelector Free supports unlimited custom plants and unlimited custom images.
+FloraSelector Free supports Unlimited custom plants and custom images.
 
 == Changelog ==
 
+= 1.0.4 =
+* Added plant image thumbnails to the Top 20 recommendations.
+* Improved the Top 20 plant recommendation and selection interface.
+* Improved manual and automatic planting combinations.
+* Added clearer plant quantities and placement information for planting combinations.
+* Improved multilingual texts and frontend styling.
+
 = 1.0.3 =
-* First public WordPress.org release of FloraSelector.
-* Added complete Dutch, English, German and French language support for the FloraSelector interface.
-* Added separate visitor and administration language settings and a frontend language selector.
-* Added translated plant names and content from the maintained FloraSelector translation dataset.
-* Updated the Free, Affiliate and Pro information page with the current feature comparison and commercial edition information.
-* Clarified that customer accounts and saved projects are available only in FloraSelector Pro.
-* The automatically created FloraSelector page now uses the `floraselector` slug, with `floraselector-planten` as a fallback when the preferred slug is already in use.
-* Moved standard Core image delivery to the FloraSelector Cloudflare R2 asset service.
-* Removed the previous runtime catalogue scan from the Free image workflow.
-* Standard Core images are imported into the WordPress Media Library and stored under `uploads/floraselector/core/`.
+* Added complete FloraSelector language handling for Dutch, English, German and French, matching the commercial edition structure.
+* Added separate visitor and administration language settings plus a frontend language selector.
+* Added translated plant names/content from the maintained FloraSelector translation dataset.
+* Updated the Free / Affiliate / Pro information page to the current feature matrix and removed outdated yearly-price text.
+* Corrected the image-import status label and clarified that customer accounts and saved projects are available only in Pro.
+* The automatically created selector page now uses the `floraselector` slug (with `floraselector-planten` as conflict fallback).
+* Moved standard Core image delivery to Cloudflare R2 at assets.floraselector.com.
+* Removed the runtime Piwigo catalogue scan from the Free image workflow.
+* Standard Core images are now stored locally under `uploads/floraselector/core/`.
 * Existing image filenames and stable plant IDs are preserved.
 
 = 1.0.2 =
@@ -132,7 +125,7 @@ FloraSelector Free supports unlimited custom plants and unlimited custom images.
 * WordPress.org review compliance update: enqueued admin assets, hardened backup restore, corrected writable storage, source documentation and external-service disclosure.
 
 = 1.0.0 =
-* Initial development release of FloraSelector Free.
+* Initial public release of FloraSelector Free.
 * Standalone Free edition without commercial licensing code.
 * Includes the core plant advisor, climate data, standard plants and repository integration.
 

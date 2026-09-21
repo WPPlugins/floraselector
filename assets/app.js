@@ -898,8 +898,34 @@ function render(){
       const label=document.createElement("label");
       label.className="tbpa-top20-option";
       label.dataset.area=String(x.p.area||1);
-      label.innerHTML=`<input type="checkbox" class="tbpa-combination-choice" value="${esc(x.p.name)}" data-name="${esc(x.p.name)}" aria-label="${esc(tbpaR("choosePlantAria","Choose %s for the planting combination").replace("%s",x.p.name))}"><span><strong>${esc(x.p.name)}</strong><small>${x.score}%</small><small class="tbpa-picker-quantity">± ${x.count} ${tbpaR(x.count===1?"plant":"plants","plants")} ${tbpaR("atFullPlantingDensity","at full planting density")}</small></span>`;
+      const imageUrl=tbpaPlantImageUrl(x.p);
+      const imageButton=imageUrl?`<button type="button" class="tbpa-top20-thumb" data-image-url="${esc(imageUrl)}" data-image-alt="${esc(x.p.name)}" aria-label="${esc(x.p.name)}"><img src="${esc(imageUrl)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.tbpa-top20-thumb').style.display='none';"></button>`:"";
+      label.innerHTML=`<input type="checkbox" class="tbpa-combination-choice" value="${esc(x.p.name)}" data-name="${esc(x.p.name)}" aria-label="${esc(tbpaR("choosePlantAria","Choose %s for the planting combination").replace("%s",x.p.name))}">${imageButton}<span><strong>${esc(x.p.name)}</strong><small>${x.score}%</small><small class="tbpa-picker-quantity">± ${x.count} ${tbpaR(x.count===1?"plant":"plants","plants")} ${tbpaR("atFullPlantingDensity","at full planting density")}</small></span>`;
       picker.appendChild(label);
+    });
+    picker.querySelectorAll(".tbpa-top20-thumb").forEach(button=>{
+      button.addEventListener("click",event=>{
+        event.preventDefault();
+        event.stopPropagation();
+        const url=button.dataset.imageUrl||"";
+        if(!url)return;
+        let lightbox=document.querySelector(".tbpa-image-lightbox");
+        if(!lightbox){
+          lightbox=document.createElement("div");
+          lightbox.className="tbpa-image-lightbox";
+          lightbox.hidden=true;
+          lightbox.innerHTML='<button type="button" class="tbpa-image-lightbox-close" aria-label="Close">×</button><img src="" alt="">';
+          document.body.appendChild(lightbox);
+          const close=()=>{lightbox.hidden=true;document.body.classList.remove("tbpa-image-lightbox-open");};
+          lightbox.addEventListener("click",e=>{if(e.target===lightbox||e.target.closest(".tbpa-image-lightbox-close"))close();});
+          document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lightbox.hidden)close();});
+        }
+        const img=lightbox.querySelector("img");
+        img.src=url;
+        img.alt=button.dataset.imageAlt||"";
+        lightbox.hidden=false;
+        document.body.classList.add("tbpa-image-lightbox-open");
+      });
     });
     const countControl=app.querySelector('.tbpa-combination-controls label');
     const updateManualMode=()=>{
