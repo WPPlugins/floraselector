@@ -1,0 +1,162 @@
+{
+  "NL": {
+    "nl": "Nederland",
+    "en": "Netherlands",
+    "fr": "Pays-Bas",
+    "de": "Niederlande",
+    "sv": "Nederländerna",
+    "nb": "Nederland",
+    "da": "Nederlandene",
+    "es": "Países Bajos"
+  },
+  "BE": {
+    "nl": "België",
+    "en": "Belgium",
+    "fr": "Belgique",
+    "de": "Belgien",
+    "sv": "Belgien",
+    "nb": "Belgia",
+    "da": "Belgien",
+    "es": "Bélgica"
+  },
+  "DE": {
+    "nl": "Duitsland",
+    "en": "Germany",
+    "fr": "Allemagne",
+    "de": "Deutschland",
+    "sv": "Tyskland",
+    "nb": "Tyskland",
+    "da": "Tyskland",
+    "es": "Alemania"
+  },
+  "FR": {
+    "nl": "Frankrijk",
+    "en": "France",
+    "fr": "France",
+    "de": "Frankreich",
+    "sv": "Frankrike",
+    "nb": "Frankrike",
+    "da": "Frankrig",
+    "es": "Francia"
+  },
+  "LU": {
+    "nl": "Luxemburg",
+    "en": "Luxembourg",
+    "fr": "Luxembourg",
+    "de": "Luxemburg",
+    "sv": "Luxemburg",
+    "nb": "Luxembourg",
+    "da": "Luxembourg",
+    "es": "Luxemburgo"
+  },
+  "AT": {
+    "nl": "Oostenrijk",
+    "en": "Austria",
+    "fr": "Autriche",
+    "de": "Österreich",
+    "sv": "Österrike",
+    "nb": "Østerrike",
+    "da": "Østrig",
+    "es": "Austria"
+  },
+  "CH": {
+    "nl": "Zwitserland",
+    "en": "Switzerland",
+    "fr": "Suisse",
+    "de": "Schweiz",
+    "sv": "Schweiz",
+    "nb": "Sveits",
+    "da": "Schweiz",
+    "es": "Suiza"
+  },
+  "ES": {
+    "nl": "Spanje",
+    "en": "Spain",
+    "fr": "Espagne",
+    "de": "Spanien",
+    "sv": "Spanien",
+    "nb": "Spania",
+    "da": "Spanien",
+    "es": "España"
+  },
+  "PT": {
+    "nl": "Portugal",
+    "en": "Portugal",
+    "fr": "Portugal",
+    "de": "Portugal",
+    "sv": "Portugal",
+    "nb": "Portugal",
+    "da": "Portugal",
+    "es": "Portugal"
+  },
+  "IT": {
+    "nl": "Italië",
+    "en": "Italy",
+    "fr": "Italie",
+    "de": "Italien",
+    "sv": "Italien",
+    "nb": "Italia",
+    "da": "Italien",
+    "es": "Italia"
+  },
+  "GB": {
+    "nl": "Verenigd Koninkrijk",
+    "en": "United Kingdom",
+    "fr": "Royaume-Uni",
+    "de": "Vereinigtes Königreich",
+    "sv": "Storbritannien",
+    "nb": "Storbritannia",
+    "da": "Storbritannien",
+    "es": "Reino Unido"
+  },
+  "IE": {
+    "nl": "Ierland",
+    "en": "Ireland",
+    "fr": "Irlande",
+    "de": "Irland",
+    "sv": "Irland",
+    "nb": "Irland",
+    "da": "Irland",
+    "es": "Irlanda"
+  },
+  "DK": {
+    "nl": "Denemarken",
+    "en": "Denmark",
+    "fr": "Danemark",
+    "de": "Dänemark",
+    "sv": "Danmark",
+    "nb": "Danmark",
+    "da": "Danmark",
+    "es": "Dinamarca"
+  },
+  "NO": {
+    "nl": "Noorwegen",
+    "en": "Norway",
+    "fr": "Norvège",
+    "de": "Norwegen",
+    "sv": "Norge",
+    "nb": "Norge",
+    "da": "Norge",
+    "es": "Noruega"
+  },
+  "SE": {
+    "nl": "Zweden",
+    "en": "Sweden",
+    "fr": "Suède",
+    "de": "Schweden",
+    "sv": "Sverige",
+    "nb": "Sverige",
+    "da": "Sverige",
+    "es": "Suecia"
+  },
+  "FI": {
+    "nl": "Finland",
+    "en": "Finland",
+    "fr": "Finlande",
+    "de": "Finnland",
+    "sv": "Finland",
+    "nb": "Finland",
+    "da": "Finland",
+    "es": "Finlandia"
+  }
+}

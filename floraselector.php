@@ -3,7 +3,7 @@
  * Plugin Name: FloraSelector
  * Plugin URI: https://floraselector.com/
  * Description: Free plant advisor for gardens, balconies and planters, with climate-based recommendations.
- * Version: 1.0.4
+ * Version: 1.0.7
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Ollicom Belgium
@@ -16,12 +16,12 @@
 if (!defined('ABSPATH')) exit;
 
 define('TBPA_PRO_VERSION', false);
-define('TBPA_VERSION', '1.0.4');
-// Change the asset build whenever JavaScript behaviour changes so
-// browsers/CDNs cannot keep an older app.js.
-define('TBPA_BUILD', '1.0.4-top20-images.1');
+define('TBPA_VERSION', '1.0.7');
+// Asset build changes with each release to refresh browser/CDN caches.
+define('TBPA_BUILD', '1.0.7');
 define('TBPA_DIR', plugin_dir_path(__FILE__));
 define('TBPA_URL', plugin_dir_url(__FILE__));
+require_once TBPA_DIR . 'includes/localization.php';
 
 
 function tbpa_safe_put_contents($path, $data) {
@@ -37,6 +37,10 @@ function tbpa_supported_languages() {
         'nl' => 'Nederlands',
         'fr' => 'Français',
         'de' => 'Deutsch',
+        'sv' => 'Svenska',
+        'nb' => 'Norsk (bokmål)',
+        'da' => 'Dansk',
+        'es' => 'Español',
     );
 }
 
@@ -72,18 +76,13 @@ function tbpa_enabled_countries() {
 function tbpa_country_label($code, $context = 'frontend') {
     $lang = tbpa_current_language($context === 'admin' ? 'admin' : 'frontend');
     $code = strtoupper((string) $code);
+    // Core owns the known country names, including countries from older add-ons.
+    $labels = tbpa_translation_data('countries-i18n');
+    if (!empty($labels[$code][$lang])) return $labels[$code][$lang];
     if (function_exists('tbpa_addon_country_label')) {
-        $addon_label = tbpa_addon_country_label($code, $lang);
-        if ($addon_label !== '') return $addon_label;
+        $label = tbpa_addon_country_label($code, $lang);
+        if ($label !== '') return $label;
     }
-    $core_labels = array(
-        'NL'=>array('nl'=>'Nederland','en'=>'Netherlands','fr'=>'Pays-Bas','de'=>'Niederlande'),
-        'BE'=>array('nl'=>'België','en'=>'Belgium','fr'=>'Belgique','de'=>'Belgien'),
-        'DE'=>array('nl'=>'Duitsland','en'=>'Germany','fr'=>'Allemagne','de'=>'Deutschland'),
-        'FR'=>array('nl'=>'Frankrijk','en'=>'France','fr'=>'France','de'=>'Frankreich'),
-    );
-    if (isset($core_labels[$code][$lang])) return $core_labels[$code][$lang];
-    if (isset($core_labels[$code]['en'])) return $core_labels[$code]['en'];
     return $code;
 }
 
@@ -95,30 +94,50 @@ function tbpa_country_settings_text($key) {
             'en'=>'Countries available in FloraSelector',
             'fr'=>'Pays disponibles dans FloraSelector',
             'de'=>'In FloraSelector verfügbare Länder',
+            'sv'=>'Tillgängliga länder i FloraSelector',
+            'nb'=>'Tilgjengelige land i FloraSelector',
+            'da'=>'Tilgængelige lande i FloraSelector',
+            'es'=>'Países disponibles en FloraSelector',
         ),
         'help' => array(
             'nl'=>'Bepaal welke ondersteunde landen bezoekers in het landkeuzeveld van FloraSelector kunnen kiezen. Deze instelling geldt alleen voor de FloraSelector-plugin en niet voor de rest van de website.',
             'en'=>'Choose which supported countries visitors can select in FloraSelector’s country field. This setting applies only to the FloraSelector plugin and not to the rest of the website.',
             'fr'=>'Choisissez les pays pris en charge que les visiteurs peuvent sélectionner dans le champ pays de FloraSelector. Ce réglage s’applique uniquement à l’extension FloraSelector et non au reste du site.',
             'de'=>'Legen Sie fest, welche unterstützten Länder Besucher im Länderfeld von FloraSelector auswählen können. Diese Einstellung gilt nur für das FloraSelector-Plugin und nicht für den Rest der Website.',
+            'sv'=>'Välj vilka länder som stöds och som besökare kan välja i FloraSelectors landfält. Inställningen gäller endast FloraSelector, inte resten av webbplatsen.',
+            'nb'=>'Velg hvilke støttede land besøkende kan velge i landfeltet i FloraSelector. Denne innstillingen gjelder bare FloraSelector, ikke resten av nettstedet.',
+            'da'=>'Vælg, hvilke understøttede lande besøgende kan vælge i FloraSelectors landefelt. Indstillingen gælder kun FloraSelector og ikke resten af webstedet.',
+            'es'=>'Elige qué países compatibles pueden seleccionar los visitantes en el campo de país de FloraSelector. Este ajuste solo se aplica a FloraSelector, no al resto del sitio web.',
         ),
         'climate' => array(
             'nl'=>'Alleen landen waarvoor deze FloraSelector-versie postcode- en klimaatdata bevat, kunnen worden geselecteerd.',
             'en'=>'Only countries for which this FloraSelector version contains postcode and climate data can be selected.',
             'fr'=>'Seuls les pays pour lesquels cette version de FloraSelector contient des données de codes postaux et de climat peuvent être sélectionnés.',
             'de'=>'Es können nur Länder ausgewählt werden, für die diese FloraSelector-Version Postleitzahl- und Klimadaten enthält.',
+            'sv'=>'Endast länder som den här versionen av FloraSelector har postnummer- och klimatdata för kan väljas.',
+            'nb'=>'Bare land som denne versjonen av FloraSelector har postnummer- og klimadata for, kan velges.',
+            'da'=>'Kun lande, som denne version af FloraSelector indeholder postnummer- og klimadata for, kan vælges.',
+            'es'=>'Solo se pueden seleccionar los países para los que esta versión de FloraSelector contiene datos de códigos postales y clima.',
         ),
         'free' => array(
             'nl'=>'FloraSelector Free legt geen maximum op: je kunt één, meerdere of alle beschikbare landen activeren.',
             'en'=>'FloraSelector Free has no country limit: you can enable one, several, or all available countries.',
             'fr'=>'FloraSelector Free n’impose aucune limite de pays : vous pouvez activer un, plusieurs ou tous les pays disponibles.',
             'de'=>'FloraSelector Free hat keine Länderbegrenzung: Sie können ein, mehrere oder alle verfügbaren Länder aktivieren.',
+            'sv'=>'FloraSelector Free har ingen landsgräns: du kan aktivera ett, flera eller alla tillgängliga länder.',
+            'nb'=>'FloraSelector Free har ingen landegrense: du kan aktivere ett, flere eller alle tilgjengelige land.',
+            'da'=>'FloraSelector Free har ingen landegrænse: Du kan aktivere ét, flere eller alle tilgængelige lande.',
+            'es'=>'FloraSelector Free no tiene límite de países: puedes activar uno, varios o todos los países disponibles.',
         ),
         'required' => array(
             'nl'=>'Selecteer minimaal één land.',
             'en'=>'Select at least one country.',
             'fr'=>'Sélectionnez au moins un pays.',
             'de'=>'Wählen Sie mindestens ein Land aus.',
+            'sv'=>'Välj minst ett land.',
+            'nb'=>'Velg minst ett land.',
+            'da'=>'Vælg mindst ét land.',
+            'es'=>'Selecciona al menos un país.',
         ),
     );
     return isset($texts[$key][$lang]) ? $texts[$key][$lang] : (isset($texts[$key]['en']) ? $texts[$key]['en'] : $key);
@@ -144,7 +163,8 @@ function tbpa_language_mode($context = 'frontend') {
 
 function tbpa_language_from_locale($locale) {
     $locale = strtolower(str_replace('_', '-', (string) $locale));
-    foreach (array('en','nl','fr','de') as $code) {
+    if ($locale === 'no' || strpos($locale, 'no-') === 0) return 'nb';
+    foreach (array('en','nl','fr','de','sv','nb','da','es') as $code) {
         if ($locale === $code || strpos($locale, $code . '-') === 0) return $code;
     }
     return 'en';
@@ -165,7 +185,7 @@ function tbpa_current_language($context = 'frontend') {
     // previously selected another language.
     if ($context === 'frontend' && $forced === 'auto' && isset($_COOKIE['tbpa_frontend_lang'])) {
         $visitor_lang = sanitize_key(wp_unslash($_COOKIE['tbpa_frontend_lang']));
-        if (in_array($visitor_lang, array('nl', 'en', 'fr', 'de'), true)) {
+        if (in_array($visitor_lang, array_keys(tbpa_supported_languages()), true)) {
             return $visitor_lang;
         }
     }
@@ -203,6 +223,386 @@ function tbpa_current_language($context = 'frontend') {
 
 function tbpa_i18n_catalog() {
     return array(
+        'sv' => array(
+            'petSafety' => 'Säkerhet för husdjur',
+            'childSafety' => 'Säkerhet för barn',
+            'safe' => 'Säker',
+            'caution' => 'Försiktighet',
+            'toxic' => 'Giftig',
+            'unknownSafety' => 'Okänd',
+            'safetyNoKnownRisk' => 'Ingen känd risk',
+            'safetyCaution' => 'Var försiktig',
+            'safetyToxicIfIngested' => 'Giftig vid förtäring',
+            'language_settings' => 'FloraSelector-språk',
+            'flora_only_title' => 'Dessa inställningar gäller endast FloraSelector.',
+            'flora_only_help' => 'De ändrar inte språket i WordPress, ditt tema, andra tillägg eller resten av webbplatsen.',
+            'visitor_language_title' => 'FloraSelector-språk för besökare',
+            'visitor_language_label' => 'Tilläggets språk för besökare',
+            'visitor_language_help' => 'Styr endast språket i FloraSelector som visas för webbplatsens besökare.',
+            'visitor_language_auto_help' => 'Automatiskt läge följer sidans eller webbplatsens aktiva språk när det är tillgängligt. Besökare kan fortfarande ändra språk i FloraSelector.',
+            'admin_language_title' => 'FloraSelector-språk för administration',
+            'admin_language_label' => 'Tilläggets administratörsspråk',
+            'admin_language_help' => 'Styr endast språket på FloraSelectors administrationssidor i WordPress.',
+            'admin_language_auto_help' => 'Automatiskt läge följer den aktuella WordPress-användarens gränssnittsspråk, med webbplatsens språk som reserv.',
+            'automatic_frontend' => 'Automatiskt / Följ sidans eller webbplatsens språk',
+            'automatic_admin' => 'Automatiskt / Följ WordPress-användarens språk',
+            'currently_active_plugin_language' => 'Aktuellt FloraSelector-språk för besökare',
+            'currently_active_admin_language' => 'Aktuellt administratörsspråk i FloraSelector',
+            'language_mode' => 'Språkläge',
+            'automatic' => 'Automatiskt / Följ webbplatsens språk',
+            'automatic_help' => 'På webbplatsen följer FloraSelector sidans eller webbplatsens språk. I WordPress-administrationen följer det användarens eller webbplatsens språk.',
+            'forced_help' => 'Välj ett fast språk endast om FloraSelector ska ignorera webbplatsens aktiva språk.',
+            'save_language' => 'Spara språkinställningar',
+            'language_saved' => 'Språkinställningarna har sparats.',
+            'detected_language' => 'Identifierat språk',
+            'invalid_country' => 'Välj ett giltigt land.',
+            'invalid_postcode' => 'Ange ett giltigt postnummer.',
+            'invalid_postcode_country' => 'Ange ett giltigt postnummer för det valda landet.',
+            'postcode_not_found' => 'Postnumret hittades inte i den lokala postnummer- och klimatdatabasen.',
+            'climate_db_unreadable' => 'Den lokala klimatdatabasen kunde inte läsas.',
+            'postcode_outside_climate_db' => 'Postnumret omfattas ännu inte av den lokala klimatdatabasen.',
+            'local_climate_database' => 'Lokal klimatdatabas',
+            'regional_climate_profile' => 'Regional klimatprofil',
+            'climate_determination' => 'Klimatbestämning',
+            'advisor_title' => 'Växtrådgivare',
+            'advisor_intro' => 'Hitta växter som passar din trädgård, balkong eller planteringslåda.',
+            'country' => 'Land',
+            'select_country' => 'Välj land',
+            'postcode' => 'Postnummer',
+            'continue' => 'Fortsätt',
+            'back' => 'Tillbaka',
+            'next' => 'Nästa',
+            'results' => 'Resultat',
+            'your_advice' => 'Dina växtråd',
+            'no_results' => 'Inga matchande växter hittades.',
+            'loading' => 'Läser in…',
+            'search' => 'Sök',
+            'filter' => 'Filtrera',
+            'clear_filters' => 'Rensa filter',
+            'sun' => 'Sol',
+            'partial_shade' => 'Halvskugga',
+            'shade' => 'Skugga',
+            'moisture' => 'Fuktighet',
+            'dry' => 'Torr',
+            'normal' => 'Normal',
+            'moist' => 'Fuktig',
+            'soil' => 'Jord',
+            'height' => 'Höjd',
+            'flowering' => 'Blomningstid',
+            'hardiness' => 'Vinterhärdighet',
+            'evergreen' => 'Vintergrön',
+            'yes' => 'Ja',
+            'no' => 'Nej',
+            'details' => 'Detaljer',
+            'show_details' => 'Visa detaljer',
+            'hide_details' => 'Dölj detaljer',
+            'plant_name' => 'Växtnamn',
+            'botanical_name' => 'Botaniskt namn',
+            'location' => 'Plats',
+            'garden' => 'Trädgård',
+            'balcony' => 'Balkong',
+            'planter' => 'Planteringslåda',
+            'exposure' => 'Ljusförhållanden',
+            'water' => 'Vattenbehov',
+            'pollinators' => 'Gynnar pollinatörer',
+            'native' => 'Inhemsk',
+            'pet_safe' => 'Säker för husdjur',
+            'unknown' => 'Okänd',
+            'close' => 'Stäng',
+            'print' => 'Skriv ut',
+            'download' => 'Ladda ner',
+            'advice_summary' => 'Sammanfattning av råden',
+            'climate_zone' => 'Klimatzon',
+            'region' => 'Region',
+            'invalid_selection' => 'Välj ett giltigt alternativ.',
+            'try_again' => 'Försök igen.',
+            'ollicom_created_by' => 'Skapad av Ollicom Belgium',
+        ),
+        'nb' => array(
+            'petSafety' => 'Sikkerhet for kjæledyr',
+            'childSafety' => 'Sikkerhet for barn',
+            'safe' => 'Trygg',
+            'caution' => 'Forsiktighet',
+            'toxic' => 'Giftig',
+            'unknownSafety' => 'Ukjent',
+            'safetyNoKnownRisk' => 'Ingen kjent risiko',
+            'safetyCaution' => 'Vær forsiktig',
+            'safetyToxicIfIngested' => 'Giftig ved inntak',
+            'language_settings' => 'FloraSelector-språk',
+            'flora_only_title' => 'Disse innstillingene gjelder bare FloraSelector.',
+            'flora_only_help' => 'De endrer ikke språket i WordPress, temaet ditt, andre utvidelser eller resten av nettstedet.',
+            'visitor_language_title' => 'FloraSelector-språk for besøkende',
+            'visitor_language_label' => 'Utvidelsens språk for besøkende',
+            'visitor_language_help' => 'Styrer bare språket i FloraSelector som vises til besøkende på nettstedet.',
+            'visitor_language_auto_help' => 'Automatisk modus følger sidens eller nettstedets aktive språk når det er tilgjengelig. Besøkende kan fortsatt endre språk i FloraSelector.',
+            'admin_language_title' => 'FloraSelector-språk for administrasjon',
+            'admin_language_label' => 'Utvidelsens administrasjonsspråk',
+            'admin_language_help' => 'Styrer bare språket på FloraSelectors administrasjonssider i WordPress.',
+            'admin_language_auto_help' => 'Automatisk modus følger grensesnittspråket til den gjeldende WordPress-brukeren, med nettstedets språk som reserve.',
+            'automatic_frontend' => 'Automatisk / Følg sidens eller nettstedets språk',
+            'automatic_admin' => 'Automatisk / Følg WordPress-brukerens språk',
+            'currently_active_plugin_language' => 'Aktivt FloraSelector-språk for besøkende',
+            'currently_active_admin_language' => 'Aktivt administrasjonsspråk i FloraSelector',
+            'language_mode' => 'Språkmodus',
+            'automatic' => 'Automatisk / Følg nettstedets språk',
+            'automatic_help' => 'På nettstedet følger FloraSelector sidens eller nettstedets språk. I WordPress-administrasjonen følger det brukerens eller nettstedets språk.',
+            'forced_help' => 'Velg et fast språk bare hvis FloraSelector skal ignorere nettstedets aktive språk.',
+            'save_language' => 'Lagre språkinnstillinger',
+            'language_saved' => 'Språkinnstillingene er lagret.',
+            'detected_language' => 'Registrert språk',
+            'invalid_country' => 'Velg et gyldig land.',
+            'invalid_postcode' => 'Skriv inn et gyldig postnummer.',
+            'invalid_postcode_country' => 'Skriv inn et gyldig postnummer for det valgte landet.',
+            'postcode_not_found' => 'Postnummeret ble ikke funnet i den lokale postnummer- og klimadatabasen.',
+            'climate_db_unreadable' => 'Den lokale klimadatabasen kunne ikke leses.',
+            'postcode_outside_climate_db' => 'Postnummeret er ennå ikke dekket av den lokale klimadatabasen.',
+            'local_climate_database' => 'Lokal klimadatabase',
+            'regional_climate_profile' => 'Regional klimaprofil',
+            'climate_determination' => 'Klimaberegning',
+            'advisor_title' => 'Planterådgiver',
+            'advisor_intro' => 'Finn planter som passer til hagen, balkongen eller plantekassen din.',
+            'country' => 'Land',
+            'select_country' => 'Velg land',
+            'postcode' => 'Postnummer',
+            'continue' => 'Fortsett',
+            'back' => 'Tilbake',
+            'next' => 'Neste',
+            'results' => 'Resultater',
+            'your_advice' => 'Ditt planteråd',
+            'no_results' => 'Fant ingen planter som passer.',
+            'loading' => 'Laster inn…',
+            'search' => 'Søk',
+            'filter' => 'Filtrer',
+            'clear_filters' => 'Nullstill filtre',
+            'sun' => 'Sol',
+            'partial_shade' => 'Halvskygge',
+            'shade' => 'Skygge',
+            'moisture' => 'Fuktighet',
+            'dry' => 'Tørr',
+            'normal' => 'Normal',
+            'moist' => 'Fuktig',
+            'soil' => 'Jord',
+            'height' => 'Høyde',
+            'flowering' => 'Blomstringstid',
+            'hardiness' => 'Vinterherdighet',
+            'evergreen' => 'Eviggrønn',
+            'yes' => 'Ja',
+            'no' => 'Nei',
+            'details' => 'Detaljer',
+            'show_details' => 'Vis detaljer',
+            'hide_details' => 'Skjul detaljer',
+            'plant_name' => 'Plantenavn',
+            'botanical_name' => 'Botanisk navn',
+            'location' => 'Plassering',
+            'garden' => 'Hage',
+            'balcony' => 'Balkong',
+            'planter' => 'Plantekasse',
+            'exposure' => 'Lysforhold',
+            'water' => 'Vannbehov',
+            'pollinators' => 'Pollinatorvennlig',
+            'native' => 'Stedegen',
+            'pet_safe' => 'Trygg for kjæledyr',
+            'unknown' => 'Ukjent',
+            'close' => 'Lukk',
+            'print' => 'Skriv ut',
+            'download' => 'Last ned',
+            'advice_summary' => 'Oppsummering av rådene',
+            'climate_zone' => 'Klimasone',
+            'region' => 'Region',
+            'invalid_selection' => 'Velg et gyldig alternativ.',
+            'try_again' => 'Prøv igjen.',
+            'ollicom_created_by' => 'Laget av Ollicom Belgium',
+        ),
+        'da' => array(
+            'petSafety' => 'Sikkerhed for kæledyr',
+            'childSafety' => 'Sikkerhed for børn',
+            'safe' => 'Sikker',
+            'caution' => 'Forsigtighed',
+            'toxic' => 'Giftig',
+            'unknownSafety' => 'Ukendt',
+            'safetyNoKnownRisk' => 'Ingen kendt risiko',
+            'safetyCaution' => 'Vær forsigtig',
+            'safetyToxicIfIngested' => 'Giftig ved indtagelse',
+            'language_settings' => 'FloraSelector-sprog',
+            'flora_only_title' => 'Disse indstillinger gælder kun FloraSelector.',
+            'flora_only_help' => 'De ændrer ikke sproget i WordPress, dit tema, andre plugins eller resten af webstedet.',
+            'visitor_language_title' => 'FloraSelector-sprog for besøgende',
+            'visitor_language_label' => 'Pluginets sprog for besøgende',
+            'visitor_language_help' => 'Styrer kun sproget i FloraSelector, som vises til besøgende på webstedet.',
+            'visitor_language_auto_help' => 'Automatisk tilstand følger sidens eller webstedets aktive sprog, når det er tilgængeligt. Besøgende kan stadig ændre sprog i FloraSelector.',
+            'admin_language_title' => 'FloraSelector-sprog til administration',
+            'admin_language_label' => 'Pluginets administrationssprog',
+            'admin_language_help' => 'Styrer kun sproget på FloraSelectors administrationssider i WordPress.',
+            'admin_language_auto_help' => 'Automatisk tilstand følger den aktuelle WordPress-brugers grænsefladesprog med webstedets sprog som reserve.',
+            'automatic_frontend' => 'Automatisk / Følg sidens eller webstedets sprog',
+            'automatic_admin' => 'Automatisk / Følg WordPress-brugerens sprog',
+            'currently_active_plugin_language' => 'Aktuelt FloraSelector-sprog for besøgende',
+            'currently_active_admin_language' => 'Aktuelt administrationssprog i FloraSelector',
+            'language_mode' => 'Sprogtilstand',
+            'automatic' => 'Automatisk / Følg webstedets sprog',
+            'automatic_help' => 'På webstedet følger FloraSelector sidens eller webstedets sprog. I WordPress-administrationen følger det brugerens eller webstedets sprog.',
+            'forced_help' => 'Vælg kun et fast sprog, hvis FloraSelector skal ignorere webstedets aktive sprog.',
+            'save_language' => 'Gem sprogindstillinger',
+            'language_saved' => 'Sprogindstillingerne er gemt.',
+            'detected_language' => 'Registreret sprog',
+            'invalid_country' => 'Vælg et gyldigt land.',
+            'invalid_postcode' => 'Indtast et gyldigt postnummer.',
+            'invalid_postcode_country' => 'Indtast et gyldigt postnummer for det valgte land.',
+            'postcode_not_found' => 'Postnummeret blev ikke fundet i den lokale postnummer- og klimadatabase.',
+            'climate_db_unreadable' => 'Den lokale klimadatabase kunne ikke læses.',
+            'postcode_outside_climate_db' => 'Postnummeret er endnu ikke dækket af den lokale klimadatabase.',
+            'local_climate_database' => 'Lokal klimadatabase',
+            'regional_climate_profile' => 'Regional klimaprofil',
+            'climate_determination' => 'Klimabestemmelse',
+            'advisor_title' => 'Planterådgiver',
+            'advisor_intro' => 'Find planter, der passer til din have, altan eller plantekasse.',
+            'country' => 'Land',
+            'select_country' => 'Vælg land',
+            'postcode' => 'Postnummer',
+            'continue' => 'Fortsæt',
+            'back' => 'Tilbage',
+            'next' => 'Næste',
+            'results' => 'Resultater',
+            'your_advice' => 'Din planteanbefaling',
+            'no_results' => 'Ingen passende planter fundet.',
+            'loading' => 'Indlæser…',
+            'search' => 'Søg',
+            'filter' => 'Filtrer',
+            'clear_filters' => 'Ryd filtre',
+            'sun' => 'Sol',
+            'partial_shade' => 'Halvskygge',
+            'shade' => 'Skygge',
+            'moisture' => 'Fugtighed',
+            'dry' => 'Tør',
+            'normal' => 'Normal',
+            'moist' => 'Fugtig',
+            'soil' => 'Jord',
+            'height' => 'Højde',
+            'flowering' => 'Blomstringstid',
+            'hardiness' => 'Vinterhårdførhed',
+            'evergreen' => 'Stedsegrøn',
+            'yes' => 'Ja',
+            'no' => 'Nej',
+            'details' => 'Detaljer',
+            'show_details' => 'Vis detaljer',
+            'hide_details' => 'Skjul detaljer',
+            'plant_name' => 'Plantenavn',
+            'botanical_name' => 'Botanisk navn',
+            'location' => 'Placering',
+            'garden' => 'Have',
+            'balcony' => 'Altan',
+            'planter' => 'Plantekasse',
+            'exposure' => 'Lysforhold',
+            'water' => 'Vandbehov',
+            'pollinators' => 'Bestøvervenlig',
+            'native' => 'Hjemmehørende',
+            'pet_safe' => 'Sikker for kæledyr',
+            'unknown' => 'Ukendt',
+            'close' => 'Luk',
+            'print' => 'Udskriv',
+            'download' => 'Download',
+            'advice_summary' => 'Opsummering af anbefalingen',
+            'climate_zone' => 'Klimazone',
+            'region' => 'Region',
+            'invalid_selection' => 'Vælg en gyldig mulighed.',
+            'try_again' => 'Prøv igen.',
+            'ollicom_created_by' => 'Udviklet af Ollicom Belgium',
+        ),
+        'es' => array(
+            'petSafety' => 'Seguridad para mascotas',
+            'childSafety' => 'Seguridad infantil',
+            'safe' => 'Segura',
+            'caution' => 'Precaución',
+            'toxic' => 'Tóxica',
+            'unknownSafety' => 'Desconocida',
+            'safetyNoKnownRisk' => 'Sin riesgos conocidos',
+            'safetyCaution' => 'Proceder con precaución',
+            'safetyToxicIfIngested' => 'Tóxica si se ingiere',
+            'language_settings' => 'Idiomas de FloraSelector',
+            'flora_only_title' => 'Estos ajustes solo se aplican a FloraSelector.',
+            'flora_only_help' => 'No cambian el idioma de WordPress, del tema, de otros plugins ni del resto del sitio web.',
+            'visitor_language_title' => 'Idioma de FloraSelector para visitantes',
+            'visitor_language_label' => 'Idioma del plugin para visitantes',
+            'visitor_language_help' => 'Controla únicamente el idioma de FloraSelector que ven los visitantes del sitio web.',
+            'visitor_language_auto_help' => 'El modo automático sigue el idioma activo de la página o del sitio cuando está disponible. Los visitantes pueden seguir cambiando el idioma en FloraSelector.',
+            'admin_language_title' => 'Idioma de FloraSelector para administración',
+            'admin_language_label' => 'Idioma del plugin en administración',
+            'admin_language_help' => 'Controla únicamente el idioma de las páginas de administración de FloraSelector en WordPress.',
+            'admin_language_auto_help' => 'El modo automático sigue el idioma de interfaz del usuario actual de WordPress y utiliza el idioma del sitio como alternativa.',
+            'automatic_frontend' => 'Automático / Seguir el idioma de la página o del sitio',
+            'automatic_admin' => 'Automático / Seguir el idioma del usuario de WordPress',
+            'currently_active_plugin_language' => 'Idioma actual de FloraSelector para visitantes',
+            'currently_active_admin_language' => 'Idioma actual de administración de FloraSelector',
+            'language_mode' => 'Modo de idioma',
+            'automatic' => 'Automático / Seguir el idioma del sitio',
+            'automatic_help' => 'En el sitio, FloraSelector sigue el idioma de la página o del sitio. En la administración de WordPress sigue el idioma del usuario o del sitio.',
+            'forced_help' => 'Elige un idioma fijo solo si FloraSelector debe ignorar el idioma activo del sitio.',
+            'save_language' => 'Guardar ajustes de idioma',
+            'language_saved' => 'Se han guardado los ajustes de idioma.',
+            'detected_language' => 'Idioma detectado',
+            'invalid_country' => 'Selecciona un país válido.',
+            'invalid_postcode' => 'Introduce un código postal válido.',
+            'invalid_postcode_country' => 'Introduce un código postal válido para el país seleccionado.',
+            'postcode_not_found' => 'No se ha encontrado este código postal en la base de datos local de códigos postales y clima.',
+            'climate_db_unreadable' => 'No se ha podido leer la base de datos climática local.',
+            'postcode_outside_climate_db' => 'Este código postal todavía no está incluido en la base de datos climática local.',
+            'local_climate_database' => 'Base de datos climática local',
+            'regional_climate_profile' => 'Perfil climático regional',
+            'climate_determination' => 'Determinación del clima',
+            'advisor_title' => 'Asesor de plantas',
+            'advisor_intro' => 'Encuentra plantas adecuadas para tu jardín, balcón o jardinera.',
+            'country' => 'País',
+            'select_country' => 'Seleccionar país',
+            'postcode' => 'Código postal',
+            'continue' => 'Continuar',
+            'back' => 'Atrás',
+            'next' => 'Siguiente',
+            'results' => 'Resultados',
+            'your_advice' => 'Tu recomendación de plantas',
+            'no_results' => 'No se han encontrado plantas que coincidan.',
+            'loading' => 'Cargando…',
+            'search' => 'Buscar',
+            'filter' => 'Filtrar',
+            'clear_filters' => 'Borrar filtros',
+            'sun' => 'Sol',
+            'partial_shade' => 'Semisombra',
+            'shade' => 'Sombra',
+            'moisture' => 'Humedad',
+            'dry' => 'Seco',
+            'normal' => 'Normal',
+            'moist' => 'Húmedo',
+            'soil' => 'Suelo',
+            'height' => 'Altura',
+            'flowering' => 'Época de floración',
+            'hardiness' => 'Resistencia al frío',
+            'evergreen' => 'Perenne',
+            'yes' => 'Sí',
+            'no' => 'No',
+            'details' => 'Detalles',
+            'show_details' => 'Mostrar detalles',
+            'hide_details' => 'Ocultar detalles',
+            'plant_name' => 'Nombre de la planta',
+            'botanical_name' => 'Nombre botánico',
+            'location' => 'Ubicación',
+            'garden' => 'Jardín',
+            'balcony' => 'Balcón',
+            'planter' => 'Jardinera',
+            'exposure' => 'Condiciones de luz',
+            'water' => 'Necesidades de agua',
+            'pollinators' => 'Favorece a los polinizadores',
+            'native' => 'Autóctona',
+            'pet_safe' => 'Segura para mascotas',
+            'unknown' => 'Desconocido',
+            'close' => 'Cerrar',
+            'print' => 'Imprimir',
+            'download' => 'Descargar',
+            'advice_summary' => 'Resumen de la recomendación',
+            'climate_zone' => 'Zona climática',
+            'region' => 'Región',
+            'invalid_selection' => 'Selecciona una opción válida.',
+            'try_again' => 'Inténtalo de nuevo.',
+            'ollicom_created_by' => 'Creado por Ollicom Belgium',
+        ),
         'en' => array(
             'petSafety'=>'Pet safety',
             'childSafety'=>'Child safety',
@@ -610,570 +1010,14 @@ function tbpa_t($key, $context = 'frontend') {
 
 
 
-function tbpa_renderer_i18n() {
-    $lang = tbpa_current_language('frontend');
-    $all = array(
-        'en' => array(
-            'petsDogs'=>'dogs',
-            'petsCats'=>'cats',
-            'petsDogsCats'=>'dogs and cats',
-            'petsOther'=>'pets',
-            'youngChildren'=>'young children',
-            'safetyUnknownFor'=>'Safety information for %s is not yet fully known.',
-            'safetyCautionFor'=>'Caution is recommended for %s.',
-            'safetyCautionGeneric'=>'Caution is recommended.',
-            'safetyNoticeIncomplete'=>'Safety information for pets/children is not yet available for all plants. Plants with unknown safety data are therefore not automatically considered safe.',
-            'safetyNoticeCaution'=>'Some plants require extra caution around pets or young children.',
-            'safetyNoticeApplied'=>'The safety preferences have been taken into account.',
-            'dog'=>'Dogs',
-            'cat'=>'Cats',
-            'otherPets'=>'Other pets',
-            'children'=>'Children',
-            'safe'=>'Safe',
-            'caution'=>'Caution',
-            'toxic'=>'Toxic',
-            'unknownSafety'=>'Unknown',
-            'safetyInfoUnknown'=>'Safety information for this plant is not yet fully known.',
-            'safetyDogsCatsUnknown'=>'Safety information for dogs and cats is not yet fully known.',
-            'safetyChildrenUnknown'=>'Safety information for young children is not yet fully known.',
-            'safetyDogsCatsChildrenUnknown'=>'Safety information for dogs, cats and young children is not yet fully known.',
-            'safetyPetsChildrenUnknown'=>'Safety information for pets and young children is not yet fully known.',
-            'safetyDogsCatsToxic'=>'Toxic to dogs and cats.',
-            'safetyDogsCatsCaution'=>'Use caution around dogs and cats.',
-            'safetyChildrenToxic'=>'Toxic to young children if ingested.',
-            'safetyChildrenCaution'=>'Use caution around young children.',
-            'safetyDogsCatsToxicChildrenUnknown'=>'Toxic to dogs and cats. Safety information for young children is not yet fully known.',
-            'safetyDogsCatsUnknownChildrenToxic'=>'Safety information for dogs and cats is not yet fully known. Toxic to young children if ingested.',
-            'safetyDogsCatsUnknownChildrenCaution'=>'Safety information for dogs and cats is not yet fully known. Use caution around young children.',
-            'safetyDogsCatsToxicChildrenCaution'=>'Toxic to dogs and cats. Use caution around young children.',
-            'safetyDogsCatsToxicChildrenToxic'=>'Toxic to dogs and cats and young children if ingested.',
-            'safetyDogsCatsUnknownChildrenUnknown'=>'Safety information for dogs, cats and young children is not yet fully known.',
-            'safetyDogsCatsChildren'=>'Safety information for dogs, cats and young children is not yet fully known.',
-            'safetyGeneralWarning'=>'Safety information for pets/children is not yet available for all plants. Plants with unknown safety data are therefore not automatically considered safe.',
-            'safetyPlantUnknown'=>'Safety information for pets and young children is not yet fully known.',
-            'north'=>'North','northeast'=>'Northeast','east'=>'East','southeast'=>'Southeast','south'=>'South','southwest'=>'Southwest','west'=>'West','northwest'=>'Northwest',
-            'suitablePlants'=>'suitable plants','suitablePlant'=>'suitable plant',
-            'green'=>'Green','white'=>'White','yellow'=>'Yellow','pink'=>'Pink','red'=>'Red','purple'=>'Purple','blue'=>'Blue','orange'=>'Orange',
-            'sun'=>'Sun','partialShade'=>'Partial shade','shade'=>'Shade','dry'=>'Dry','average'=>'Average','moist'=>'Moist',
-            'spring'=>'Spring','summer'=>'Summer','autumn'=>'Autumn','winter'=>'Winter','low'=>'Low','medium'=>'Medium','high'=>'High','yes'=>'Yes','no'=>'No','unknown'=>'Unknown',
-            'plant'=>'plant','plants'=>'plants','plantHeader'=>'Plant','plantSpecies'=>'plant species','plantsTotal'=>'plants total','approximately'=>'approximately',
-            'selected'=>'selected','inThisCombination'=>'in this combination','atFullPlantingDensity'=>'at full planting density',
-            'maintenance'=>'maintenance','mainPlantingHelp'=>'When you use this plant as the main planting.','whereToBuy'=>'Where to buy',
-            'climateTest'=>'Climate test','climateWeighted20'=>'weighted 20%',
-            'combinationTitle'=>'Create a planting combination',
-            'combinationIntro'=>'Create your own planting combination from the top 20, or let the tool automatically choose a suitable combination for you.',
-            'top20Title'=>'Choose from the top 20',
-            'top20Help'=>'Choose 1 to 20 plants from the top 20. Once you select plants yourself, your selection determines the number of plant species. FloraSelector then calculates the number of plants and placement zone for each selected species. The suggested selection count applies only to automatic selection.',
-            'combinationCount'=>'Number of different plants (automatic selection)',
-            'createCombination'=>'Create combination',
-            'smartCombination'=>'Your smart planting combination',
-            'manualSelectionNote'=>'Your own selection from the top 20 was used. The number of selected species determines the combination; the automatic selection-count setting does not apply.',
-            'automaticSelectionNote'=>'The automatic top selection was used.',
-            'combinationCalculation'=>'For each selected plant, the combination calculates the recommended quantity and placement zone based on the available space, planting density and plant characteristics.',
-            'position'=>'Position','share'=>'Share','quantity'=>'Quantity',
-            'foregroundEdge'=>'Foreground / edge','middle'=>'Middle','backgroundRear'=>'Background / rear',
-            'combinationPracticalNote'=>'This is a practical starting proposal. The exact placement can be adjusted to windows, doors, walking routes, existing plants and your personal preferences.',
-            'choosePlantAria'=>'Choose %s for the planting combination',
-            'pdfExportButton'=>'Export as PDF',
-            'pdfExportHelp'=>'Your browser must allow pop-ups for this website. The same output can also be printed directly.',
-            'pdfCombinationTitle'=>'Planting combination',
-            'pdfSelectedPlants'=>'Selected plants',
-            'pdfScore'=>'Score',
-            'pdfSite'=>'Position',
-            'pdfSelectedTitle'=>'Selected plants by Ollicom',
-            'pdfAutoTitle'=>'Planting combination and Top 20 by Ollicom',
-            'pdfPopupError'=>'The PDF export could not be opened. Allow pop-ups for this page.',
-            'max20'=>'You can select a maximum of 20 plants for this combination.',
-            'noPlantsSelected'=>'No plants could be selected. Check the entered preferences and the plant data.',
-            'noCombinationPlants'=>'No plants could be found for the combination.'
-        ),
-        'nl' => array(
-            'petsDogs'=>'honden',
-            'petsCats'=>'katten',
-            'petsDogsCats'=>'honden en katten',
-            'petsOther'=>'huisdieren',
-            'youngChildren'=>'kleine kinderen',
-            'safetyUnknownFor'=>'Veiligheidsinformatie voor %s is nog niet volledig bekend.',
-            'safetyCautionFor'=>'Voorzichtigheid aanbevolen bij %s.',
-            'safetyCautionGeneric'=>'Voorzichtigheid aanbevolen.',
-            'safetyNoticeIncomplete'=>'Veiligheidsinformatie voor huisdieren/kinderen is nog niet voor alle planten beschikbaar. Onbekende planten zijn daarom niet automatisch als veilig beschouwd.',
-            'safetyNoticeCaution'=>'Sommige planten vragen extra voorzichtigheid bij huisdieren of kleine kinderen.',
-            'safetyNoticeApplied'=>'De veiligheidsvoorkeuren zijn meegenomen.',
-            'dog'=>'Honden',
-            'cat'=>'Katten',
-            'otherPets'=>'Andere huisdieren',
-            'children'=>'Kinderen',
-            'safe'=>'Veilig',
-            'caution'=>'Voorzichtig',
-            'toxic'=>'Giftig',
-            'unknownSafety'=>'Onbekend',
-            'safetyInfoUnknown'=>'Veiligheidsinformatie voor deze plant is nog niet volledig bekend.',
-            'safetyDogsCatsUnknown'=>'Veiligheidsinformatie voor honden en katten is nog niet volledig bekend.',
-            'safetyChildrenUnknown'=>'Veiligheidsinformatie voor kleine kinderen is nog niet volledig bekend.',
-            'safetyDogsCatsChildrenUnknown'=>'Veiligheidsinformatie voor honden, katten en kleine kinderen is nog niet volledig bekend.',
-            'safetyPetsChildrenUnknown'=>'Veiligheidsinformatie voor huisdieren en kleine kinderen is nog niet volledig bekend.',
-            'safetyDogsCatsToxic'=>'Giftig voor honden en katten.',
-            'safetyDogsCatsCaution'=>'Voorzichtig bij honden en katten.',
-            'safetyChildrenToxic'=>'Giftig voor kleine kinderen bij inname.',
-            'safetyChildrenCaution'=>'Voorzichtig bij kleine kinderen.',
-            'safetyDogsCatsToxicChildrenUnknown'=>'Giftig voor honden en katten. Veiligheidsinformatie voor kleine kinderen is nog niet volledig bekend.',
-            'safetyDogsCatsUnknownChildrenToxic'=>'Veiligheidsinformatie voor honden en katten is nog niet volledig bekend. Giftig voor kleine kinderen bij inname.',
-            'safetyDogsCatsUnknownChildrenCaution'=>'Veiligheidsinformatie voor honden en katten is nog niet volledig bekend. Voorzichtig bij kleine kinderen.',
-            'safetyDogsCatsToxicChildrenCaution'=>'Giftig voor honden en katten. Voorzichtig bij kleine kinderen.',
-            'safetyDogsCatsToxicChildrenToxic'=>'Giftig voor honden en katten en kleine kinderen bij inname.',
-            'safetyDogsCatsUnknownChildrenUnknown'=>'Veiligheidsinformatie voor honden, katten en kleine kinderen is nog niet volledig bekend.',
-            'safetyDogsCatsChildren'=>'Veiligheidsinformatie voor honden en katten en kleine kinderen is nog niet volledig bekend.',
-            'safetyGeneralWarning'=>'Veiligheidsinformatie voor huisdieren/kinderen is nog niet voor alle planten beschikbaar. Onbekende planten zijn daarom niet automatisch als veilig beschouwd.',
-            'safetyPlantUnknown'=>'Veiligheidsinformatie voor huisdieren en kleine kinderen is nog niet volledig bekend.',
-            'north'=>'Noord','northeast'=>'Noordoost','east'=>'Oost','southeast'=>'Zuidoost','south'=>'Zuid','southwest'=>'Zuidwest','west'=>'West','northwest'=>'Noordwest',
-            'suitablePlants'=>'geschikte planten','suitablePlant'=>'geschikte plant',
-            'green'=>'Groen','white'=>'Wit','yellow'=>'Geel','pink'=>'Roze','red'=>'Rood','purple'=>'Paars','blue'=>'Blauw','orange'=>'Oranje',
-            'sun'=>'Zon','partialShade'=>'Halfschaduw','shade'=>'Schaduw','dry'=>'Droog','average'=>'Gemiddeld','moist'=>'Vochtig',
-            'spring'=>'Voorjaar','summer'=>'Zomer','autumn'=>'Najaar','winter'=>'Winter','low'=>'Laag','medium'=>'Gemiddeld','high'=>'Hoog','yes'=>'Ja','no'=>'Nee','unknown'=>'Onbekend',
-            'plant'=>'plant','plants'=>'planten','plantHeader'=>'Plant','plantSpecies'=>'plantsoorten','plantsTotal'=>'planten totaal','approximately'=>'circa',
-            'selected'=>'geselecteerd','inThisCombination'=>'in deze combinatie','atFullPlantingDensity'=>'bij volledige beplanting',
-            'maintenance'=>'onderhoud','mainPlantingHelp'=>'Wanneer je deze plant als hoofdbeplanting gebruikt.','whereToBuy'=>'Waar te koop',
-            'climateTest'=>'Klimaat-test','climateWeighted20'=>'weegt 20% mee',
-            'combinationTitle'=>'Maak een beplantingscombinatie',
-            'combinationIntro'=>'Stel zelf een beplantingscombinatie samen uit de top 20, of laat de tool automatisch een passende combinatie voor je kiezen.',
-            'top20Title'=>'Kies zelf uit de top 20',
-            'top20Help'=>'Kies 1 tot 20 planten uit de top 20. Zodra je zelf planten kiest, bepaalt jouw selectie het aantal plantsoorten. FloraSelector berekent vervolgens per gekozen soort het aantal planten en de plaatsingszone. Het selectievoorstel-aantal geldt alleen voor de automatische selectie.',
-            'combinationCount'=>'Aantal verschillende planten (automatische selectie)',
-            'createCombination'=>'Maak combinatie',
-            'smartCombination'=>'Jouw slimme beplantingscombinatie',
-            'manualSelectionNote'=>'Je eigen selectie uit de top 20 is gebruikt. Het aantal geselecteerde soorten bepaalt de combinatie; de instelling voor het selectievoorstel is hierbij niet van toepassing.',
-            'automaticSelectionNote'=>'De automatische topselectie is gebruikt.',
-            'combinationCalculation'=>'De combinatie berekent per gekozen plant het aanbevolen aantal en de plaatsingszone op basis van de beschikbare ruimte, plantdichtheid en eigenschappen van de plant.',
-            'position'=>'Plaats','share'=>'Aandeel','quantity'=>'Aantal',
-            'foregroundEdge'=>'Voorgrond / rand','middle'=>'Midden','backgroundRear'=>'Achtergrond / achterzijde',
-            'combinationPracticalNote'=>'Dit is een praktisch startvoorstel. De exacte plaatsing kan worden aangepast aan ramen, deuren, looproutes, bestaande planten en je persoonlijke voorkeur.',
-            'choosePlantAria'=>'Kies %s voor de beplantingscombinatie',
-            'pdfExportButton'=>'Exporteer als PDF',
-            'pdfExportHelp'=>'Hiervoor moet je browser pop-ups voor deze website toestaan. Dezelfde uitvoer kan ook rechtstreeks worden geprint.',
-            'pdfCombinationTitle'=>'Beplantingscombinatie',
-            'pdfSelectedPlants'=>'Geselecteerde planten',
-            'pdfScore'=>'Score',
-            'pdfSite'=>'Standplaats',
-            'pdfSelectedTitle'=>'Geselecteerde planten door Ollicom',
-            'pdfAutoTitle'=>'Beplantingscombinatie en Top 20 door Ollicom',
-            'pdfPopupError'=>'De PDF-export kon niet worden geopend. Sta pop-ups toe voor deze pagina.',
-            'max20'=>'Je kunt maximaal 20 planten kiezen voor deze combinatie.',
-            'noPlantsSelected'=>'Er konden geen planten worden geselecteerd. Controleer de ingevoerde voorkeuren en de plantgegevens.',
-            'noCombinationPlants'=>'Er konden geen planten voor de combinatie worden gevonden.'
-        ),
-        'fr' => array(
-            'petsDogs'=>'les chiens',
-            'petsCats'=>'les chats',
-            'petsDogsCats'=>'les chiens et les chats',
-            'petsOther'=>'les animaux domestiques',
-            'youngChildren'=>'les jeunes enfants',
-            'safetyUnknownFor'=>'Les informations de sécurité pour %s ne sont pas encore entièrement connues.',
-            'safetyCautionFor'=>'La prudence est recommandée avec %s.',
-            'safetyCautionGeneric'=>'La prudence est recommandée.',
-            'safetyNoticeIncomplete'=>'Les informations de sécurité pour les animaux domestiques et les enfants ne sont pas encore disponibles pour toutes les plantes. Les plantes dont les données de sécurité sont inconnues ne sont donc pas automatiquement considérées comme sans danger.',
-            'safetyNoticeCaution'=>'Certaines plantes nécessitent une prudence accrue avec les animaux domestiques ou les jeunes enfants.',
-            'safetyNoticeApplied'=>'Les préférences de sécurité ont été prises en compte.',
-            'dog'=>'Chiens',
-            'cat'=>'Chats',
-            'otherPets'=>'Autres animaux',
-            'children'=>'Enfants',
-            'safe'=>'Sans danger',
-            'caution'=>'Prudence',
-            'toxic'=>'Toxique',
-            'unknownSafety'=>'Inconnu',
-            'safetyInfoUnknown'=>'Les informations de sécurité pour cette plante ne sont pas encore entièrement connues.',
-            'safetyDogsCatsUnknown'=>'Les informations de sécurité pour les chiens et les chats ne sont pas encore entièrement connues.',
-            'safetyChildrenUnknown'=>'Les informations de sécurité pour les jeunes enfants ne sont pas encore entièrement connues.',
-            'safetyDogsCatsChildrenUnknown'=>'Les informations de sécurité pour les chiens, les chats et les jeunes enfants ne sont pas encore entièrement connues.',
-            'safetyPetsChildrenUnknown'=>'Les informations de sécurité pour les animaux domestiques et les jeunes enfants ne sont pas encore entièrement connues.',
-            'safetyDogsCatsToxic'=>'Toxique pour les chiens et les chats.',
-            'safetyDogsCatsCaution'=>'Prudence avec les chiens et les chats.',
-            'safetyChildrenToxic'=>'Toxique pour les jeunes enfants en cas d’ingestion.',
-            'safetyChildrenCaution'=>'Prudence avec les jeunes enfants.',
-            'safetyDogsCatsToxicChildrenUnknown'=>'Toxique pour les chiens et les chats. Les informations de sécurité pour les jeunes enfants ne sont pas encore entièrement connues.',
-            'safetyDogsCatsUnknownChildrenToxic'=>'Les informations de sécurité pour les chiens et les chats ne sont pas encore entièrement connues. Toxique pour les jeunes enfants en cas d’ingestion.',
-            'safetyDogsCatsUnknownChildrenCaution'=>'Les informations de sécurité pour les chiens et les chats ne sont pas encore entièrement connues. Prudence avec les jeunes enfants.',
-            'safetyDogsCatsToxicChildrenCaution'=>'Toxique pour les chiens et les chats. Prudence avec les jeunes enfants.',
-            'safetyDogsCatsToxicChildrenToxic'=>'Toxique pour les chiens, les chats et les jeunes enfants en cas d’ingestion.',
-            'safetyDogsCatsUnknownChildrenUnknown'=>'Les informations de sécurité pour les chiens, les chats et les jeunes enfants ne sont pas encore entièrement connues.',
-            'safetyDogsCatsChildren'=>'Les informations de sécurité pour les chiens, les chats et les jeunes enfants ne sont pas encore entièrement connues.',
-            'safetyGeneralWarning'=>'Les informations de sécurité pour les animaux domestiques et les enfants ne sont pas encore disponibles pour toutes les plantes. Les plantes dont les données de sécurité sont inconnues ne sont donc pas automatiquement considérées comme sans danger.',
-            'safetyPlantUnknown'=>'Les informations de sécurité pour les animaux domestiques et les jeunes enfants ne sont pas encore entièrement connues.',
-            'north'=>'Nord','northeast'=>'Nord-est','east'=>'Est','southeast'=>'Sud-est','south'=>'Sud','southwest'=>'Sud-ouest','west'=>'Ouest','northwest'=>'Nord-ouest',
-            'suitablePlants'=>'plantes adaptées','suitablePlant'=>'plante adaptée',
-            'green'=>'Vert','white'=>'Blanc','yellow'=>'Jaune','pink'=>'Rose','red'=>'Rouge','purple'=>'Violet','blue'=>'Bleu','orange'=>'Orange',
-            'sun'=>'Soleil','partialShade'=>'Mi-ombre','shade'=>'Ombre','dry'=>'Sec','average'=>'Moyen','moist'=>'Humide',
-            'spring'=>'Printemps','summer'=>'Été','autumn'=>'Automne','winter'=>'Hiver','low'=>'Faible','medium'=>'Moyen','high'=>'Élevé','yes'=>'Oui','no'=>'Non','unknown'=>'Inconnu',
-            'plant'=>'plante','plants'=>'plantes','plantHeader'=>'Plante','plantSpecies'=>'espèces végétales','plantsTotal'=>'plantes au total','approximately'=>'environ',
-            'selected'=>'sélectionné(s)','inThisCombination'=>'dans cette combinaison','atFullPlantingDensity'=>'à densité de plantation complète',
-            'maintenance'=>'entretien','mainPlantingHelp'=>'Lorsque vous utilisez cette plante comme plantation principale.','whereToBuy'=>'Où acheter',
-            'climateTest'=>'Test climatique','climateWeighted20'=>'pondéré à 20 %',
-            'combinationTitle'=>'Créer une combinaison de plantation',
-            'combinationIntro'=>'Composez votre propre combinaison parmi les 20 meilleures plantes, ou laissez l’outil choisir automatiquement une combinaison adaptée.',
-            'top20Title'=>'Choisissez parmi les 20 meilleures',
-            'top20Help'=>'Choisissez de 1 à 20 plantes parmi les 20 meilleures. Dès que vous sélectionnez vous-même des plantes, votre sélection détermine le nombre d’espèces. FloraSelector calcule ensuite le nombre de plantes et la zone de placement pour chaque espèce choisie. Le nombre proposé s’applique uniquement à la sélection automatique.',
-            'combinationCount'=>'Nombre de plantes différentes (sélection automatique)',
-            'createCombination'=>'Créer la combinaison',
-            'smartCombination'=>'Votre combinaison de plantation intelligente',
-            'manualSelectionNote'=>'Votre propre sélection parmi les 20 meilleures a été utilisée. Le nombre d’espèces sélectionnées détermine la combinaison ; le réglage du nombre pour la sélection automatique ne s’applique pas.',
-            'automaticSelectionNote'=>'La sélection automatique des meilleures plantes a été utilisée.',
-            'combinationCalculation'=>'Pour chaque plante choisie, la combinaison calcule la quantité recommandée et la zone de placement en fonction de l’espace disponible, de la densité de plantation et des caractéristiques de la plante.',
-            'position'=>'Emplacement','share'=>'Proportion','quantity'=>'Quantité',
-            'foregroundEdge'=>'Premier plan / bordure','middle'=>'Milieu','backgroundRear'=>'Arrière-plan / fond',
-            'combinationPracticalNote'=>'Il s’agit d’une proposition de départ pratique. Le placement exact peut être adapté aux fenêtres, portes, passages, plantes existantes et à vos préférences personnelles.',
-            'choosePlantAria'=>'Choisir %s pour la combinaison de plantation',
-            'pdfExportButton'=>'Exporter en PDF',
-            'pdfExportHelp'=>'Votre navigateur doit autoriser les fenêtres contextuelles pour ce site. Le même résultat peut aussi être imprimé directement.',
-            'pdfCombinationTitle'=>'Combinaison de plantation',
-            'pdfSelectedPlants'=>'Plantes sélectionnées',
-            'pdfScore'=>'Score',
-            'pdfSite'=>'Emplacement',
-            'pdfSelectedTitle'=>'Plantes sélectionnées par Ollicom',
-            'pdfAutoTitle'=>'Combinaison de plantation et Top 20 par Ollicom',
-            'pdfPopupError'=>'L’export PDF n’a pas pu être ouvert. Autorisez les fenêtres contextuelles pour cette page.',
-            'max20'=>'Vous pouvez sélectionner au maximum 20 plantes pour cette combinaison.',
-            'noPlantsSelected'=>'Aucune plante n’a pu être sélectionnée. Vérifiez les préférences saisies et les données des plantes.',
-            'noCombinationPlants'=>'Aucune plante n’a pu être trouvée pour la combinaison.'
-        ),
-        'de' => array(
-            'petsDogs'=>'Hunde',
-            'petsCats'=>'Katzen',
-            'petsDogsCats'=>'Hunde und Katzen',
-            'petsOther'=>'Haustiere',
-            'youngChildren'=>'kleine Kinder',
-            'safetyUnknownFor'=>'Die Sicherheitsinformationen für %s sind noch nicht vollständig bekannt.',
-            'safetyCautionFor'=>'Bei %s ist Vorsicht empfohlen.',
-            'safetyCautionGeneric'=>'Vorsicht wird empfohlen.',
-            'safetyNoticeIncomplete'=>'Sicherheitsinformationen für Haustiere/Kinder sind noch nicht für alle Pflanzen verfügbar. Pflanzen mit unbekannten Sicherheitsdaten werden daher nicht automatisch als sicher eingestuft.',
-            'safetyNoticeCaution'=>'Bei einigen Pflanzen ist im Umfeld von Haustieren oder kleinen Kindern besondere Vorsicht geboten.',
-            'safetyNoticeApplied'=>'Die Sicherheitspräferenzen wurden berücksichtigt.',
-            'dog'=>'Hunde',
-            'cat'=>'Katzen',
-            'otherPets'=>'Andere Haustiere',
-            'children'=>'Kinder',
-            'safe'=>'Sicher',
-            'caution'=>'Vorsicht',
-            'toxic'=>'Giftig',
-            'unknownSafety'=>'Unbekannt',
-            'safetyInfoUnknown'=>'Die Sicherheitsinformationen für diese Pflanze sind noch nicht vollständig bekannt.',
-            'safetyDogsCatsUnknown'=>'Die Sicherheitsinformationen für Hunde und Katzen sind noch nicht vollständig bekannt.',
-            'safetyChildrenUnknown'=>'Die Sicherheitsinformationen für kleine Kinder sind noch nicht vollständig bekannt.',
-            'safetyDogsCatsChildrenUnknown'=>'Die Sicherheitsinformationen für Hunde, Katzen und kleine Kinder sind noch nicht vollständig bekannt.',
-            'safetyPetsChildrenUnknown'=>'Die Sicherheitsinformationen für Haustiere und kleine Kinder sind noch nicht vollständig bekannt.',
-            'safetyDogsCatsToxic'=>'Giftig für Hunde und Katzen.',
-            'safetyDogsCatsCaution'=>'Vorsicht bei Hunden und Katzen.',
-            'safetyChildrenToxic'=>'Giftig für kleine Kinder bei Verzehr.',
-            'safetyChildrenCaution'=>'Vorsicht bei kleinen Kindern.',
-            'safetyDogsCatsToxicChildrenUnknown'=>'Giftig für Hunde und Katzen. Die Sicherheitsinformationen für kleine Kinder sind noch nicht vollständig bekannt.',
-            'safetyDogsCatsUnknownChildrenToxic'=>'Die Sicherheitsinformationen für Hunde und Katzen sind noch nicht vollständig bekannt. Giftig für kleine Kinder bei Verzehr.',
-            'safetyDogsCatsUnknownChildrenCaution'=>'Die Sicherheitsinformationen für Hunde und Katzen sind noch nicht vollständig bekannt. Vorsicht bei kleinen Kindern.',
-            'safetyDogsCatsToxicChildrenCaution'=>'Giftig für Hunde und Katzen. Vorsicht bei kleinen Kindern.',
-            'safetyDogsCatsToxicChildrenToxic'=>'Giftig für Hunde, Katzen und kleine Kinder bei Verzehr.',
-            'safetyDogsCatsUnknownChildrenUnknown'=>'Die Sicherheitsinformationen für Hunde, Katzen und kleine Kinder sind noch nicht vollständig bekannt.',
-            'safetyDogsCatsChildren'=>'Die Sicherheitsinformationen für Hunde, Katzen und kleine Kinder sind noch nicht vollständig bekannt.',
-            'safetyGeneralWarning'=>'Sicherheitsinformationen für Haustiere/Kinder sind noch nicht für alle Pflanzen verfügbar. Pflanzen mit unbekannten Sicherheitsdaten werden daher nicht automatisch als sicher eingestuft.',
-            'safetyPlantUnknown'=>'Die Sicherheitsinformationen für Haustiere und kleine Kinder sind noch nicht vollständig bekannt.',
-            'north'=>'Nord','northeast'=>'Nordost','east'=>'Ost','southeast'=>'Südost','south'=>'Süd','southwest'=>'Südwest','west'=>'West','northwest'=>'Nordwest',
-            'suitablePlants'=>'geeignete Pflanzen','suitablePlant'=>'geeignete Pflanze',
-            'green'=>'Grün','white'=>'Weiß','yellow'=>'Gelb','pink'=>'Rosa','red'=>'Rot','purple'=>'Violett','blue'=>'Blau','orange'=>'Orange',
-            'sun'=>'Sonne','partialShade'=>'Halbschatten','shade'=>'Schatten','dry'=>'Trocken','average'=>'Mittel','moist'=>'Feucht',
-            'spring'=>'Frühling','summer'=>'Sommer','autumn'=>'Herbst','winter'=>'Winter','low'=>'Niedrig','medium'=>'Mittel','high'=>'Hoch','yes'=>'Ja','no'=>'Nein','unknown'=>'Unbekannt',
-            'plant'=>'Pflanze','plants'=>'Pflanzen','plantHeader'=>'Pflanze','plantSpecies'=>'Pflanzenarten','plantsTotal'=>'Pflanzen insgesamt','approximately'=>'ca.',
-            'selected'=>'ausgewählt','inThisCombination'=>'in dieser Kombination','atFullPlantingDensity'=>'bei voller Pflanzdichte',
-            'maintenance'=>'Pflege','mainPlantingHelp'=>'Wenn Sie diese Pflanze als Hauptbepflanzung verwenden.','whereToBuy'=>'Wo kaufen',
-            'climateTest'=>'Klimatest','climateWeighted20'=>'mit 20 % gewichtet',
-            'combinationTitle'=>'Pflanzkombination erstellen',
-            'combinationIntro'=>'Stellen Sie selbst eine Pflanzkombination aus den Top 20 zusammen oder lassen Sie das Tool automatisch eine passende Kombination auswählen.',
-            'top20Title'=>'Aus den Top 20 auswählen',
-            'top20Help'=>'Wählen Sie 1 bis 20 Pflanzen aus den Top 20. Sobald Sie Pflanzen selbst auswählen, bestimmt Ihre Auswahl die Anzahl der Pflanzenarten. FloraSelector berechnet anschließend die Pflanzenanzahl und Platzierungszone für jede gewählte Art. Die vorgeschlagene Auswahlanzahl gilt nur für die automatische Auswahl.',
-            'combinationCount'=>'Anzahl verschiedener Pflanzen (automatische Auswahl)',
-            'createCombination'=>'Kombination erstellen',
-            'smartCombination'=>'Ihre intelligente Pflanzkombination',
-            'manualSelectionNote'=>'Ihre eigene Auswahl aus den Top 20 wurde verwendet. Die Anzahl der ausgewählten Arten bestimmt die Kombination; die Einstellung für die automatische Auswahlanzahl gilt dabei nicht.',
-            'automaticSelectionNote'=>'Die automatische Top-Auswahl wurde verwendet.',
-            'combinationCalculation'=>'Für jede ausgewählte Pflanze berechnet die Kombination die empfohlene Anzahl und Platzierungszone anhand des verfügbaren Raums, der Pflanzdichte und der Pflanzeneigenschaften.',
-            'position'=>'Position','share'=>'Anteil','quantity'=>'Anzahl',
-            'foregroundEdge'=>'Vordergrund / Rand','middle'=>'Mitte','backgroundRear'=>'Hintergrund / Rückseite',
-            'combinationPracticalNote'=>'Dies ist ein praktischer Ausgangsvorschlag. Die genaue Platzierung kann an Fenster, Türen, Laufwege, vorhandene Pflanzen und Ihre persönlichen Vorlieben angepasst werden.',
-            'choosePlantAria'=>'%s für die Pflanzkombination auswählen',
-            'pdfExportButton'=>'Als PDF exportieren',
-            'pdfExportHelp'=>'Ihr Browser muss Pop-ups für diese Website zulassen. Dieselbe Ausgabe kann auch direkt gedruckt werden.',
-            'pdfCombinationTitle'=>'Pflanzkombination',
-            'pdfSelectedPlants'=>'Ausgewählte Pflanzen',
-            'pdfScore'=>'Bewertung',
-            'pdfSite'=>'Standort',
-            'pdfSelectedTitle'=>'Ausgewählte Pflanzen von Ollicom',
-            'pdfAutoTitle'=>'Pflanzkombination und Top 20 von Ollicom',
-            'pdfPopupError'=>'Der PDF-Export konnte nicht geöffnet werden. Lassen Sie Pop-ups für diese Seite zu.',
-            'max20'=>'Sie können maximal 20 Pflanzen für diese Kombination auswählen.',
-            'noPlantsSelected'=>'Es konnten keine Pflanzen ausgewählt werden. Prüfen Sie die eingegebenen Präferenzen und die Pflanzendaten.',
-            'noCombinationPlants'=>'Für die Kombination konnten keine Pflanzen gefunden werden.'
-        ),
-    );
-    return isset($all[$lang]) ? $all[$lang] : $all['en'];
-}
+function tbpa_renderer_i18n() { return tbpa_ui_dictionary('renderer', tbpa_current_language('frontend')); }
 
 function tbpa_plant_i18n_for_frontend() {
-    $file = TBPA_DIR . 'data/plant-i18n.json';
-    $data = array();
-    if (is_readable($file)) {
-        $raw = file_get_contents($file);
-        $decoded = $raw !== false ? json_decode($raw, true) : null;
-        if (is_array($decoded)) $data = $decoded;
-    }
-    $lang = tbpa_current_language('frontend');
-    $out = array();
-    foreach ($data as $id => $entry) {
-        $item = array('values' => array(), 'sourceName' => isset($entry['sourceName']) ? $entry['sourceName'] : (isset($entry['name']['nl']) ? $entry['name']['nl'] : (isset($entry['name']['en']) ? $entry['name']['en'] : '')));
-        if (isset($entry['name'][$lang])) $item['name'] = $entry['name'][$lang];
-        elseif (isset($entry['name']['en'])) $item['name'] = $entry['name']['en'];
-        if (!empty($entry['values']) && is_array($entry['values'])) {
-            foreach ($entry['values'] as $key => $translations) {
-                if (isset($translations[$lang])) $item['values'][$key] = $translations[$lang];
-                elseif (isset($translations['en'])) $item['values'][$key] = $translations['en'];
-            }
-        }
-        $out[(string) $id] = $item;
-    }
-
-    // Imported plants can carry their multilingual names directly in the CSV.
-    // Add those records to the same frontend translation map without requiring
-    // a rebuild of data/plant-i18n.json.
-    if ($lang !== 'nl') {
-        $field = $lang === 'de' ? 'name_de' : ($lang === 'fr' ? 'name_fr' : 'name_en');
-        foreach (tbpa_get_plants() as $plant) {
-            if (!is_array($plant) || empty($plant['name']) || empty($plant[$field])) continue;
-            $source = (string)$plant['name'];
-            $translated = trim((string)$plant[$field]);
-            if ($translated === '' || $translated === $source) continue;
-            $key = 'imported_' . substr(md5(strtolower($source)), 0, 16);
-            $out[$key] = array(
-                'sourceName' => $source,
-                'name' => $translated,
-                'values' => array(),
-            );
-        }
-    }
-    return $out;
+    // Records are localized by stable identity before being sent to JavaScript.
+    return array();
 }
 
-function tbpa_frontend_phrase_map() {
-    $lang = tbpa_current_language('frontend');
-    if ($lang === 'nl') return array();
-    $all = array(
-        '🌿 Tuin & Balkon Plantenadviseur' => array('en'=>'🌿 Garden & Balcony Plant Advisor', 'fr'=>'🌿 Conseiller plantes Jardin & Balcon', 'de'=>'🌿 Garten- & Balkon-Pflanzenberater'),
-        'Vertel iets over je ruimte' => array('en'=>'Tell us about your space', 'fr'=>'Parlez-nous de votre espace', 'de'=>'Erzählen Sie uns von Ihrem Bereich'),
-        'Beantwoord de vragen zo goed mogelijk. Je antwoorden bepalen welke planten het beste bij jouw situatie passen.' => array('en'=>'Answer the questions as accurately as possible. Your answers determine which plants best suit your situation.', 'fr'=>'Répondez aux questions aussi précisément que possible. Vos réponses déterminent les plantes les mieux adaptées à votre situation.', 'de'=>'Beantworten Sie die Fragen so genau wie möglich. Ihre Antworten bestimmen, welche Pflanzen am besten zu Ihrer Situation passen.'),
-        'In welk land bevindt je tuin of balkon zich?' => array('en'=>'In which country is your garden or balcony located?', 'fr'=>'Dans quel pays se trouve votre jardin ou balcon ?', 'de'=>'In welchem Land befindet sich Ihr Garten oder Balkon?'),
-        'Deze keuze gebruiken we straks om de beschikbare planten en verkooplinks per land te bepalen.' => array('en'=>'We use this choice to determine available plants and shop links for your country.', 'fr'=>'Ce choix permet de déterminer les plantes et liens de vente disponibles pour votre pays.', 'de'=>'Mit dieser Auswahl bestimmen wir verfügbare Pflanzen und Shop-Links für Ihr Land.'),
-        'Maak een beplantingscombinatie' => array('en'=>'Create a planting combination', 'fr'=>'Créer une combinaison de plantation', 'de'=>'Pflanzkombination erstellen'),
-        'Stel zelf een beplantingscombinatie samen uit de top 20, of laat de tool automatisch een passende combinatie voor je kiezen.' => array('en'=>'Create your own planting combination from the top 20, or let the tool automatically choose a suitable combination for you.', 'fr'=>'Composez votre propre combinaison parmi les 20 meilleures plantes, ou laissez l’outil choisir automatiquement une combinaison adaptée.', 'de'=>'Stellen Sie selbst eine Pflanzkombination aus den Top 20 zusammen oder lassen Sie das Tool automatisch eine passende Kombination auswählen.'),
-        'Kies zelf uit de top 20' => array('en'=>'Choose from the top 20', 'fr'=>'Choisissez parmi les 20 meilleures', 'de'=>'Aus den Top 20 auswählen'),
-        'Kies 1 tot 20 planten uit de top 20. Zodra je zelf planten kiest, bepaalt jouw selectie het aantal plant species. FloraSelector berekent vervolgens per gekozen soort het aantal planten en de plaatsingszone. Het selectievoorstel-aantal geldt alleen voor de automatische selectie.' => array('en'=>'Choose 1 to 20 plants from the top 20. Once you choose plants yourself, your selection determines the number of plant species. FloraSelector then calculates the number of plants and placement zone for each selected species. The suggested selection count only applies to automatic selection.', 'fr'=>'Choisissez de 1 à 20 plantes parmi les 20 meilleures. Dès que vous sélectionnez vous-même des plantes, votre sélection détermine le nombre d’espèces. FloraSelector calcule ensuite, pour chaque espèce choisie, le nombre de plantes et la zone de placement. Le nombre proposé ne s’applique qu’à la sélection automatique.', 'de'=>'Wählen Sie 1 bis 20 Pflanzen aus den Top 20. Sobald Sie Pflanzen selbst auswählen, bestimmt Ihre Auswahl die Anzahl der Pflanzenarten. FloraSelector berechnet anschließend für jede gewählte Art die Pflanzenanzahl und die Platzierungszone. Die vorgeschlagene Auswahlanzahl gilt nur für die automatische Auswahl.'),
-        'Aantal verschillende planten (automatische selectie)' => array('en'=>'Number of different plants (automatic selection)', 'fr'=>'Nombre de plantes différentes (sélection automatique)', 'de'=>'Anzahl verschiedener Pflanzen (automatische Auswahl)'),
-        'Jouw slimme beplantingscombinatie' => array('en'=>'Your smart planting combination', 'fr'=>'Votre combinaison de plantation intelligente', 'de'=>'Ihre intelligente Pflanzkombination'),
-        'Plaats' => array('en'=>'Position', 'fr'=>'Emplacement', 'de'=>'Position'),
-        'Aandeel' => array('en'=>'Share', 'fr'=>'Proportion', 'de'=>'Anteil'),
-        'Aantal' => array('en'=>'Quantity', 'fr'=>'Quantité', 'de'=>'Anzahl'),
-        'Voorgrond / rand' => array('en'=>'Foreground / edge', 'fr'=>'Premier plan / bordure', 'de'=>'Vordergrund / Rand'),
-        'Midden' => array('en'=>'Middle', 'fr'=>'Milieu', 'de'=>'Mitte'),
-        'Achtergrond / achterzijde' => array('en'=>'Background / rear', 'fr'=>'Arrière-plan / fond', 'de'=>'Hintergrund / Rückseite'),
-        'De automatische topselectie is gebruikt. ' => array('en'=>'The automatic top selection was used. ', 'fr'=>'La sélection automatique des meilleures plantes a été utilisée. ', 'de'=>'Die automatische Top-Auswahl wurde verwendet. '),
-        'De combinatie berekent per gekozen plant het aanbevolen aantal en de plaatsingszone op basis van de beschikbare ruimte, plantdichtheid en eigenschappen van de plant.' => array('en'=>'For each selected plant, the combination calculates the recommended quantity and placement zone based on the available space, planting density and plant characteristics.', 'fr'=>'Pour chaque plante choisie, la combinaison calcule la quantité recommandée et la zone de placement en fonction de l’espace disponible, de la densité de plantation et des caractéristiques de la plante.', 'de'=>'Für jede ausgewählte Pflanze berechnet die Kombination die empfohlene Anzahl und Platzierungszone anhand des verfügbaren Raums, der Pflanzdichte und der Pflanzeneigenschaften.'),
-        'Dit is een praktisch startvoorstel. De exacte plaatsing kan worden aangepast aan ramen, deuren, looproutes, bestaande planten en je persoonlijke voorkeur.' => array('en'=>'This is a practical starting proposal. The exact placement can be adjusted to windows, doors, walking routes, existing plants and your personal preferences.', 'fr'=>'Il s’agit d’une proposition de départ pratique. Le placement exact peut être adapté aux fenêtres, portes, passages, plantes existantes et à vos préférences personnelles.', 'de'=>'Dies ist ein praktischer Ausgangsvorschlag. Die genaue Platzierung kann an Fenster, Türen, Laufwege, vorhandene Pflanzen und Ihre persönlichen Vorlieben angepasst werden.'),
-        'Geschikt voor halfschaduw' => array('en'=>'Suitable for partial shade', 'fr'=>'Convient à la mi-ombre', 'de'=>'Für Halbschatten geeignet'),
-        'Klimaat-test: gegevens onvolledig · nog niet meegerekend' => array('en'=>'Climate test: incomplete data · not yet included', 'fr'=>'Test climatique : données incomplètes · pas encore pris en compte', 'de'=>'Klimatest: unvollständige Daten · noch nicht berücksichtigt'),
-        'Kies 1 tot 20 plants uit de top 20. Zodra je zelf plants kiest, bepaalt jouw selectie het aantal plant species. FloraSelector berekent vervolgens per gekozen soort het aantal plants en de plaatsingszone. Het selectievoorstel-aantal geldt alleen voor de automatische selectie.' => array('en'=>'Choose 1 to 20 plants from the top 20. Once you select plants yourself, your selection determines the number of plant species. FloraSelector then calculates the number of plants and placement zone for each selected species. The suggested selection count applies only to automatic selection.', 'fr'=>'Choisissez de 1 à 20 plantes parmi les 20 meilleures. Dès que vous sélectionnez vous-même des plantes, votre sélection détermine le nombre d’espèces. FloraSelector calcule ensuite le nombre de plantes et la zone de placement pour chaque espèce choisie. Le nombre proposé s’applique uniquement à la sélection automatique.', 'de'=>'Wählen Sie 1 bis 20 Pflanzen aus den Top 20. Sobald Sie Pflanzen selbst auswählen, bestimmt Ihre Auswahl die Anzahl der Pflanzenarten. FloraSelector berechnet anschließend die Pflanzenanzahl und Platzierungszone für jede gewählte Art. Die vorgeschlagene Auswahlanzahl gilt nur für die automatische Auswahl.'),
-        'Veiligheid voor dieren' => array('en'=>'Pet safety', 'fr'=>'Sécurité des animaux', 'de'=>'Haustiersicherheit'),
-        'Veiligheid voor kinderen' => array('en'=>'Child safety', 'fr'=>'Sécurité des enfants', 'de'=>'Kindersicherheit'),
-        'Huisdieren' => array('en'=>'Pets', 'fr'=>'Animaux domestiques', 'de'=>'Haustiere'),
-        'Kinderen' => array('en'=>'Children', 'fr'=>'Enfants', 'de'=>'Kinder'),
-        'Veilig' => array('en'=>'Safe', 'fr'=>'Sans danger', 'de'=>'Sicher'),
-        'Voorzichtig' => array('en'=>'Caution', 'fr'=>'Prudence', 'de'=>'Vorsicht'),
-        'Giftig' => array('en'=>'Toxic', 'fr'=>'Toxique', 'de'=>'Giftig'),
-        'Giftig bij inname' => array('en'=>'Toxic if ingested', 'fr'=>'Toxique en cas d’ingestion', 'de'=>'Giftig bei Verzehr'),
-        'Geen bekend risico' => array('en'=>'No known risk', 'fr'=>'Aucun risque connu', 'de'=>'Kein bekanntes Risiko'),
-        'Veiligheidsinformatie voor huisdieren/kinderen is nog niet voor alle planten beschikbaar. Onbekende planten zijn daarom niet automatisch als veilig beschouwd.' => array('en'=>'Safety information for pets/children is not yet available for all plants. Plants with unknown safety data are therefore not automatically considered safe.', 'fr'=>'Les informations de sécurité pour les animaux domestiques et les enfants ne sont pas encore disponibles pour toutes les plantes. Les plantes dont les données de sécurité sont inconnues ne sont donc pas automatiquement considérées comme sans danger.', 'de'=>'Sicherheitsinformationen für Haustiere/Kinder sind noch nicht für alle Pflanzen verfügbar. Pflanzen mit unbekannten Sicherheitsdaten werden daher nicht automatisch als sicher eingestuft.'),
-        'Veiligheidsinformatie voor huisdieren en kleine kinderen is nog niet volledig bekend.' => array('en'=>'Safety information for pets and young children is not yet fully known.', 'fr'=>'Les informations de sécurité pour les animaux domestiques et les jeunes enfants ne sont pas encore entièrement connues.', 'de'=>'Die Sicherheitsinformationen für Haustiere und kleine Kinder sind noch nicht vollständig bekannt.'),
-        'Veiligheidsinformatie voor honden en katten en kleine kinderen is nog niet volledig bekend.' => array('en'=>'Safety information for dogs, cats and young children is not yet fully known.', 'fr'=>'Les informations de sécurité pour les chiens, les chats et les jeunes enfants ne sont pas encore entièrement connues.', 'de'=>'Die Sicherheitsinformationen für Hunde, Katzen und kleine Kinder sind noch nicht vollständig bekannt.'),
-        'Veiligheidsinformatie voor deze plant is nog niet volledig bekend.' => array('en'=>'Safety information for this plant is not yet fully known.', 'fr'=>'Les informations de sécurité pour cette plante ne sont pas encore entièrement connues.', 'de'=>'Die Sicherheitsinformationen für diese Pflanze sind noch nicht vollständig bekannt.'),
-        'Veiligheidsinformatie voor honden en katten is nog niet volledig bekend.' => array('en'=>'Safety information for dogs and cats is not yet fully known.', 'fr'=>'Les informations de sécurité pour les chiens et les chats ne sont pas encore entièrement connues.', 'de'=>'Die Sicherheitsinformationen für Hunde und Katzen sind noch nicht vollständig bekannt.'),
-        'Veiligheidsinformatie voor kleine kinderen is nog niet volledig bekend.' => array('en'=>'Safety information for young children is not yet fully known.', 'fr'=>'Les informations de sécurité pour les jeunes enfants ne sont pas encore entièrement connues.', 'de'=>'Die Sicherheitsinformationen für kleine Kinder sind noch nicht vollständig bekannt.'),
-        'Veiligheidsinformatie voor honden, katten en kleine kinderen is nog niet volledig bekend.' => array('en'=>'Safety information for dogs, cats and young children is not yet fully known.', 'fr'=>'Les informations de sécurité pour les chiens, les chats et les jeunes enfants ne sont pas encore entièrement connues.', 'de'=>'Die Sicherheitsinformationen für Hunde, Katzen und kleine Kinder sind noch nicht vollständig bekannt.'),
-        'Veiligheidsinformatie voor huisdieren en kleine kinderen is nog niet volledig bekend.' => array('en'=>'Safety information for pets and young children is not yet fully known.', 'fr'=>'Les informations de sécurité pour les animaux domestiques et les jeunes enfants ne sont pas encore entièrement connues.', 'de'=>'Die Sicherheitsinformationen für Haustiere und kleine Kinder sind noch nicht vollständig bekannt.'),
-        'Giftig voor honden en katten.' => array('en'=>'Toxic to dogs and cats.', 'fr'=>'Toxique pour les chiens et les chats.', 'de'=>'Giftig für Hunde und Katzen.'),
-        'Voorzichtig bij honden en katten.' => array('en'=>'Use caution around dogs and cats.', 'fr'=>'Prudence avec les chiens et les chats.', 'de'=>'Vorsicht bei Hunden und Katzen.'),
-        'Giftig voor kleine kinderen bij inname.' => array('en'=>'Toxic to young children if ingested.', 'fr'=>'Toxique pour les jeunes enfants en cas d’ingestion.', 'de'=>'Giftig für kleine Kinder bei Verzehr.'),
-        'Voorzichtig bij kleine kinderen.' => array('en'=>'Use caution around young children.', 'fr'=>'Prudence avec les jeunes enfants.', 'de'=>'Vorsicht bei kleinen Kindern.'),
-        'Giftig voor honden en katten. Veiligheidsinformatie voor kleine kinderen is nog niet volledig bekend.' => array('en'=>'Toxic to dogs and cats. Safety information for young children is not yet fully known.', 'fr'=>'Toxique pour les chiens et les chats. Les informations de sécurité pour les jeunes enfants ne sont pas encore entièrement connues.', 'de'=>'Giftig für Hunde und Katzen. Die Sicherheitsinformationen für kleine Kinder sind noch nicht vollständig bekannt.'),
-        'Veiligheidsinformatie voor honden en katten is nog niet volledig bekend. Giftig voor kleine kinderen bij inname.' => array('en'=>'Safety information for dogs and cats is not yet fully known. Toxic to young children if ingested.', 'fr'=>'Les informations de sécurité pour les chiens et les chats ne sont pas encore entièrement connues. Toxique pour les jeunes enfants en cas d’ingestion.', 'de'=>'Die Sicherheitsinformationen für Hunde und Katzen sind noch nicht vollständig bekannt. Giftig für kleine Kinder bei Verzehr.'),
-        'Veiligheidsinformatie voor honden en katten is nog niet volledig bekend. Voorzichtig bij kleine kinderen.' => array('en'=>'Safety information for dogs and cats is not yet fully known. Use caution around young children.', 'fr'=>'Les informations de sécurité pour les chiens et les chats ne sont pas encore entièrement connues. Prudence avec les jeunes enfants.', 'de'=>'Die Sicherheitsinformationen für Hunde und Katzen sind noch nicht vollständig bekannt. Vorsicht bei kleinen Kindern.'),
-        'Giftig voor honden en katten. Voorzichtig bij kleine kinderen.' => array('en'=>'Toxic to dogs and cats. Use caution around young children.', 'fr'=>'Toxique pour les chiens et les chats. Prudence avec les jeunes enfants.', 'de'=>'Giftig für Hunde und Katzen. Vorsicht bei kleinen Kindern.'),
-        'Giftig voor honden en katten en kleine kinderen bij inname.' => array('en'=>'Toxic to dogs and cats and young children if ingested.', 'fr'=>'Toxique pour les chiens, les chats et les jeunes enfants en cas d’ingestion.', 'de'=>'Giftig für Hunde, Katzen und kleine Kinder bei Verzehr.'),
-        'Voorzichtigheid aanbevolen.' => array('en'=>'Caution is recommended.', 'fr'=>'La prudence est recommandée.', 'de'=>'Vorsicht wird empfohlen.'),
-        'Sommige planten vragen extra voorzichtigheid bij huisdieren of kleine kinderen.' => array('en'=>'Some plants require extra caution around pets or young children.', 'fr'=>'Certaines plantes nécessitent une prudence accrue avec les animaux domestiques ou les jeunes enfants.', 'de'=>'Bei einigen Pflanzen ist im Umfeld von Haustieren oder kleinen Kindern besondere Vorsicht geboten.'),
-        'De veiligheidsvoorkeuren zijn meegenomen.' => array('en'=>'The safety preferences have been taken into account.', 'fr'=>'Les préférences de sécurité ont été prises en compte.', 'de'=>'Die Sicherheitspräferenzen wurden berücksichtigt.'),
-        'Wanneer je deze plant als hoofdbeplanting gebruikt.' => array('en'=>'When you use this plant as the main planting.', 'fr'=>'Lorsque vous utilisez cette plante comme plantation principale.', 'de'=>'Wenn Sie diese Pflanze als Hauptbepflanzung verwenden.'),
-        'onderhoud' => array('en'=>'maintenance', 'fr'=>'entretien', 'de'=>'Pflege'),
-        'Onbekend' => array('en'=>'Unknown', 'fr'=>'Inconnu', 'de'=>'Unbekannt'),
-        'Selecteer land' => array('en'=>'Select country', 'fr'=>'Sélectionnez le pays', 'de'=>'Land auswählen'),
-        'Nederland' => array('en'=>'Netherlands', 'fr'=>'Pays-Bas', 'de'=>'Niederlande'),
-        'België' => array('en'=>'Belgium', 'fr'=>'Belgique', 'de'=>'Belgien'),
-        'Duitsland' => array('en'=>'Germany', 'fr'=>'Allemagne', 'de'=>'Deutschland'),
-        'Frankrijk' => array('en'=>'France', 'fr'=>'France', 'de'=>'Frankreich'),
-        'Postcode' => array('en'=>'Postal code', 'fr'=>'Code postal', 'de'=>'Postleitzahl'),
-        'Alleen nodig om het klimaat van jouw regio te bepalen. Je postcode wordt niet voor andere doeleinden gebruikt.' => array('en'=>'Only needed to determine the climate of your region. Your postal code is not used for other purposes.', 'fr'=>'Nécessaire uniquement pour déterminer le climat de votre région. Votre code postal n’est pas utilisé à d’autres fins.', 'de'=>'Nur erforderlich, um das Klima Ihrer Region zu bestimmen. Ihre Postleitzahl wird nicht für andere Zwecke verwendet.'),
-        'Waarom vragen we je postcode?' => array('en'=>'Why do we ask for your postal code?', 'fr'=>'Pourquoi demandons-nous votre code postal ?', 'de'=>'Warum fragen wir nach Ihrer Postleitzahl?'),
-        'We gebruiken je postcode uitsluitend om het klimaat in jouw regio te bepalen. De postcode wordt niet opgeslagen als onderdeel van je tuinadvies en niet voor andere doeleinden gebruikt.' => array('en'=>'We use your postal code only to determine the climate in your region. It is not stored as part of your plant advice or used for other purposes.', 'fr'=>'Nous utilisons votre code postal uniquement pour déterminer le climat de votre région. Il n’est pas enregistré dans votre conseil et n’est pas utilisé à d’autres fins.', 'de'=>'Wir verwenden Ihre Postleitzahl ausschließlich zur Bestimmung des Klimas Ihrer Region. Sie wird nicht als Teil Ihrer Empfehlung gespeichert oder anderweitig verwendet.'),
-        'Waar komen de planten?' => array('en'=>'Where will the plants be placed?', 'fr'=>'Où seront placées les plantes ?', 'de'=>'Wo werden die Pflanzen stehen?'),
-        'Zo weten we of we rekening moeten houden met een tuin, balkon of plantenbak.' => array('en'=>'This tells us whether to account for a garden, balcony or planter.', 'fr'=>'Cela nous indique s’il faut tenir compte d’un jardin, balcon ou bac.', 'de'=>'So wissen wir, ob wir einen Garten, Balkon oder Pflanzkübel berücksichtigen müssen.'),
-        'Tuin' => array('en'=>'Garden', 'fr'=>'Jardin', 'de'=>'Garten'),
-        'Balkon' => array('en'=>'Balcony', 'fr'=>'Balcon', 'de'=>'Balkon'),
-        'Plantenbak' => array('en'=>'Planter', 'fr'=>'Bac', 'de'=>'Pflanzgefäß'),
-        'Lengte van de ruimte (meter)' => array('en'=>'Length of the space (metres)', 'fr'=>'Longueur de l’espace (mètres)', 'de'=>'Länge des Bereichs (Meter)'),
-        'De lengte van het deel dat je wilt beplanten.' => array('en'=>'The length of the area you want to plant.', 'fr'=>'La longueur de la zone que vous souhaitez planter.', 'de'=>'Die Länge der Fläche, die Sie bepflanzen möchten.'),
-        'Breedte van de ruimte (meter)' => array('en'=>'Width of the space (metres)', 'fr'=>'Largeur de l’espace (mètres)', 'de'=>'Breite des Bereichs (Meter)'),
-        'De breedte van het deel dat je wilt beplanten.' => array('en'=>'The width of the area you want to plant.', 'fr'=>'La largeur de la zone que vous souhaitez planter.', 'de'=>'Die Breite der Fläche, die Sie bepflanzen möchten.'),
-        'Welke richting ligt je tuin of balkon op?' => array('en'=>'Which direction does your garden or balcony face?', 'fr'=>'Quelle est l’orientation de votre jardin ou balcon ?', 'de'=>'In welche Richtung ist Ihr Garten oder Balkon ausgerichtet?'),
-        'Kies de ligging van de plek: noord, noordoost, oost, zuidoost, zuid, zuidwest, west of noordwest.' => array('en'=>'Choose the orientation: north, northeast, east, southeast, south, southwest, west or northwest.', 'fr'=>'Choisissez l’orientation : nord, nord-est, est, sud-est, sud, sud-ouest, ouest ou nord-ouest.', 'de'=>'Wählen Sie die Ausrichtung: Nord, Nordost, Ost, Südost, Süd, Südwest, West oder Nordwest.'),
-        'Noord' => array('en'=>'North', 'fr'=>'Nord', 'de'=>'Nord'),
-        'Noordoost' => array('en'=>'Northeast', 'fr'=>'Nord-est', 'de'=>'Nordost'),
-        'Oost' => array('en'=>'East', 'fr'=>'Est', 'de'=>'Ost'),
-        'Zuidoost' => array('en'=>'Southeast', 'fr'=>'Sud-est', 'de'=>'Südost'),
-        'Zuid' => array('en'=>'South', 'fr'=>'Sud', 'de'=>'Süd'),
-        'Zuidwest' => array('en'=>'Southwest', 'fr'=>'Sud-ouest', 'de'=>'Südwest'),
-        'West' => array('en'=>'West', 'fr'=>'Ouest', 'de'=>'West'),
-        'Noordwest' => array('en'=>'Northwest', 'fr'=>'Nord-ouest', 'de'=>'Nordwest'),
-        'Volgende →' => array('en'=>'Next →', 'fr'=>'Suivant →', 'de'=>'Weiter →'),
-        '← Terug' => array('en'=>'← Back', 'fr'=>'← Retour', 'de'=>'← Zurück'),
-        '2 · Klimaat & omstandigheden' => array('en'=>'2 · Climate & conditions', 'fr'=>'2 · Climat & conditions', 'de'=>'2 · Klima & Bedingungen'),
-        'Wat zijn de omstandigheden op deze plek?' => array('en'=>'What are the conditions in this location?', 'fr'=>'Quelles sont les conditions à cet endroit ?', 'de'=>'Wie sind die Bedingungen an diesem Standort?'),
-        'Hoeveel zon krijgt deze plek?' => array('en'=>'How much sun does this location get?', 'fr'=>'Combien de soleil reçoit cet endroit ?', 'de'=>'Wie viel Sonne bekommt dieser Standort?'),
-        'Maak een inschatting van de hoeveelheid direct zonlicht.' => array('en'=>'Estimate the amount of direct sunlight.', 'fr'=>'Estimez la quantité de lumière solaire directe.', 'de'=>'Schätzen Sie die Menge an direktem Sonnenlicht.'),
-        'Veel zon' => array('en'=>'Full sun', 'fr'=>'Beaucoup de soleil', 'de'=>'Viel Sonne'),
-        'Halfschaduw' => array('en'=>'Partial shade', 'fr'=>'Mi-ombre', 'de'=>'Halbschatten'),
-        'Weinig zon / schaduw' => array('en'=>'Little sun / shade', 'fr'=>'Peu de soleil / ombre', 'de'=>'Wenig Sonne / Schatten'),
-        'Hoe vochtig is de grond?' => array('en'=>'How moist is the soil?', 'fr'=>'Quel est le niveau d’humidité du sol ?', 'de'=>'Wie feucht ist der Boden?'),
-        'Kies wat meestal geldt voor deze plek.' => array('en'=>'Choose what usually applies to this location.', 'fr'=>'Choisissez ce qui correspond généralement à cet endroit.', 'de'=>'Wählen Sie, was für diesen Standort normalerweise zutrifft.'),
-        'Droog' => array('en'=>'Dry', 'fr'=>'Sec', 'de'=>'Trocken'),
-        'Gemiddeld' => array('en'=>'Average', 'fr'=>'Moyen', 'de'=>'Mittel'),
-        'Vochtig' => array('en'=>'Moist', 'fr'=>'Humide', 'de'=>'Feucht'),
-        'Hoeveel wind krijgt deze plek?' => array('en'=>'How windy is this location?', 'fr'=>'Quel est le niveau de vent à cet endroit ?', 'de'=>'Wie windig ist dieser Standort?'),
-        'Is de plek beschut of staat er vaak veel wind?' => array('en'=>'Is the location sheltered or often windy?', 'fr'=>'L’endroit est-il abrité ou souvent exposé au vent ?', 'de'=>'Ist der Standort geschützt oder häufig windig?'),
-        'Winderig' => array('en'=>'Windy', 'fr'=>'Venteux', 'de'=>'Windig'),
-        'Beschut' => array('en'=>'Sheltered', 'fr'=>'Abrité', 'de'=>'Geschützt'),
-        'Waar worden de planten geplant?' => array('en'=>'Where will the plants be planted?', 'fr'=>'Où les plantes seront-elles plantées ?', 'de'=>'Wo werden die Pflanzen gepflanzt?'),
-        'Kies volle grond of een pot/plantenbak.' => array('en'=>'Choose open ground or a pot/planter.', 'fr'=>'Choisissez pleine terre ou pot/bac.', 'de'=>'Wählen Sie Freiland oder Topf/Pflanzgefäß.'),
-        'Volle grond' => array('en'=>'Open ground', 'fr'=>'Pleine terre', 'de'=>'Freiland'),
-        'Pot / plantenbak' => array('en'=>'Pot / planter', 'fr'=>'Pot / bac', 'de'=>'Topf / Pflanzgefäß'),
-        'Hoe belangrijk is winterhardheid?' => array('en'=>'How important is hardiness?', 'fr'=>'Quelle importance accordez-vous à la rusticité ?', 'de'=>'Wie wichtig ist Winterhärte?'),
-        'Kies alleen een voorkeur als dit voor jou belangrijk is.' => array('en'=>'Choose a preference only if this matters to you.', 'fr'=>'Choisissez une préférence uniquement si cela compte pour vous.', 'de'=>'Wählen Sie nur eine Präferenz, wenn dies für Sie wichtig ist.'),
-        'Geen voorkeur' => array('en'=>'No preference', 'fr'=>'Aucune préférence', 'de'=>'Keine Präferenz'),
-        'Normaal gematigd' => array('en'=>'Normal temperate', 'fr'=>'Tempéré normal', 'de'=>'Normal gemäßigt'),
-        'Extra winterhard' => array('en'=>'Extra hardy', 'fr'=>'Très rustique', 'de'=>'Besonders winterhart'),
-        'Wanneer wil je vooral bloemen?' => array('en'=>'When do you mainly want flowers?', 'fr'=>'Quand souhaitez-vous surtout des fleurs ?', 'de'=>'Wann wünschen Sie hauptsächlich Blüten?'),
-        'Kies de periode waarin je graag bloei in de tuin of op het balkon ziet.' => array('en'=>'Choose the period when you would like to see flowers in your garden or on your balcony.', 'fr'=>'Choisissez la période durant laquelle vous souhaitez surtout des fleurs.', 'de'=>'Wählen Sie den Zeitraum, in dem Sie besonders Blüten wünschen.'),
-        'Winter / vroege voorjaar' => array('en'=>'Winter / early spring', 'fr'=>'Hiver / début du printemps', 'de'=>'Winter / Vorfrühling'),
-        'Voorjaar' => array('en'=>'Spring', 'fr'=>'Printemps', 'de'=>'Frühling'),
-        'Zomer' => array('en'=>'Summer', 'fr'=>'Été', 'de'=>'Sommer'),
-        'Najaar' => array('en'=>'Autumn', 'fr'=>'Automne', 'de'=>'Herbst'),
-        'Meerdere seizoenen' => array('en'=>'Multiple seasons', 'fr'=>'Plusieurs saisons', 'de'=>'Mehrere Jahreszeiten'),
-        '3 · Jouw voorkeuren' => array('en'=>'3 · Your preferences', 'fr'=>'3 · Vos préférences', 'de'=>'3 · Ihre Präferenzen'),
-        'Welke planten passen bij jouw wensen?' => array('en'=>'Which plants match your preferences?', 'fr'=>'Quelles plantes correspondent à vos préférences ?', 'de'=>'Welche Pflanzen passen zu Ihren Wünschen?'),
-        'Hoeveel onderhoud wil je doen?' => array('en'=>'How much maintenance do you want?', 'fr'=>'Quel niveau d’entretien souhaitez-vous ?', 'de'=>'Wie viel Pflege möchten Sie übernehmen?'),
-        'Kies hoeveel tijd je aan onderhoud wilt besteden.' => array('en'=>'Choose how much time you want to spend on maintenance.', 'fr'=>'Choisissez le temps que vous souhaitez consacrer à l’entretien.', 'de'=>'Wählen Sie, wie viel Zeit Sie für die Pflege aufwenden möchten.'),
-        'Weinig' => array('en'=>'Low', 'fr'=>'Peu', 'de'=>'Wenig'),
-        'Veel' => array('en'=>'High', 'fr'=>'Beaucoup', 'de'=>'Viel'),
-        'Wil je planten voor bijen en vlinders?' => array('en'=>'Do you want plants for bees and butterflies?', 'fr'=>'Souhaitez-vous des plantes pour les abeilles et papillons ?', 'de'=>'Möchten Sie Pflanzen für Bienen und Schmetterlinge?'),
-        'Kies dit als bestuivers belangrijk voor je zijn.' => array('en'=>'Choose this if pollinators are important to you.', 'fr'=>'Choisissez ceci si les pollinisateurs sont importants pour vous.', 'de'=>'Wählen Sie dies, wenn Bestäuber für Sie wichtig sind.'),
-        'Ja, graag' => array('en'=>'Yes, please', 'fr'=>'Oui, volontiers', 'de'=>'Ja, gerne'),
-        'Wil je eetbare planten?' => array('en'=>'Do you want edible plants?', 'fr'=>'Souhaitez-vous des plantes comestibles ?', 'de'=>'Möchten Sie essbare Pflanzen?'),
-        'Denk aan kruiden, groenten, fruit of eetbare bessen.' => array('en'=>'Think of herbs, vegetables, fruit or edible berries.', 'fr'=>'Pensez aux herbes, légumes, fruits ou baies comestibles.', 'de'=>'Denken Sie an Kräuter, Gemüse, Obst oder essbare Beeren.'),
-        'Hoe belangrijk is privacy?' => array('en'=>'How important is privacy?', 'fr'=>'Quelle importance accordez-vous à l’intimité ?', 'de'=>'Wie wichtig ist Sichtschutz?'),
-        'Kies dit als je planten wilt gebruiken voor meer afscherming.' => array('en'=>'Choose this if you want plants to provide more screening.', 'fr'=>'Choisissez ceci si vous souhaitez utiliser les plantes comme écran.', 'de'=>'Wählen Sie dies, wenn Pflanzen mehr Sichtschutz bieten sollen.'),
-        'Veel privacy' => array('en'=>'More privacy', 'fr'=>'Plus d’intimité', 'de'=>'Viel Sichtschutz'),
-        'Weinig privacy nodig' => array('en'=>'Little privacy needed', 'fr'=>'Peu d’intimité nécessaire', 'de'=>'Wenig Sichtschutz nötig'),
-        'Zijn er huisdieren aanwezig?' => array('en'=>'Are there pets present?', 'fr'=>'Y a-t-il des animaux domestiques ?', 'de'=>'Sind Haustiere vorhanden?'),
-        'We gebruiken dit later om planten die mogelijk schadelijk zijn voor je huisdieren te kunnen uitsluiten of markeren.' => array('en'=>'We use this to exclude or mark plants that may be harmful to your pets.', 'fr'=>'Nous utilisons cette information pour exclure ou signaler les plantes potentiellement nocives pour vos animaux.', 'de'=>'Damit können wir Pflanzen ausschließen oder kennzeichnen, die für Haustiere möglicherweise schädlich sind.'),
-        'Nee' => array('en'=>'No', 'fr'=>'Non', 'de'=>'Nein'),
-        'Hond' => array('en'=>'Dog', 'fr'=>'Chien', 'de'=>'Hund'),
-        'Kat' => array('en'=>'Cat', 'fr'=>'Chat', 'de'=>'Katze'),
-        'Hond en kat' => array('en'=>'Dog and cat', 'fr'=>'Chien et chat', 'de'=>'Hund und Katze'),
-        'Andere huisdieren' => array('en'=>'Other pets', 'fr'=>'Autres animaux', 'de'=>'Andere Haustiere'),
-        'Zijn er kleine kinderen die toegang hebben tot de tuin of het balkon?' => array('en'=>'Do small children have access to the garden or balcony?', 'fr'=>'De jeunes enfants ont-ils accès au jardin ou au balcon ?', 'de'=>'Haben kleine Kinder Zugang zum Garten oder Balkon?'),
-        'We gebruiken dit later om rekening te houden met planten die mogelijk schadelijk zijn bij inname.' => array('en'=>'We use this to account for plants that may be harmful if ingested.', 'fr'=>'Nous utilisons cette information pour tenir compte des plantes potentiellement nocives en cas d’ingestion.', 'de'=>'Damit berücksichtigen wir Pflanzen, die beim Verschlucken möglicherweise schädlich sind.'),
-        'Ja' => array('en'=>'Yes', 'fr'=>'Oui', 'de'=>'Ja'),
-        'Heb je een voorkeur voor kleur?' => array('en'=>'Do you have a colour preference?', 'fr'=>'Avez-vous une préférence de couleur ?', 'de'=>'Haben Sie eine Farbpräferenz?'),
-        'Kies een kleur als je die graag in je beplanting terugziet.' => array('en'=>'Choose a colour if you would like it in your planting.', 'fr'=>'Choisissez une couleur que vous souhaitez retrouver dans votre plantation.', 'de'=>'Wählen Sie eine Farbe, die Sie in Ihrer Bepflanzung wünschen.'),
-        'Hoe dicht wil je de planten zetten?' => array('en'=>'How densely do you want to plant?', 'fr'=>'Quelle densité de plantation souhaitez-vous ?', 'de'=>'Wie dicht möchten Sie pflanzen?'),
-        'Dit bepaalt mede hoeveel planten we adviseren voor de beschikbare ruimte.' => array('en'=>'This helps determine how many plants we recommend for the available space.', 'fr'=>'Cela contribue à déterminer le nombre de plantes recommandé pour l’espace disponible.', 'de'=>'Dies beeinflusst, wie viele Pflanzen wir für die verfügbare Fläche empfehlen.'),
-        'Ruim' => array('en'=>'Spacious', 'fr'=>'Espacé', 'de'=>'Locker'),
-        'Vol' => array('en'=>'Dense', 'fr'=>'Dense', 'de'=>'Dicht'),
-        '🌿 Bekijk mijn advies' => array('en'=>'🌿 View my advice', 'fr'=>'🌿 Voir mon conseil', 'de'=>'🌿 Empfehlung anzeigen'),
-        'Jouw persoonlijke plantenadvies' => array('en'=>'Your personal plant advice', 'fr'=>'Votre conseil personnalisé', 'de'=>'Ihre persönliche Pflanzenempfehlung'),
-        'Geschikte planten voor jouw situatie' => array('en'=>'Plants suitable for your situation', 'fr'=>'Plantes adaptées à votre situation', 'de'=>'Geeignete Pflanzen für Ihre Situation'),
-        'Nieuwe berekening' => array('en'=>'Start over', 'fr'=>'Nouvelle sélection', 'de'=>'Neu berechnen'),
-        '🌱 Hoeveel planten heb ik nodig?' => array('en'=>'🌱 How many plants do I need?', 'fr'=>'🌱 Combien de plantes me faut-il ?', 'de'=>'🌱 Wie viele Pflanzen brauche ich?'),
-        'Het aantal bij iedere plant is een richtlijn voor wanneer je deze plantensoort als hoofdbeplanting van jouw ruimte gebruikt.' => array('en'=>'The quantity shown for each plant is a guideline for using that species as the main planting in your space.', 'fr'=>'La quantité indiquée pour chaque plante sert de repère si cette espèce constitue la plantation principale.', 'de'=>'Die angegebene Anzahl pro Pflanze ist ein Richtwert, wenn diese Art die Hauptbepflanzung Ihrer Fläche bildet.'),
-        'Je hoeft dus niet alle weergegeven planten te kopen.' => array('en'=>'You do not need to buy all displayed plants.', 'fr'=>'Vous ne devez donc pas acheter toutes les plantes affichées.', 'de'=>'Sie müssen also nicht alle angezeigten Pflanzen kaufen.'),
-        'Kies een combinatie van planten die je mooi vindt. De gekozen plantdichtheid (ruim, gemiddeld of vol) beïnvloedt het aanbevolen aantal.' => array('en'=>'Choose a combination of plants you like. The selected planting density affects the recommended quantity.', 'fr'=>'Choisissez une combinaison de plantes qui vous plaît. La densité choisie influence la quantité recommandée.', 'de'=>'Wählen Sie eine Pflanzenkombination, die Ihnen gefällt. Die gewählte Pflanzdichte beeinflusst die empfohlene Anzahl.'),
-        'De scores zijn een hulpmiddel. Bodem, microklimaat en lokale omstandigheden kunnen afwijken. Controleer altijd de specifieke plantvereisten.' => array('en'=>'Scores are a guide. Soil, microclimate and local conditions may differ. Always check the specific requirements of each plant.', 'fr'=>'Les scores sont indicatifs. Le sol, le microclimat et les conditions locales peuvent varier. Vérifiez toujours les besoins spécifiques de chaque plante.', 'de'=>'Die Bewertungen dienen als Orientierung. Boden, Mikroklima und lokale Bedingungen können abweichen. Prüfen Sie immer die spezifischen Anforderungen der Pflanzen.'),
-        '🌿 Maak combinatie' => array('en'=>'🌿 Create combination', 'fr'=>'🌿 Créer une combinaison', 'de'=>'🌿 Kombination erstellen'),
-    );
-    $out = array();
-    foreach ($all as $source => $translations) {
-        $out[$source] = isset($translations[$lang]) ? $translations[$lang] : (isset($translations['en']) ? $translations['en'] : $source);
-    }
-    $climate_phrases = array(
-        'Gematigd klimaat'=>array('en'=>'Temperate climate','fr'=>'Climat tempéré','de'=>'Gemäßigtes Klima'),
-        'Gematigd koel klimaat'=>array('en'=>'Temperate cool climate','fr'=>'Climat tempéré frais','de'=>'Gemäßigt kühles Klima'),
-        'Koel klimaat'=>array('en'=>'Cool climate','fr'=>'Climat frais','de'=>'Kühles Klima'),
-        'Gematigd warm klimaat'=>array('en'=>'Temperate warm climate','fr'=>'Climat tempéré chaud','de'=>'Gemäßigt warmes Klima'),
-        'Warm klimaat'=>array('en'=>'Warm climate','fr'=>'Climat chaud','de'=>'Warmes Klima'),
-        'Klimaatprofiel bepaald'=>array('en'=>'Climate profile determined','fr'=>'Profil climatique déterminé','de'=>'Klimaprofil bestimmt'),
-        'Duitsland West'=>array('en'=>'Western Germany','fr'=>'Allemagne de l’Ouest','de'=>'Westdeutschland'),
-        'Gematigd koel klimaat'=>array('en'=>'Temperate cool climate','fr'=>'Climat tempéré frais','de'=>'Gemäßigt kühles Klima'),
-        'Bron: Lokale klimaatdatabase · Referentieperiode: 1991–2020.'=>array('en'=>'Source: Local climate database · Reference period: 1991–2020.','fr'=>'Source : base de données climatiques locale · Période de référence : 1991–2020.','de'=>'Quelle: Lokale Klimadatenbank · Referenzzeitraum: 1991–2020.'),
-        'Volledig ingevulde plant-klimaatgegevens worden voor 20% meegenomen in de plantenscore.'=>array('en'=>'Complete plant-climate data accounts for 20% of the plant score.','fr'=>'Les données plante-climat complètes représentent 20 % du score de la plante.','de'=>'Vollständig ausgefüllte Pflanzen-Klimadaten fließen zu 20 % in die Pflanzenbewertung ein.')
-    );
-    foreach ($climate_phrases as $source => $translations) {
-        if ($lang !== 'nl') $out[$source] = isset($translations[$lang]) ? $translations[$lang] : $translations['en'];
-    }
-
-    $generic = array(
-        'Plantadvies'=>array('en'=>'Plant advice','fr'=>'Conseil de plantes','de'=>'Pflanzenempfehlung'),
-        'Klimaatprofiel'=>array('en'=>'Climate profile','fr'=>'Profil climatique','de'=>'Klimaprofil'),
-        'Temperatuur'=>array('en'=>'Temperature','fr'=>'Température','de'=>'Temperatur'),
-        'Neerslag'=>array('en'=>'Precipitation','fr'=>'Précipitations','de'=>'Niederschlag'),
-        'Onderhoud'=>array('en'=>'Maintenance','fr'=>'Entretien','de'=>'Pflege'),
-        'Kleur'=>array('en'=>'Colour','fr'=>'Couleur','de'=>'Farbe'),
-        'Standplaats'=>array('en'=>'Position','fr'=>'Emplacement','de'=>'Standort'),
-        'Bloeitijd'=>array('en'=>'Flowering period','fr'=>'Période de floraison','de'=>'Blütezeit'),
-        'Hoogte'=>array('en'=>'Height','fr'=>'Hauteur','de'=>'Höhe'),
-        'Winterhard'=>array('en'=>'Hardy','fr'=>'Rustique','de'=>'Winterhart'),
-        'Giftig'=>array('en'=>'Toxic','fr'=>'Toxique','de'=>'Giftig'),
-        'Eetbaar'=>array('en'=>'Edible','fr'=>'Comestible','de'=>'Essbar'),
-        'Veiligheid'=>array('en'=>'Safety','fr'=>'Sécurité','de'=>'Sicherheit'),
-        'Meer informatie'=>array('en'=>'More information','fr'=>'Plus d’informations','de'=>'Mehr Informationen')
-    );
-    foreach ($generic as $source => $translations) {
-        if ($lang !== 'nl') $out[$source] = isset($translations[$lang]) ? $translations[$lang] : $translations['en'];
-    }
-    $plant_file = TBPA_DIR . 'data/plant-i18n.json';
-    if (is_readable($plant_file)) {
-        $plant_raw = file_get_contents($plant_file);
-        $plant_data = $plant_raw !== false ? json_decode($plant_raw, true) : null;
-        if (is_array($plant_data)) {
-            foreach ($plant_data as $entry) {
-                $source_en = isset($entry['name']['en']) ? $entry['name']['en'] : '';
-                $source_nl = isset($entry['name']['nl']) ? $entry['name']['nl'] : '';
-                if ($source_en !== '' && isset($entry['name'][$lang])) $out[$source_en] = $entry['name'][$lang];
-                if ($source_nl !== '' && isset($entry['name'][$lang])) $out[$source_nl] = $entry['name'][$lang];
-            }
-        }
-    }
-    return $out;
-}
+function tbpa_frontend_phrase_map() { return tbpa_display_phrase_map(tbpa_current_language('frontend')); }
 
 function tbpa_language_settings_page() {
     if (!current_user_can('manage_options')) return;
@@ -1360,7 +1204,10 @@ function tbpa_load_seed_plants() {
     $file = TBPA_DIR . 'assets/plants.json';
     if (!file_exists($file)) return array();
     $data = json_decode(file_get_contents($file), true);
-    return is_array($data) ? $data : array();
+    if (!is_array($data)) return array();
+    foreach ($data as $id => &$plant) $plant['_tbpa_i18n_id'] = (string)$id;
+    unset($plant);
+    return $data;
 }
 
 function tbpa_normalize_safety_name($value) {
@@ -1701,7 +1548,7 @@ function tbpa_get_plants() {
 
         if (isset($stored_by_name[$key])) {
             foreach ($stored_by_name[$key] as $field => $value) {
-                if ($field !== 'name' && $value !== '' && $value !== null) {
+                if (!in_array($field, array('name','_tbpa_i18n_id'), true) && $value !== '' && $value !== null) {
                     $plant[$field] = $value;
                 }
             }
@@ -1757,7 +1604,10 @@ function tbpa_enqueue_assets() {
     wp_enqueue_script('tbpa-app', TBPA_URL . 'assets/app.js', array(), $asset_version, true);
     wp_localize_script('tbpa-app', 'TBPA_DATA', array(
         'plantsUrl' => TBPA_URL . 'assets/plants.json',
-        'plantsData' => tbpa_all_plants_for_admin(),
+        'plantsData' => tbpa_frontend_localized_plants(),
+        'monthNames' => tbpa_month_labels('frontend'),
+        'regionLabels' => tbpa_localized_region_labels('frontend'),
+        'countryLabels' => tbpa_localized_country_labels('frontend'),
         'plantImagesBaseUrl' => '',
         'customImageBaseUrl' => tbpa_custom_image_url(),
                 'approvedImages' => tbpa_get_local_image_map(),
@@ -1842,9 +1692,9 @@ function tbpa_climate_lookup() {
     // Fallback to the compact built-in regional prefix database.
 
     $path=plugin_dir_path(__FILE__).'data/climate-regions.json';
-    if(!file_exists($path)) wp_send_json_error(array('message'=>'De lokale klimaatdatabase ontbreekt.'));
+    if(!file_exists($path)) wp_send_json_error(array('message'=>tbpa_translate_display_piece('De lokale klimaatdatabase ontbreekt.',tbpa_display_phrase_map(tbpa_current_language('frontend')))));
     $db=json_decode(file_get_contents($path),true);
-    if(!is_array($db) || empty($db['rules']) || empty($db['profiles'])) wp_send_json_error(array('message'=>'De lokale klimaatdatabase kan niet worden gelezen.'));
+    if(!is_array($db) || empty($db['rules']) || empty($db['profiles'])) wp_send_json_error(array('message'=>tbpa_translate_display_piece('De lokale klimaatdatabase kan niet worden gelezen.',tbpa_display_phrase_map(tbpa_current_language('frontend')))));
 
     $clean=preg_replace('/[^A-Z0-9]/','',strtoupper($postcode));
     $prefix=substr($clean,0,2);
@@ -1852,7 +1702,7 @@ function tbpa_climate_lookup() {
     foreach($db['rules'] as $rule){
         if($rule['country']===$country && $rule['prefix']===$prefix){ $profile_id=$rule['profile_id']; break; }
     }
-    if(!$profile_id || empty($db['profiles'][$profile_id])) wp_send_json_error(array('message'=>'Deze postcode valt nog niet binnen de lokale klimaatdatabase.'));
+    if(!$profile_id || empty($db['profiles'][$profile_id])) wp_send_json_error(array('message'=>tbpa_translate_display_piece('Deze postcode valt nog niet binnen de lokale klimaatdatabase.',tbpa_display_phrase_map(tbpa_current_language('frontend')))));
 
     $p=$db['profiles'][$profile_id];
     $t=(float)$p['temperature_mean']; $rain=(float)$p['precipitation'];
@@ -2007,40 +1857,7 @@ function tbpa_create_selector_page() {
  * translates content that is added later by the recommendation engine.
  */
 function tbpa_translate_frontend_html($html) {
-    $map = tbpa_frontend_phrase_map();
-    if (!$map) return (string) $html;
-
-    uksort($map, static function($a, $b) {
-        return strlen((string) $b) <=> strlen((string) $a);
-    });
-    $translate_piece = static function($piece) use ($map) {
-        $replacements = array();
-        foreach ($map as $source => $target) {
-            if ($source !== '' && is_string($target) && $target !== $source) {
-                $replacements[$source] = $target;
-            }
-        }
-        // Translate once: inserted text must never be translated again.
-        return $replacements ? strtr($piece, $replacements) : $piece;
-    };
-
-    $parts = preg_split('/(<[^>]+>)/s', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE);
-    if (!is_array($parts)) return (string) $html;
-    foreach ($parts as $i => $part) {
-        if ($part === '') continue;
-        if ($part[0] !== '<') {
-            $parts[$i] = $translate_piece($part);
-            continue;
-        }
-        $parts[$i] = preg_replace_callback(
-            '/\\b(placeholder|aria-label|title|alt)=(["\\\'])(.*?)\\2/is',
-            static function($m) use ($translate_piece) {
-                return $m[1] . '=' . $m[2] . $translate_piece($m[3]) . $m[2];
-            },
-            $part
-        );
-    }
-    return implode('', $parts);
+    return tbpa_translate_display_html($html, tbpa_frontend_phrase_map());
 }
 
 function tbpa_shortcode($atts = array()) {
@@ -2050,7 +1867,7 @@ function tbpa_shortcode($atts = array()) {
     if (!headers_sent()) nocache_headers();
     ob_start(); ?>
     <div class="tbpa-app" data-tbpa data-language="<?php echo esc_attr(tbpa_current_language('frontend')); ?>" data-license-plan="free" data-build="<?php echo esc_attr(defined('TBPA_BUILD') ? TBPA_BUILD : TBPA_VERSION); ?>">
-      <div class="tbpa-language-selector" data-tbpa-language-selector><label for="tbpa-language-select"><strong><?php echo esc_html(tbpa_t('language_settings','frontend')); ?></strong></label><select id="tbpa-language-select"><option value=""><?php echo esc_html(tbpa_t('automatic','frontend')); ?></option><option value="nl">Nederlands</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option></select><span class="tbpa-language-brand">FloraSelector</span></div>
+      <div class="tbpa-language-selector" data-tbpa-language-selector><label for="tbpa-language-select"><strong><?php echo esc_html(tbpa_t('language_settings','frontend')); ?></strong></label><select id="tbpa-language-select"><option value=""><?php echo esc_html(tbpa_t('automatic','frontend')); ?></option><?php foreach (tbpa_supported_languages() as $tbpa_language_code => $tbpa_language_name): ?><option data-tbpa-localized="1" value="<?php echo esc_attr($tbpa_language_code); ?>"><?php echo esc_html($tbpa_language_name); ?></option><?php endforeach; ?></select><span class="tbpa-language-brand">FloraSelector</span></div>
       <div class="tbpa-progress"><span class="tbpa-progress-bar"></span></div>
       <section class="tbpa-step is-active" data-step="1">
         <p class="tbpa-kicker">🌿 Tuin & Balkon Plantenadviseur</p>
@@ -2062,7 +1879,7 @@ function tbpa_shortcode($atts = array()) {
             <select name="country">
               <option value=""><?php echo esc_html(tbpa_t('select_country','frontend')); ?></option>
               <?php foreach (array('NL','BE','DE','FR') as $tbpa_country_code): ?>
-                <option value="<?php echo esc_attr($tbpa_country_code); ?>"><?php echo esc_html(tbpa_country_label($tbpa_country_code,'frontend')); ?></option>
+                <option data-tbpa-localized="1" value="<?php echo esc_attr($tbpa_country_code); ?>"><?php echo esc_html(tbpa_country_label($tbpa_country_code,'frontend')); ?></option>
               <?php endforeach; ?>
             </select>
           </label>
@@ -2556,7 +2373,7 @@ function tbpa_climate_manager_page() {
           <?php foreach($rows as $i=>$p): $complete=tbpa_climate_manager_complete($p); ?>
             <tr>
               <form method="post">
-              <td style="min-width:170px"><strong><?php echo esc_html($p['name']??''); ?></strong><br><small><?php echo esc_html($p['latin_name']??''); ?></small></td>
+              <td style="min-width:170px"><strong><?php echo tbpa_admin_plant_name($p); ?></strong><br><small><?php echo esc_html($p['latin_name']??''); ?></small></td>
               <td><?php echo $complete ? '<span class="tbpa-status ok">✓ compleet</span>' : '<span class="tbpa-status warn">Aanvullen</span>'; ?></td>
               <td><select name="temp_profile"><option value="">—</option><option <?php selected('koel',$p['temp_profile']??''); ?>>koel</option><option <?php selected('gematigd',$p['temp_profile']??''); ?>>gematigd</option><option <?php selected('warm',$p['temp_profile']??''); ?>>warm</option></select></td>
               <td><select name="winter_profile"><option value="">—</option><option <?php selected('warm',$p['winter_profile']??''); ?>>warm</option><option <?php selected('gematigd',$p['winter_profile']??''); ?>>gematigd</option><option <?php selected('streng',$p['winter_profile']??''); ?>>streng</option></select></td>
@@ -3248,311 +3065,7 @@ function tbpa_admin_plant_translations() {
     return $map;
 }
 
-function tbpa_admin_complete_translations() {
-    $map = tbpa_admin_translations();
-
-    // Reuse already verified frontend terminology for shared fields, values,
-    // climate wording, safety wording and explanatory texts.
-    $frontend = tbpa_frontend_phrase_map();
-    foreach ($frontend as $source => $translations) {
-        if (!isset($map[$source]) && is_array($translations)) {
-            $row = array('nl' => $source);
-            foreach (array('en','fr','de') as $lang) {
-                $row[$lang] = isset($translations[$lang]) ? $translations[$lang] : $source;
-            }
-            $map[$source] = $row;
-        }
-    }
-
-    foreach (tbpa_admin_plant_translations() as $source => $translations) {
-        $map[$source] = $translations;
-    }
-
-    // Supplemental backend terminology found during visual deep-scan.
-    // These are display translations only; stored/source values remain unchanged.
-    $supplemental = array(
-        'Nederland' => array('nl'=>'Nederland','en'=>'Netherlands','fr'=>'Pays-Bas','de'=>'Niederlande'),
-        'België' => array('nl'=>'België','en'=>'Belgium','fr'=>'Belgique','de'=>'Belgien'),
-        'Duitsland' => array('nl'=>'Duitsland','en'=>'Germany','fr'=>'Allemagne','de'=>'Deutschland'),
-        'Frankrijk' => array('nl'=>'Frankrijk','en'=>'France','fr'=>'France','de'=>'Frankreich'),
-        'Deze gegevens zijn onderdeel van de FloraSelector-installatie. De frontend gebruikt de lokale postcodegegevens direct voor de klimaatbepaling.' => array('nl'=>'Deze gegevens zijn onderdeel van de FloraSelector-installatie. De frontend gebruikt de lokale postcodegegevens direct voor de klimaatbepaling.','en'=>'These data are part of the FloraSelector installation. The frontend uses the local postcode data directly for climate determination.','fr'=>'Ces données font partie de l’installation FloraSelector. Le frontend utilise directement les données postales locales pour déterminer le climat.','de'=>'Diese Daten sind Bestandteil der FloraSelector-Installation. Das Frontend verwendet die lokalen Postleitzahldaten direkt für die Klimabestimmung.'),
-        'Vaste plant' => array('nl'=>'Vaste plant','en'=>'Perennial','fr'=>'Plante vivace','de'=>'Staude'),
-        'Groente' => array('nl'=>'Groente','en'=>'Vegetable','fr'=>'Légume','de'=>'Gemüse'),
-        'Kruid' => array('nl'=>'Kruid','en'=>'Herb','fr'=>'Herbe aromatique','de'=>'Kraut'),
-        'Struik' => array('nl'=>'Struik','en'=>'Shrub','fr'=>'Arbuste','de'=>'Strauch'),
-        'Boom' => array('nl'=>'Boom','en'=>'Tree','fr'=>'Arbre','de'=>'Baum'),
-        'Bol/gewas' => array('nl'=>'Bol/gewas','en'=>'Bulb/crop','fr'=>'Bulbe/culture','de'=>'Zwiebel/Nutzpflanze'),
-        'Eenjarige' => array('nl'=>'Eenjarige','en'=>'Annual','fr'=>'Annuelle','de'=>'Einjährige'),
-        'Fruit' => array('nl'=>'Fruit','en'=>'Fruit','fr'=>'Fruit','de'=>'Obst'),
-        'Klimplant' => array('nl'=>'Klimplant','en'=>'Climber','fr'=>'Plante grimpante','de'=>'Kletterpflanze'),
-        'Gras' => array('nl'=>'Gras','en'=>'Grass','fr'=>'Graminée','de'=>'Gras'),
-        'Varens' => array('nl'=>'Varens','en'=>'Ferns','fr'=>'Fougères','de'=>'Farne'),
-        'Sierplant' => array('nl'=>'Sierplant','en'=>'Ornamental plant','fr'=>'Plante ornementale','de'=>'Zierpflanze'),
-        'Balkon' => array('nl'=>'Balkon','en'=>'Balcony','fr'=>'Balcon','de'=>'Balkon'),
-        'Pot' => array('nl'=>'Pot','en'=>'Pot','fr'=>'Pot','de'=>'Topf'),
-        'Volle grond' => array('nl'=>'Volle grond','en'=>'Open ground','fr'=>'Pleine terre','de'=>'Freiland'),
-        'Bijvriendelijk' => array('nl'=>'Bijvriendelijk','en'=>'Bee-friendly','fr'=>'Favorable aux abeilles','de'=>'Bienenfreundlich'),
-        'Vlindervriendelijk' => array('nl'=>'Vlindervriendelijk','en'=>'Butterfly-friendly','fr'=>'Favorable aux papillons','de'=>'Schmetterlingsfreundlich'),
-        'Wintergroen' => array('nl'=>'Wintergroen','en'=>'Evergreen','fr'=>'Persistant','de'=>'Immergrün'),
-        'Huisdiervriendelijk' => array('nl'=>'Huisdiervriendelijk','en'=>'Pet-friendly','fr'=>'Adapté aux animaux','de'=>'Haustierfreundlich'),
-        'Controleer koppelingen' => array('nl'=>'Controleer koppelingen','en'=>'Check links','fr'=>'Vérifier les associations','de'=>'Verknüpfungen prüfen'),
-        'RESET Repository volledig' => array('nl'=>'RESET Repository volledig','en'=>'RESET repository completely','fr'=>'RÉINITIALISER complètement le répertoire','de'=>'Repository vollständig ZURÜCKSETZEN'),
-        'Inclusief alle klimaatvelden, zodat het bestand hier kan worden aangevuld en daarna opnieuw geïmporteerd.' => array('nl'=>'Inclusief alle klimaatvelden, zodat het bestand hier kan worden aangevuld en daarna opnieuw geïmporteerd.','en'=>'Includes all climate fields, so the file can be completed here and then imported again.','fr'=>'Inclut tous les champs climatiques afin que le fichier puisse être complété ici puis réimporté.','de'=>'Enthält alle Klimafelder, sodass die Datei hier ergänzt und anschließend erneut importiert werden kann.'),
-        'Licentieplan:' => array('nl'=>'Licentieplan:','en'=>'License plan:','fr'=>'Formule de licence :','de'=>'Lizenzplan:'),
-        'Beschikbare webshop-/affiliate-links:' => array('nl'=>'Beschikbare webshop-/affiliate-links:','en'=>'Available shop/affiliate links:','fr'=>'Liens boutique/affiliation disponibles :','de'=>'Verfügbare Shop-/Affiliate-Links:'),
-        'Eigen PDF-logo:' => array('nl'=>'Eigen PDF-logo:','en'=>'Custom PDF logo:','fr'=>'Logo PDF personnalisé :','de'=>'Eigenes PDF-Logo:'),
-        'beschikbaar' => array('nl'=>'beschikbaar','en'=>'available','fr'=>'disponible','de'=>'verfügbar'),
-        'alleen Pro' => array('nl'=>'alleen Pro','en'=>'Pro only','fr'=>'Pro uniquement','de'=>'nur Pro'),
-        'Beheer hier de links onder ' => array('nl'=>'Beheer hier de links onder ','en'=>'Manage the links under ','fr'=>'Gérez ici les liens sous ','de'=>'Verwalten Sie hier die Links unter '),
-        'Waar te koop' => array('nl'=>'Waar te koop','en'=>'Where to buy','fr'=>'Où acheter','de'=>'Bezugsquellen'),
-        '. Gebruik ' => array('nl'=>'. Gebruik ','en'=>'. Use ','fr'=>'. Utilisez ','de'=>'. Verwenden Sie '),
-        ' als plaatsaanduiding voor de plantnaam.' => array('nl'=>' als plaatsaanduiding voor de plantnaam.','en'=>' as a placeholder for the plant name.','fr'=>' comme espace réservé pour le nom de la plante.','de'=>' als Platzhalter für den Pflanzennamen.'),
-        'Logo voor PDF-export' => array('nl'=>'Logo voor PDF-export','en'=>'Logo for PDF export','fr'=>'Logo pour l’export PDF','de'=>'Logo für PDF-Export'),
-        'Logo selecteren' => array('nl'=>'Logo selecteren','en'=>'Select logo','fr'=>'Sélectionner le logo','de'=>'Logo auswählen'),
-        'Logo verwijderen' => array('nl'=>'Logo verwijderen','en'=>'Remove logo','fr'=>'Supprimer le logo','de'=>'Logo entfernen'),
-        'Dit is het standaard Ollicom-logo. In de Pro-versie kan het logo worden vervangen door een eigen logo uit de WordPress-mediabibliotheek.' => array('nl'=>'Dit is het standaard Ollicom-logo. In de Pro-versie kan het logo worden vervangen door een eigen logo uit de WordPress-mediabibliotheek.','en'=>'This is the default Ollicom logo. In the Pro version it can be replaced with a custom logo from the WordPress Media Library.','fr'=>'Il s’agit du logo Ollicom par défaut. Dans la version Pro, il peut être remplacé par un logo personnalisé de la médiathèque WordPress.','de'=>'Dies ist das standardmäßige Ollicom-Logo. In der Pro-Version kann es durch ein eigenes Logo aus der WordPress-Mediathek ersetzt werden.'),
-        'Dit is het vaste Ollicom-logo voor de PDF-export. Het logo kan alleen in de Pro-versie worden vervangen.' => array('nl'=>'Dit is het vaste Ollicom-logo voor de PDF-export. Het logo kan alleen in de Pro-versie worden vervangen.','en'=>'This is the fixed Ollicom logo for PDF export. The logo can only be replaced in the Pro version.','fr'=>'Il s’agit du logo Ollicom fixe pour l’export PDF. Il ne peut être remplacé que dans la version Pro.','de'=>'Dies ist das feste Ollicom-Logo für den PDF-Export. Es kann nur in der Pro-Version ersetzt werden.'),
-        'Affiliate link aan' => array('nl'=>'Affiliate link aan','en'=>'Enable affiliate link','fr'=>'Activer le lien d’affiliation','de'=>'Affiliate-Link aktivieren'),
-        'Niet beschikbaar binnen het huidige ' => array('nl'=>'Niet beschikbaar binnen het huidige ','en'=>'Not available in the current ','fr'=>'Non disponible dans la formule ','de'=>'Im aktuellen '),
-        '-plan. Deze instelling wordt verwijderd wanneer het actieve plan deze link niet ondersteunt.' => array('nl'=>'-plan. Deze instelling wordt verwijderd wanneer het actieve plan deze link niet ondersteunt.','en'=>' plan. This setting is removed if the active plan does not support this link.','fr'=>' actuelle. Ce réglage est supprimé si la formule active ne prend pas en charge ce lien.','de'=>'-Plan nicht verfügbar. Diese Einstellung wird entfernt, wenn der aktive Plan diesen Link nicht unterstützt.'),
-        'Transparantie' => array('nl'=>'Transparantie','en'=>'Disclosure','fr'=>'Transparence','de'=>'Transparenz'),
-        'Bestand kiezen' => array('nl'=>'Bestand kiezen','en'=>'Choose file','fr'=>'Choisir un fichier','de'=>'Datei auswählen'),
-        'Geen bestand gekozen' => array('nl'=>'Geen bestand gekozen','en'=>'No file selected','fr'=>'Aucun fichier sélectionné','de'=>'Keine Datei ausgewählt'),
-        'Instellingen opslaan' => array('nl'=>'Instellingen opslaan','en'=>'Save settings','fr'=>'Enregistrer les réglages','de'=>'Einstellungen speichern'),
-        'Kies logo voor PDF-export' => array('nl'=>'Kies logo voor PDF-export','en'=>'Select logo for PDF export','fr'=>'Choisir le logo pour l’export PDF','de'=>'Logo für PDF-Export auswählen'),
-        'Gebruik dit logo' => array('nl'=>'Gebruik dit logo','en'=>'Use this logo','fr'=>'Utiliser ce logo','de'=>'Dieses Logo verwenden'),
-        'Nog geen logo geselecteerd.' => array('nl'=>'Nog geen logo geselecteerd.','en'=>'No logo selected yet.','fr'=>'Aucun logo sélectionné.','de'=>'Noch kein Logo ausgewählt.'),
-        'Plantenadviseur – Veiligheidstest' => array('nl'=>'Plantenadviseur – Veiligheidstest','en'=>'Plant Advisor – Safety Test','fr'=>'Conseiller de plantes – Test de sécurité','de'=>'Pflanzenberater – Sicherheitstest'),
-        'Interne testpagina voor de veiligheidsfilter. Kies een doelgroep en test direct de actuele veiligheidsclassificatie zonder de gewone vragenlijst in te vullen.' => array('nl'=>'Interne testpagina voor de veiligheidsfilter. Kies een doelgroep en test direct de actuele veiligheidsclassificatie zonder de gewone vragenlijst in te vullen.','en'=>'Internal test page for the safety filter. Choose a target group and test the current safety classification directly without completing the regular questionnaire.','fr'=>'Page de test interne du filtre de sécurité. Choisissez un groupe cible et testez directement la classification de sécurité actuelle sans remplir le questionnaire normal.','de'=>'Interne Testseite für den Sicherheitsfilter. Wählen Sie eine Zielgruppe und testen Sie die aktuelle Sicherheitsklassifizierung direkt, ohne den normalen Fragebogen auszufüllen.'),
-        'Doelgroep:' => array('nl'=>'Doelgroep:','en'=>'Target group:','fr'=>'Groupe cible :','de'=>'Zielgruppe:'),
-        'Hond' => array('nl'=>'Hond','en'=>'Dog','fr'=>'Chien','de'=>'Hund'),
-        'Kat' => array('nl'=>'Kat','en'=>'Cat','fr'=>'Chat','de'=>'Katze'),
-        'Kleine kinderen' => array('nl'=>'Kleine kinderen','en'=>'Young children','fr'=>'Jeunes enfants','de'=>'Kleine Kinder'),
-        'Zoek plant...' => array('nl'=>'Zoek plant...','en'=>'Search plant...','fr'=>'Rechercher une plante...','de'=>'Pflanze suchen...'),
-        'Gerichte regressietests' => array('nl'=>'Gerichte regressietests','en'=>'Targeted regression tests','fr'=>'Tests de régression ciblés','de'=>'Gezielte Regressionstests'),
-        'Deze test controleert of alle planten die voor de gekozen doelgroep als ' => array('nl'=>'Deze test controleert of alle planten die voor de gekozen doelgroep als ','en'=>'This test checks whether all plants classified as ','fr'=>'Ce test vérifie si toutes les plantes classées comme ','de'=>'Dieser Test prüft, ob alle Pflanzen, die für die gewählte Zielgruppe als '),
-        ' staan, door de aanbevelingsfilter worden uitgesloten.' => array('nl'=>' staan, door de aanbevelingsfilter worden uitgesloten.','en'=>' for the selected target group are excluded by the recommendation filter.','fr'=>' pour le groupe cible choisi sont exclues par le filtre de recommandation.','de'=>' eingestuft sind, vom Empfehlungsfilter ausgeschlossen werden.'),
-        'Voer regressietest uit' => array('nl'=>'Voer regressietest uit','en'=>'Run regression test','fr'=>'Exécuter le test de régression','de'=>'Regressionstest ausführen'),
-        'Pluginversie:' => array('nl'=>'Pluginversie:','en'=>'Plugin version:','fr'=>'Version du plugin :','de'=>'Plugin-Version:'),
-        'Kies een plant en klik op Test.' => array('nl'=>'Kies een plant en klik op Test.','en'=>'Choose a plant and click Test.','fr'=>'Choisissez une plante et cliquez sur Test.','de'=>'Wählen Sie eine Pflanze und klicken Sie auf Test.'),
-        'Geen plant gevonden.' => array('nl'=>'Geen plant gevonden.','en'=>'No plant found.','fr'=>'Aucune plante trouvée.','de'=>'Keine Pflanze gefunden.'),
-        'Verwachte filteractie:' => array('nl'=>'Verwachte filteractie:','en'=>'Expected filter action:','fr'=>'Action de filtre attendue :','de'=>'Erwartete Filteraktion:'),
-        'Veilig' => array('nl'=>'Veilig','en'=>'Safe','fr'=>'Sûr','de'=>'Sicher'),
-        'Onbekend' => array('nl'=>'Onbekend','en'=>'Unknown','fr'=>'Inconnu','de'=>'Unbekannt'),
-        'Voorzichtigheid' => array('nl'=>'Voorzichtigheid','en'=>'Caution','fr'=>'Prudence','de'=>'Vorsicht'),
-        'Toxisch' => array('nl'=>'Toxisch','en'=>'Toxic','fr'=>'Toxique','de'=>'Giftig'),
-        'Plantnaam *' => array('nl'=>'Plantnaam *','en'=>'Plant name *','fr'=>'Nom de la plante *','de'=>'Pflanzenname *'),
-        'Latijnse naam' => array('nl'=>'Latijnse naam','en'=>'Botanical name','fr'=>'Nom botanique','de'=>'Botanischer Name'),
-        'Type' => array('nl'=>'Type','en'=>'Type','fr'=>'Type','de'=>'Typ'),
-        'Omschrijving' => array('nl'=>'Omschrijving','en'=>'Description','fr'=>'Description','de'=>'Beschreibung'),
-        'Zon / licht' => array('nl'=>'Zon / licht','en'=>'Sun / light','fr'=>'Soleil / lumière','de'=>'Sonne / Licht'),
-        'Waterbehoefte' => array('nl'=>'Waterbehoefte','en'=>'Water requirement','fr'=>'Besoin en eau','de'=>'Wasserbedarf'),
-        'Hoogte' => array('nl'=>'Hoogte','en'=>'Height','fr'=>'Hauteur','de'=>'Höhe'),
-        'Breedte' => array('nl'=>'Breedte','en'=>'Width','fr'=>'Largeur','de'=>'Breite'),
-        'Plantafstand' => array('nl'=>'Plantafstand','en'=>'Plant spacing','fr'=>'Espacement','de'=>'Pflanzabstand'),
-        'Onderhoud' => array('nl'=>'Onderhoud','en'=>'Maintenance','fr'=>'Entretien','de'=>'Pflege'),
-        'Bloeitijd / oogsttijd' => array('nl'=>'Bloeitijd / oogsttijd','en'=>'Flowering / harvest period','fr'=>'Période de floraison / récolte','de'=>'Blüte- / Erntezeit'),
-        'Beschikbare seizoenen' => array('nl'=>'Beschikbare seizoenen','en'=>'Available seasons','fr'=>'Saisons disponibles','de'=>'Verfügbare Jahreszeiten'),
-        'Winterhardheid' => array('nl'=>'Winterhardheid','en'=>'Hardiness','fr'=>'Rusticité','de'=>'Winterhärte'),
-        'Geschikt voor' => array('nl'=>'Geschikt voor','en'=>'Suitable for','fr'=>'Convient pour','de'=>'Geeignet für'),
-        'Balkon' => array('nl'=>'Balkon','en'=>'Balcony','fr'=>'Balcon','de'=>'Balkon'),
-        'Pot' => array('nl'=>'Pot','en'=>'Pot','fr'=>'Pot','de'=>'Topf'),
-        'Volle grond' => array('nl'=>'Volle grond','en'=>'Open ground','fr'=>'Pleine terre','de'=>'Freiland'),
-        'Bijvriendelijk' => array('nl'=>'Bijvriendelijk','en'=>'Bee friendly','fr'=>'Favorable aux abeilles','de'=>'Bienenfreundlich'),
-        'Vlindervriendelijk' => array('nl'=>'Vlindervriendelijk','en'=>'Butterfly friendly','fr'=>'Favorable aux papillons','de'=>'Schmetterlingsfreundlich'),
-        'Wintergroen' => array('nl'=>'Wintergroen','en'=>'Evergreen','fr'=>'Persistant','de'=>'Immergrün'),
-        'Huisdiervriendelijk' => array('nl'=>'Huisdiervriendelijk','en'=>'Pet friendly','fr'=>'Adapté aux animaux','de'=>'Haustierfreundlich'),
-        'Afbeelding' => array('nl'=>'Afbeelding','en'=>'Image','fr'=>'Image','de'=>'Bild'),
-        'Kies uit mediabibliotheek' => array('nl'=>'Kies uit mediabibliotheek','en'=>'Choose from Media Library','fr'=>'Choisir dans la médiathèque','de'=>'Aus Mediathek auswählen'),
-        'Optionele fotocredit' => array('nl'=>'Optionele fotocredit','en'=>'Optional photo credit','fr'=>'Crédit photo facultatif','de'=>'Optionale Bildquelle'),
-        'Plant toevoegen' => array('nl'=>'Plant toevoegen','en'=>'Add plant','fr'=>'Ajouter une plante','de'=>'Pflanze hinzufügen'),
-        'Plant bewerken' => array('nl'=>'Plant bewerken','en'=>'Edit plant','fr'=>'Modifier la plante','de'=>'Pflanze bearbeiten'),
-        'Plant opslaan' => array('nl'=>'Plant opslaan','en'=>'Save plant','fr'=>'Enregistrer la plante','de'=>'Pflanze speichern'),
-        'Wijzigingen opslaan' => array('nl'=>'Wijzigingen opslaan','en'=>'Save changes','fr'=>'Enregistrer les modifications','de'=>'Änderungen speichern'),
-        'Annuleren' => array('nl'=>'Annuleren','en'=>'Cancel','fr'=>'Annuler','de'=>'Abbrechen'),
-        'Bewerken' => array('nl'=>'Bewerken','en'=>'Edit','fr'=>'Modifier','de'=>'Bearbeiten'),
-        'Verwijderen' => array('nl'=>'Verwijderen','en'=>'Delete','fr'=>'Supprimer','de'=>'Löschen'),
-        'Actie' => array('nl'=>'Actie','en'=>'Action','fr'=>'Action','de'=>'Aktion'),
-        'bijv. 80 cm' => array('nl'=>'bijv. 80 cm','en'=>'e.g. 80 cm','fr'=>'p. ex. 80 cm','de'=>'z. B. 80 cm'),
-        'bijv. 50 cm' => array('nl'=>'bijv. 50 cm','en'=>'e.g. 50 cm','fr'=>'p. ex. 50 cm','de'=>'z. B. 50 cm'),
-        'bijv. 30 cm' => array('nl'=>'bijv. 30 cm','en'=>'e.g. 30 cm','fr'=>'p. ex. 30 cm','de'=>'z. B. 30 cm'),
-        'FloraSelector License Core' => array('nl'=>'FloraSelector Licentiebeheer','en'=>'FloraSelector License Management','fr'=>'Gestion des licences FloraSelector','de'=>'FloraSelector Lizenzverwaltung'),
-        'License provider' => array('nl'=>'Licentieprovider','en'=>'License provider','fr'=>'Fournisseur de licence','de'=>'Lizenzanbieter'),
-        'License status' => array('nl'=>'Licentiestatus','en'=>'License status','fr'=>'Statut de la licence','de'=>'Lizenzstatus'),
-        'Detected plan' => array('nl'=>'Gedetecteerd plan','en'=>'Detected plan','fr'=>'Formule détectée','de'=>'Erkannter Plan'),
-        '(enforced)' => array('nl'=>'(actief afgedwongen)','en'=>'(enforced)','fr'=>'(appliquée)','de'=>'(erzwungen)'),
-        'Site' => array('nl'=>'Website','en'=>'Site','fr'=>'Site','de'=>'Website'),
-        'Activation instance' => array('nl'=>'Activatie-instantie','en'=>'Activation instance','fr'=>'Instance d’activation','de'=>'Aktivierungsinstanz'),
-        'Product' => array('nl'=>'Product','en'=>'Product','fr'=>'Produit','de'=>'Produkt'),
-        'Variant' => array('nl'=>'Variant','en'=>'Variant','fr'=>'Variante','de'=>'Variante'),
-        'Expiry' => array('nl'=>'Vervaldatum','en'=>'Expiry','fr'=>'Expiration','de'=>'Ablaufdatum'),
-        'Activations' => array('nl'=>'Activaties','en'=>'Activations','fr'=>'Activations','de'=>'Aktivierungen'),
-        'Last checked (UTC)' => array('nl'=>'Laatst gecontroleerd (UTC)','en'=>'Last checked (UTC)','fr'=>'Dernière vérification (UTC)','de'=>'Zuletzt geprüft (UTC)'),
-        'Automatic validation' => array('nl'=>'Automatische validatie','en'=>'Automatic validation','fr'=>'Validation automatique','de'=>'Automatische Validierung'),
-        'Enabled · twice daily' => array('nl'=>'Ingeschakeld · tweemaal per dag','en'=>'Enabled · twice daily','fr'=>'Activée · deux fois par jour','de'=>'Aktiviert · zweimal täglich'),
-        'Last automatic check (UTC)' => array('nl'=>'Laatste automatische controle (UTC)','en'=>'Last automatic check (UTC)','fr'=>'Dernier contrôle automatique (UTC)','de'=>'Letzte automatische Prüfung (UTC)'),
-        'Last automatic result' => array('nl'=>'Laatste automatische resultaat','en'=>'Last automatic result','fr'=>'Dernier résultat automatique','de'=>'Letztes automatisches Ergebnis'),
-        'Next automatic check' => array('nl'=>'Volgende automatische controle','en'=>'Next automatic check','fr'=>'Prochain contrôle automatique','de'=>'Nächste automatische Prüfung'),
-        'Not scheduled' => array('nl'=>'Niet gepland','en'=>'Not scheduled','fr'=>'Non planifié','de'=>'Nicht geplant'),
-        'Stored license key' => array('nl'=>'Opgeslagen licentiesleutel','en'=>'Stored license key','fr'=>'Clé de licence enregistrée','de'=>'Gespeicherter Lizenzschlüssel'),
-        'License key' => array('nl'=>'Licentiesleutel','en'=>'License key','fr'=>'Clé de licence','de'=>'Lizenzschlüssel'),
-        'Save license key' => array('nl'=>'Licentiesleutel opslaan','en'=>'Save license key','fr'=>'Enregistrer la clé de licence','de'=>'Lizenzschlüssel speichern'),
-        'License actions' => array('nl'=>'Licentieacties','en'=>'License actions','fr'=>'Actions de licence','de'=>'Lizenzaktionen'),
-        'Activate license' => array('nl'=>'Licentie activeren','en'=>'Activate license','fr'=>'Activer la licence','de'=>'Lizenz aktivieren'),
-        'Validate license' => array('nl'=>'Licentie valideren','en'=>'Validate license','fr'=>'Valider la licence','de'=>'Lizenz validieren'),
-        'Deactivate license' => array('nl'=>'Licentie deactiveren','en'=>'Deactivate license','fr'=>'Désactiver la licence','de'=>'Lizenz deaktivieren'),
-        'Deactivate this license on this site?' => array('nl'=>'Deze licentie op deze website deactiveren?','en'=>'Deactivate this license on this site?','fr'=>'Désactiver cette licence sur ce site ?','de'=>'Diese Lizenz auf dieser Website deaktivieren?'),
-        'Last license error:' => array('nl'=>'Laatste licentiefout:','en'=>'Last license error:','fr'=>'Dernière erreur de licence :','de'=>'Letzter Lizenzfehler:'),
-        'Development product mapping' => array('nl'=>'Productkoppeling','en'=>'Product mapping','fr'=>'Correspondance des produits','de'=>'Produktzuordnung'),
-        'Plan' => array('nl'=>'Plan','en'=>'Plan','fr'=>'Formule','de'=>'Plan'),
-        'Product ID' => array('nl'=>'Product-ID','en'=>'Product ID','fr'=>'ID produit','de'=>'Produkt-ID'),
-        'Variant ID' => array('nl'=>'Variant-ID','en'=>'Variant ID','fr'=>'ID variante','de'=>'Varianten-ID'),
-        'Current license matrix' => array('nl'=>'Huidige licentiematrix','en'=>'Current license matrix','fr'=>'Matrice de licence actuelle','de'=>'Aktuelle Lizenzmatrix'),
-        'The table below reflects the rules currently enforced by this Premium build.' => array('nl'=>'De onderstaande tabel toont de regels die momenteel door deze Premium-versie worden toegepast.','en'=>'The table below reflects the rules currently enforced by this Premium build.','fr'=>'Le tableau ci-dessous présente les règles actuellement appliquées par cette version Premium.','de'=>'Die folgende Tabelle zeigt die Regeln, die von dieser Premium-Version aktuell angewendet werden.'),
-        'Feature' => array('nl'=>'Functie','en'=>'Feature','fr'=>'Fonction','de'=>'Funktion'),
-        'Custom plants' => array('nl'=>'Eigen planten','en'=>'Custom plants','fr'=>'Plantes personnalisées','de'=>'Eigene Pflanzen'),
-        'Custom images' => array('nl'=>'Eigen afbeeldingen','en'=>'Custom images','fr'=>'Images personnalisées','de'=>'Eigene Bilder'),
-        'CSV import' => array('nl'=>'CSV-import','en'=>'CSV import','fr'=>'Import CSV','de'=>'CSV-Import'),
-        'CSV export' => array('nl'=>'CSV-export','en'=>'CSV export','fr'=>'Export CSV','de'=>'CSV-Export'),
-        'Shop / affiliate links' => array('nl'=>'Shop-/affiliate-links','en'=>'Shop / affiliate links','fr'=>'Liens boutique / affiliation','de'=>'Shop-/Affiliate-Links'),
-        'PDF' => array('nl'=>'PDF','en'=>'PDF','fr'=>'PDF','de'=>'PDF'),
-        'Print plant list' => array('nl'=>'Plantenlijst afdrukken','en'=>'Print plant list','fr'=>'Imprimer la liste des plantes','de'=>'Pflanzenliste drucken'),
-        'Custom logo' => array('nl'=>'Eigen logo','en'=>'Custom logo','fr'=>'Logo personnalisé','de'=>'Eigenes Logo'),
-        'Enabled countries' => array('nl'=>'Geactiveerde landen','en'=>'Enabled countries','fr'=>'Pays activés','de'=>'Aktivierte Länder'),
-        'onbeperkt' => array('nl'=>'onbeperkt','en'=>'unlimited','fr'=>'illimité','de'=>'unbegrenzt'),
-        'De limiet voor eigen planten van je huidige plan is bereikt. Bestaande planten blijven beschikbaar en kunnen worden bewerkt of verwijderd.' => array('nl'=>'De limiet voor eigen planten van je huidige plan is bereikt. Bestaande planten blijven beschikbaar en kunnen worden bewerkt of verwijderd.','en'=>'The custom plant limit for your current plan has been reached. Existing plants remain available and can be edited or deleted.','fr'=>'La limite de plantes personnalisées de votre formule actuelle est atteinte. Les plantes existantes restent disponibles et peuvent être modifiées ou supprimées.','de'=>'Das Limit für eigene Pflanzen Ihres aktuellen Plans ist erreicht. Vorhandene Pflanzen bleiben verfügbar und können bearbeitet oder gelöscht werden.'),
-        'De limiet voor eigen afbeeldingen van je huidige plan is bereikt. Bestaande afbeeldingen blijven beschikbaar en kunnen worden vervangen of verwijderd.' => array('nl'=>'De limiet voor eigen afbeeldingen van je huidige plan is bereikt. Bestaande afbeeldingen blijven beschikbaar en kunnen worden vervangen of verwijderd.','en'=>'The custom image limit for your current plan has been reached. Existing images remain available and can be replaced or deleted.','fr'=>'La limite d’images personnalisées de votre formule actuelle est atteinte. Les images existantes restent disponibles et peuvent être remplacées ou supprimées.','de'=>'Das Limit für eigene Bilder Ihres aktuellen Plans ist erreicht. Vorhandene Bilder bleiben verfügbar und können ersetzt oder gelöscht werden.'),
-        'Safety registry:' => array('nl'=>'Veiligheidsregister:','en'=>'Safety registry:','fr'=>'Registre de sécurité :','de'=>'Sicherheitsregister:'),
-        'records' => array('nl'=>'records','en'=>'records','fr'=>'entrées','de'=>'Einträge'),
-        'Classificatie:' => array('nl'=>'Classificatie:','en'=>'Classification:','fr'=>'Classification :','de'=>'Klassifizierung:'),
-        'UITSLUITEN' => array('nl'=>'UITSLUITEN','en'=>'EXCLUDE','fr'=>'EXCLURE','de'=>'AUSSCHLIESSEN'),
-        'TONEN + WAARSCHUWING' => array('nl'=>'TONEN + WAARSCHUWING','en'=>'SHOW + WARNING','fr'=>'AFFICHER + AVERTISSEMENT','de'=>'ANZEIGEN + WARNUNG'),
-        'TONEN + ONBEKEND' => array('nl'=>'TONEN + ONBEKEND','en'=>'SHOW + UNKNOWN','fr'=>'AFFICHER + INCONNU','de'=>'ANZEIGEN + UNBEKANNT'),
-        'TONEN' => array('nl'=>'TONEN','en'=>'SHOW','fr'=>'AFFICHER','de'=>'ANZEIGEN'),
-        'Geen toxic planten gevonden in de geladen dataset.' => array('nl'=>'Geen toxische planten gevonden in de geladen dataset.','en'=>'No toxic plants found in the loaded dataset.','fr'=>'Aucune plante toxique trouvée dans le jeu de données chargé.','de'=>'Keine giftigen Pflanzen im geladenen Datensatz gefunden.'),
-        'Ze horen allemaal door de aanbevelingsfilter te worden uitgesloten.' => array('nl'=>'Ze horen allemaal door de aanbevelingsfilter te worden uitgesloten.','en'=>'All of them should be excluded by the recommendation filter.','fr'=>'Elles doivent toutes être exclues par le filtre de recommandation.','de'=>'Sie sollten alle vom Empfehlungsfilter ausgeschlossen werden.'),
-        'Er zijn classificaties die niet als toxic worden herkend.' => array('nl'=>'Er zijn classificaties die niet als toxisch worden herkend.','en'=>'Some classifications are not recognized as toxic.','fr'=>'Certaines classifications ne sont pas reconnues comme toxiques.','de'=>'Einige Klassifizierungen werden nicht als giftig erkannt.'),
-        'Product mapping' => array('nl'=>'Productkoppeling','en'=>'Product mapping','fr'=>'Correspondance des produits','de'=>'Produktzuordnung'),
-        'Affiliate link' => array('nl'=>'Affiliate link','en'=>'Affiliate link','fr'=>'Lien d’affiliation','de'=>'Affiliate-Link'),
-        'Yes' => array('nl'=>'Ja','en'=>'Yes','fr'=>'Oui','de'=>'Ja'),
-        'No' => array('nl'=>'Nee','en'=>'No','fr'=>'Non','de'=>'Nein'),
-        'Unlimited' => array('nl'=>'Onbeperkt','en'=>'Unlimited','fr'=>'Illimité','de'=>'Unbegrenzt'),
-        // Image Repository: complete NL/EN/FR/DE administration strings.
-        'Repository' => array('nl'=>'Repository','en'=>'Repository','fr'=>'Répertoire','de'=>'Repository'),
-        'Instellingen' => array('nl'=>'Instellingen','en'=>'Settings','fr'=>'Réglages','de'=>'Einstellungen'),
-        'De Piwigo ws.php endpoint.' => array('nl'=>'De Piwigo ws.php endpoint.','en'=>'The Piwigo ws.php endpoint.','fr'=>'Le point de terminaison ws.php de Piwigo.','de'=>'Der Piwigo-ws.php-Endpunkt.'),
-        'Voor de huidige repository is dit album ID 1.' => array('nl'=>'Voor de huidige repository is dit album ID 1.','en'=>'For the current repository this is album ID 1.','fr'=>'Pour le répertoire actuel, il s’agit de l’ID d’album 1.','de'=>'Für das aktuelle Repository ist dies Album-ID 1.'),
-        "Add-on Album ID's" => array('nl'=>"Add-on Album ID's",'en'=>'Add-on Album IDs','fr'=>'ID des albums d’extension','de'=>'Add-on-Album-IDs'),
-        'bijv. 2, 5' => array('nl'=>'bijv. 2, 5','en'=>'e.g. 2, 5','fr'=>'p. ex. 2, 5','de'=>'z. B. 2, 5'),
-        "Optioneel. Extra Piwigo-albums voor regionale add-ons, bijvoorbeeld Europe Starter. Meerdere ID's scheiden met komma's. Subalbums van het hoofdalbum worden automatisch meegenomen." => array('nl'=>"Optioneel. Extra Piwigo-albums voor regionale add-ons, bijvoorbeeld Europe Starter. Meerdere ID's scheiden met komma's. Subalbums van het hoofdalbum worden automatisch meegenomen.",'en'=>'Optional. Additional Piwigo albums for regional add-ons, for example Europe Starter. Separate multiple IDs with commas. Subalbums of the main album are included automatically.','fr'=>'Facultatif. Albums Piwigo supplémentaires pour les extensions régionales, par exemple Europe Starter. Séparez plusieurs ID par des virgules. Les sous-albums de l’album principal sont inclus automatiquement.','de'=>'Optional. Zusätzliche Piwigo-Alben für regionale Add-ons, zum Beispiel Europe Starter. Mehrere IDs durch Kommas trennen. Unteralben des Hauptalbums werden automatisch einbezogen.'),
-        'Hoofdalbum:' => array('nl'=>'Hoofdalbum:','en'=>'Main album:','fr'=>'Album principal :','de'=>'Hauptalbum:'),
-        'Add-on albums:' => array('nl'=>'Add-on albums:','en'=>'Add-on albums:','fr'=>'Albums d’extension :','de'=>'Add-on-Alben:'),
-        'Versie:' => array('nl'=>'Versie:','en'=>'Version:','fr'=>'Version :','de'=>'Version:'),
-        'Repository afbeeldingen' => array('nl'=>'Repository afbeeldingen','en'=>'Repository images','fr'=>'Images du répertoire','de'=>'Repository-Bilder'),
-        'Lokaal geïmporteerd' => array('nl'=>'Lokaal geïmporteerd','en'=>'Imported locally','fr'=>'Importées localement','de'=>'Lokal importiert'),
-        'Nog te importeren' => array('nl'=>'Nog te importeren','en'=>'Still to import','fr'=>'Encore à importer','de'=>'Noch zu importieren'),
-        'Missende afbeeldingen' => array('nl'=>'Missende afbeeldingen','en'=>'Missing images','fr'=>'Images manquantes','de'=>'Fehlende Bilder'),
-        'Beschermd' => array('nl'=>'Beschermd','en'=>'Protected','fr'=>'Protégé','de'=>'Geschützt'),
-        'Pauzeren' => array('nl'=>'Pauzeren','en'=>'Pause','fr'=>'Mettre en pause','de'=>'Pausieren'),
-        'Hervatten scan' => array('nl'=>'Hervatten scan','en'=>'Resume scan','fr'=>'Reprendre l’analyse','de'=>'Scan fortsetzen'),
-        'Scan gepauzeerd. Klik Hervatten scan.' => array('nl'=>'Scan gepauzeerd. Klik Hervatten scan.','en'=>'Scan paused. Click Resume scan.','fr'=>'Analyse en pause. Cliquez sur Reprendre l’analyse.','de'=>'Scan pausiert. Klicken Sie auf Scan fortsetzen.'),
-        'Scan klaar: {mapped} afbeeldingen gekoppeld ({scanned} bekeken).' => array('nl'=>'Scan klaar: {mapped} afbeeldingen gekoppeld ({scanned} bekeken).','en'=>'Scan complete: {mapped} images linked ({scanned} scanned).','fr'=>'Analyse terminée : {mapped} images associées ({scanned} analysées).','de'=>'Scan abgeschlossen: {mapped} Bilder verknüpft ({scanned} gescannt).'),
-        'Serverantwoord {status}' => array('nl'=>'Serverantwoord {status}','en'=>'Server response {status}','fr'=>'Réponse du serveur {status}','de'=>'Serverantwort {status}'),
-        'Onbekende scanfout.' => array('nl'=>'Onbekende scanfout.','en'=>'Unknown scan error.','fr'=>'Erreur d’analyse inconnue.','de'=>'Unbekannter Scanfehler.'),
-        'Scan: {scanned} bekeken, {mapped} gekoppeld — album {album_position}/{album_count}, pagina {page}. Laat deze pagina open.' => array('nl'=>'Scan: {scanned} bekeken, {mapped} gekoppeld — album {album_position}/{album_count}, pagina {page}. Laat deze pagina open.','en'=>'Scan: {scanned} scanned, {mapped} linked — album {album_position}/{album_count}, page {page}. Keep this page open.','fr'=>'Analyse : {scanned} analysées, {mapped} associées — album {album_position}/{album_count}, page {page}. Gardez cette page ouverte.','de'=>'Scan: {scanned} gescannt, {mapped} verknüpft — Album {album_position}/{album_count}, Seite {page}. Lassen Sie diese Seite geöffnet.'),
-        'Tijdelijke serverfout/time-out tijdens scan. Poging {retry} van 4 — automatisch opnieuw...' => array('nl'=>'Tijdelijke serverfout/time-out tijdens scan. Poging {retry} van 4 — automatisch opnieuw...','en'=>'Temporary server error/timeout during scan. Attempt {retry} of 4 — retrying automatically...','fr'=>'Erreur serveur temporaire/délai dépassé pendant l’analyse. Tentative {retry} sur 4 — nouvel essai automatique...','de'=>'Temporärer Serverfehler/Timeout beim Scan. Versuch {retry} von 4 — automatischer neuer Versuch...'),
-        'Scan gepauzeerd na meerdere time-outs. Voortgang is bewaard. Klik Hervatten scan.' => array('nl'=>'Scan gepauzeerd na meerdere time-outs. Voortgang is bewaard. Klik Hervatten scan.','en'=>'Scan paused after multiple timeouts. Progress has been saved. Click Resume scan.','fr'=>'Analyse mise en pause après plusieurs délais dépassés. La progression a été enregistrée. Cliquez sur Reprendre l’analyse.','de'=>'Scan nach mehreren Timeouts pausiert. Der Fortschritt wurde gespeichert. Klicken Sie auf Scan fortsetzen.'),
-        'Pauzeren na de huidige scanbatch...' => array('nl'=>'Pauzeren na de huidige scanbatch...','en'=>'Pausing after the current scan batch...','fr'=>'Mise en pause après le lot d’analyse actuel...','de'=>'Pause nach dem aktuellen Scan-Stapel...'),
-        'Scan hervatten...' => array('nl'=>'Scan hervatten...','en'=>'Resuming scan...','fr'=>'Reprise de l’analyse...','de'=>'Scan wird fortgesetzt...'),
-        'Nieuwe Piwigo-scan starten...' => array('nl'=>'Nieuwe Piwigo-scan starten...','en'=>'Starting a new Piwigo scan...','fr'=>'Démarrage d’une nouvelle analyse Piwigo...','de'=>'Neuer Piwigo-Scan wird gestartet...'),
-        'Een eerdere scan kan worden hervat.' => array('nl'=>'Een eerdere scan kan worden hervat.','en'=>'A previous scan can be resumed.','fr'=>'Une analyse précédente peut être reprise.','de'=>'Ein früherer Scan kann fortgesetzt werden.'),
-        'Hervatten import' => array('nl'=>'Hervatten import','en'=>'Resume import','fr'=>'Reprendre l’importation','de'=>'Import fortsetzen'),
-        'Gepauzeerd — nog {remaining}. Klik Hervatten import.' => array('nl'=>'Gepauzeerd — nog {remaining}. Klik Hervatten import.','en'=>'Paused — {remaining} remaining. Click Resume import.','fr'=>'En pause — {remaining} restantes. Cliquez sur Reprendre l’importation.','de'=>'Pausiert — noch {remaining}. Klicken Sie auf Import fortsetzen.'),
-        'Klaar. {done} afbeeldingen verwerkt.' => array('nl'=>'Klaar. {done} afbeeldingen verwerkt.','en'=>'Done. {done} images processed.','fr'=>'Terminé. {done} images traitées.','de'=>'Fertig. {done} Bilder verarbeitet.'),
-        'Klaar. {done} afbeelding verwerkt.' => array('nl'=>'Klaar. {done} afbeelding verwerkt.','en'=>'Done. {done} image processed.','fr'=>'Terminé. {done} image traitée.','de'=>'Fertig. {done} Bild verarbeitet.'),
-        'Onbekende importfout.' => array('nl'=>'Onbekende importfout.','en'=>'Unknown import error.','fr'=>'Erreur d’importation inconnue.','de'=>'Unbekannter Importfehler.'),
-        '{imported} lokaal geïmporteerd — nog {remaining}. Laat deze pagina open.' => array('nl'=>'{imported} lokaal geïmporteerd — nog {remaining}. Laat deze pagina open.','en'=>'{imported} imported locally — {remaining} remaining. Keep this page open.','fr'=>'{imported} importées localement — {remaining} restantes. Gardez cette page ouverte.','de'=>'{imported} lokal importiert — noch {remaining}. Lassen Sie diese Seite geöffnet.'),
-        'Tijdelijke serverfout/time-out. Poging {retry} van 4 — automatisch opnieuw...' => array('nl'=>'Tijdelijke serverfout/time-out. Poging {retry} van 4 — automatisch opnieuw...','en'=>'Temporary server error/timeout. Attempt {retry} of 4 — retrying automatically...','fr'=>'Erreur serveur temporaire/délai dépassé. Tentative {retry} sur 4 — nouvel essai automatique...','de'=>'Temporärer Serverfehler/Timeout. Versuch {retry} von 4 — automatischer neuer Versuch...'),
-        'Import gepauzeerd na meerdere time-outs. Reeds geïmporteerde afbeeldingen blijven bewaard. Klik Hervatten import.' => array('nl'=>'Import gepauzeerd na meerdere time-outs. Reeds geïmporteerde afbeeldingen blijven bewaard. Klik Hervatten import.','en'=>'Import paused after multiple timeouts. Images already imported are preserved. Click Resume import.','fr'=>'Importation mise en pause après plusieurs délais dépassés. Les images déjà importées sont conservées. Cliquez sur Reprendre l’importation.','de'=>'Import nach mehreren Timeouts pausiert. Bereits importierte Bilder bleiben erhalten. Klicken Sie auf Import fortsetzen.'),
-        'Pauzeren na de huidige afbeelding...' => array('nl'=>'Pauzeren na de huidige afbeelding...','en'=>'Pausing after the current image...','fr'=>'Mise en pause après l’image actuelle...','de'=>'Pause nach dem aktuellen Bild...'),
-        'Geen afbeeldingen om te importeren.' => array('nl'=>'Geen afbeeldingen om te importeren.','en'=>'No images to import.','fr'=>'Aucune image à importer.','de'=>'Keine Bilder zum Importieren.'),
-        'Import gestart — één afbeelding per serverrequest...' => array('nl'=>'Import gestart — één afbeelding per serverrequest...','en'=>'Import started — one image per server request...','fr'=>'Importation démarrée — une image par requête serveur...','de'=>'Import gestartet — ein Bild pro Serveranfrage...'),
-        'Een eerdere import kan worden hervat. Reeds verwerkte afbeeldingen worden overgeslagen.' => array('nl'=>'Een eerdere import kan worden hervat. Reeds verwerkte afbeeldingen worden overgeslagen.','en'=>'A previous import can be resumed. Images already processed will be skipped.','fr'=>'Une importation précédente peut être reprise. Les images déjà traitées seront ignorées.','de'=>'Ein früherer Import kann fortgesetzt werden. Bereits verarbeitete Bilder werden übersprungen.'),
-        'Importeer alle nieuwe afbeeldingen in een veilige batch-import? Je kunt pauzeren en later hervatten.' => array('nl'=>'Importeer alle nieuwe afbeeldingen in een veilige batch-import? Je kunt pauzeren en later hervatten.','en'=>'Import all new images using the safe batch importer? You can pause and resume later.','fr'=>'Importer toutes les nouvelles images avec l’importation sécurisée par lots ? Vous pouvez mettre en pause et reprendre plus tard.','de'=>'Alle neuen Bilder mit dem sicheren Stapelimport importieren? Sie können pausieren und später fortsetzen.'),
-        'Controleer koppelingen' => array('nl'=>'Controleer koppelingen','en'=>'Check links','fr'=>'Vérifier les associations','de'=>'Verknüpfungen prüfen'),
-        'Naam' => array('nl'=>'Naam','en'=>'Name','fr'=>'Nom','de'=>'Name'),
-        'Lokale bestandsnaam' => array('nl'=>'Lokale bestandsnaam','en'=>'Local filename','fr'=>'Nom de fichier local','de'=>'Lokaler Dateiname'),
-        'Attachment' => array('nl'=>'Attachment','en'=>'Attachment','fr'=>'Pièce jointe','de'=>'Anhang'),
-        'Importeer' => array('nl'=>'Importeer','en'=>'Import','fr'=>'Importer','de'=>'Importieren'),
-        'Repository volledig gereset.' => array('nl'=>'Repository volledig gereset.','en'=>'Repository fully reset.','fr'=>'Répertoire entièrement réinitialisé.','de'=>'Repository vollständig zurückgesetzt.'),
-        'Database-records verwijderd:' => array('nl'=>'Database-records verwijderd:','en'=>'Database records deleted:','fr'=>'Enregistrements de base supprimés :','de'=>'Datenbank-Datensätze gelöscht:'),
-        'Media Library attachments verwijderd:' => array('nl'=>'Media Library attachments verwijderd:','en'=>'Media Library attachments deleted:','fr'=>'Pièces jointes de la médiathèque supprimées :','de'=>'Mediathek-Anhänge gelöscht:'),
-        'lokale bestanden verwijderd:' => array('nl'=>'lokale bestanden verwijderd:','en'=>'local files deleted:','fr'=>'fichiers locaux supprimés :','de'=>'lokale Dateien gelöscht:'),
-        'FloraSelector – Controle koppelingen' => array('nl'=>'FloraSelector – Controle koppelingen','en'=>'FloraSelector – Link check','fr'=>'FloraSelector – Vérification des associations','de'=>'FloraSelector – Verknüpfungsprüfung'),
-        'Deze controle gebruikt alleen de Repository-plugin, WordPress Media Library en de repositorydatabase. De FloraSelector-hoofdplugin is hiervoor niet nodig.' => array('nl'=>'Deze controle gebruikt alleen de Repository-plugin, WordPress Media Library en de repositorydatabase. De FloraSelector-hoofdplugin is hiervoor niet nodig.','en'=>'This check uses only the Repository component, the WordPress Media Library and the repository database. The main FloraSelector plugin is not required for this check.','fr'=>'Cette vérification utilise uniquement le composant Répertoire, la médiathèque WordPress et la base de données du répertoire. L’extension FloraSelector principale n’est pas nécessaire pour cette vérification.','de'=>'Diese Prüfung verwendet nur die Repository-Komponente, die WordPress-Mediathek und die Repository-Datenbank. Das FloraSelector-Hauptplugin ist dafür nicht erforderlich.'),
-        'Gecontroleerd' => array('nl'=>'Gecontroleerd','en'=>'Checked','fr'=>'Vérifiés','de'=>'Geprüft'),
-        'Alles OK' => array('nl'=>'Alles OK','en'=>'All OK','fr'=>'Tout est OK','de'=>'Alles OK'),
-        'Fouten' => array('nl'=>'Fouten','en'=>'Errors','fr'=>'Erreurs','de'=>'Fehler'),
-        'Bestand' => array('nl'=>'Bestand','en'=>'File','fr'=>'Fichier','de'=>'Datei'),
-        'Plant ID meta' => array('nl'=>'Plant ID meta','en'=>'Plant ID meta','fr'=>'Méta ID de plante','de'=>'Plant-ID-Meta'),
-        'Status meta' => array('nl'=>'Status meta','en'=>'Status meta','fr'=>'Méta statut','de'=>'Status-Meta'),
-        'Bestand aanwezig' => array('nl'=>'Bestand aanwezig','en'=>'File present','fr'=>'Fichier présent','de'=>'Datei vorhanden'),
-        'Bestandsnaam' => array('nl'=>'Bestandsnaam','en'=>'Filename','fr'=>'Nom de fichier','de'=>'Dateiname'),
-        'Resultaat' => array('nl'=>'Resultaat','en'=>'Result','fr'=>'Résultat','de'=>'Ergebnis'),
-        'Terug naar repository' => array('nl'=>'Terug naar repository','en'=>'Back to repository','fr'=>'Retour au répertoire','de'=>'Zurück zum Repository'),
-        'Album informatie (pwg.categories.getList)' => array('nl'=>'Album informatie (pwg.categories.getList)','en'=>'Album information (pwg.categories.getList)','fr'=>'Informations sur l’album (pwg.categories.getList)','de'=>'Albuminformationen (pwg.categories.getList)'),
-        'Afbeeldingen album 1 (pwg.categories.getImages)' => array('nl'=>'Afbeeldingen album 1 (pwg.categories.getImages)','en'=>'Album 1 images (pwg.categories.getImages)','fr'=>'Images de l’album 1 (pwg.categories.getImages)','de'=>'Bilder aus Album 1 (pwg.categories.getImages)'),
-        'Deze test wijzigt niets in de repository-database. Hij toont exact wat Piwigo aan de plugin terugstuurt.' => array('nl'=>'Deze test wijzigt niets in de repository-database. Hij toont exact wat Piwigo aan de plugin terugstuurt.','en'=>'This test does not change the repository database. It shows exactly what Piwigo returns to the plugin.','fr'=>'Ce test ne modifie pas la base de données du répertoire. Il affiche exactement ce que Piwigo renvoie à l’extension.','de'=>'Dieser Test ändert nichts an der Repository-Datenbank. Er zeigt genau, was Piwigo an das Plugin zurückgibt.'),
-        'geldig' => array('nl'=>'geldig','en'=>'valid','fr'=>'valide','de'=>'gültig'),
-        'ongeldig' => array('nl'=>'ongeldig','en'=>'invalid','fr'=>'non valide','de'=>'ungültig'),
-        'Terug naar Repository' => array('nl'=>'Terug naar Repository','en'=>'Back to Repository','fr'=>'Retour au répertoire','de'=>'Zurück zum Repository'),
-        'Geen toestemming.' => array('nl'=>'Geen toestemming.','en'=>'Permission denied.','fr'=>'Autorisation refusée.','de'=>'Keine Berechtigung.'),
-        'Geen Piwigo-album ingesteld.' => array('nl'=>'Geen Piwigo-album ingesteld.','en'=>'No Piwigo album configured.','fr'=>'Aucun album Piwigo configuré.','de'=>'Kein Piwigo-Album konfiguriert.'),
-        'Piwigo time-out: ' => array('nl'=>'Piwigo time-out: ','en'=>'Piwigo timeout: ','fr'=>'Délai Piwigo dépassé : ','de'=>'Piwigo-Timeout: '),
-        'Ongeldig antwoord van Piwigo.' => array('nl'=>'Ongeldig antwoord van Piwigo.','en'=>'Invalid response from Piwigo.','fr'=>'Réponse Piwigo non valide.','de'=>'Ungültige Antwort von Piwigo.'),
-        'Piwigo gaf geen geldige afbeeldingenlijst terug.' => array('nl'=>'Piwigo gaf geen geldige afbeeldingenlijst terug.','en'=>'Piwigo did not return a valid image list.','fr'=>'Piwigo n’a pas renvoyé de liste d’images valide.','de'=>'Piwigo hat keine gültige Bilderliste zurückgegeben.'),
-        'Onvoldoende rechten.' => array('nl'=>'Onvoldoende rechten.','en'=>'Insufficient permissions.','fr'=>'Autorisations insuffisantes.','de'=>'Unzureichende Berechtigungen.'),
-        'Import van Plant ID ' => array('nl'=>'Import van Plant ID ','en'=>'Import of Plant ID ','fr'=>'Import de l’ID de plante ','de'=>'Import von Plant-ID '),
-        ' mislukt: ' => array('nl'=>' mislukt: ','en'=>' failed: ','fr'=>' a échoué : ','de'=>' fehlgeschlagen: '),
-        'Er konden geen planten worden geselecteerd. Controleer de ingevoerde voorkeuren en de plantgegevens.' => array('nl'=>'Er konden geen planten worden geselecteerd. Controleer de ingevoerde voorkeuren en de plantgegevens.','en'=>'No plants could be selected. Check the entered preferences and the plant data.','fr'=>'Aucune plante n’a pu être sélectionnée. Vérifiez les préférences saisies et les données des plantes.','de'=>'Es konnten keine Pflanzen ausgewählt werden. Prüfen Sie die eingegebenen Präferenzen und die Pflanzendaten.'),
-        'Er konden geen planten voor de combinatie worden gevonden.' => array('nl'=>'Er konden geen planten voor de combinatie worden gevonden.','en'=>'No plants could be found for the combination.','fr'=>'Aucune plante n’a pu être trouvée pour la combinaison.','de'=>'Für die Kombination konnten keine Pflanzen gefunden werden.'),
-        // Add-on manager strings.
-        'Selecteer een add-on ZIP.' => array('nl'=>'Selecteer een add-on ZIP.','en'=>'Select an add-on ZIP.','fr'=>'Sélectionnez un ZIP d’extension.','de'=>'Wählen Sie eine Add-on-ZIP-Datei aus.'),
-        'Alleen ZIP-bestanden zijn toegestaan.' => array('nl'=>'Alleen ZIP-bestanden zijn toegestaan.','en'=>'Only ZIP files are allowed.','fr'=>'Seuls les fichiers ZIP sont autorisés.','de'=>'Nur ZIP-Dateien sind erlaubt.'),
-        'Ongeldig addon.json-bestand.' => array('nl'=>'Ongeldig addon.json-bestand.','en'=>'Invalid addon.json file.','fr'=>'Fichier addon.json non valide.','de'=>'Ungültige addon.json-Datei.'),
-        'addon.json mist het veld ' => array('nl'=>'addon.json mist het veld ','en'=>'addon.json is missing the field ','fr'=>'addon.json ne contient pas le champ ','de'=>'In addon.json fehlt das Feld '),
-        'Ongeldig add-on-ID.' => array('nl'=>'Ongeldig add-on-ID.','en'=>'Invalid add-on ID.','fr'=>'ID d’extension non valide.','de'=>'Ungültige Add-on-ID.'),
-        'Ongeldig versienummer in addon.json.' => array('nl'=>'Ongeldig versienummer in addon.json.','en'=>'Invalid version number in addon.json.','fr'=>'Numéro de version non valide dans addon.json.','de'=>'Ungültige Versionsnummer in addon.json.'),
-        'Deze add-on vereist FloraSelector ' => array('nl'=>'Deze add-on vereist FloraSelector ','en'=>'This add-on requires FloraSelector ','fr'=>'Cette extension nécessite FloraSelector ','de'=>'Dieses Add-on erfordert FloraSelector '),
-        ' of nieuwer.' => array('nl'=>' of nieuwer.','en'=>' or newer.','fr'=>' ou une version ultérieure.','de'=>' oder neuer.'),
-        'countries moet een lijst zijn.' => array('nl'=>'countries moet een lijst zijn.','en'=>'countries must be a list.','fr'=>'countries doit être une liste.','de'=>'countries muss eine Liste sein.'),
-        'PHP ZipArchive is niet beschikbaar.' => array('nl'=>'PHP ZipArchive is niet beschikbaar.','en'=>'PHP ZipArchive is not available.','fr'=>'PHP ZipArchive n’est pas disponible.','de'=>'PHP ZipArchive ist nicht verfügbar.'),
-        'De ZIP kon niet worden geopend.' => array('nl'=>'De ZIP kon niet worden geopend.','en'=>'The ZIP file could not be opened.','fr'=>'Le fichier ZIP n’a pas pu être ouvert.','de'=>'Die ZIP-Datei konnte nicht geöffnet werden.'),
-        'Ongeldige add-on ZIP.' => array('nl'=>'Ongeldige add-on ZIP.','en'=>'Invalid add-on ZIP.','fr'=>'ZIP d’extension non valide.','de'=>'Ungültige Add-on-ZIP-Datei.'),
-        'addon.json ontbreekt in de ZIP.' => array('nl'=>'addon.json ontbreekt in de ZIP.','en'=>'addon.json is missing from the ZIP.','fr'=>'addon.json est absent du ZIP.','de'=>'addon.json fehlt in der ZIP-Datei.'),
-        'Niet-toegestaan bestand in add-on: ' => array('nl'=>'Niet-toegestaan bestand in add-on: ','en'=>'Disallowed file in add-on: ','fr'=>'Fichier non autorisé dans l’extension : ','de'=>'Nicht zulässige Datei im Add-on: '),
-        'Kon add-onbestand niet opslaan: ' => array('nl'=>'Kon add-onbestand niet opslaan: ','en'=>'Could not save add-on file: ','fr'=>'Impossible d’enregistrer le fichier de l’extension : ','de'=>'Add-on-Datei konnte nicht gespeichert werden: '),
-        'Controle van de uitgepakte add-on is mislukt.' => array('nl'=>'Controle van de uitgepakte add-on is mislukt.','en'=>'Validation of the extracted add-on failed.','fr'=>'La validation de l’extension extraite a échoué.','de'=>'Die Prüfung des entpackten Add-ons ist fehlgeschlagen.'),
-        'Kon de add-on niet installeren.' => array('nl'=>'Kon de add-on niet installeren.','en'=>'Could not install the add-on.','fr'=>'Impossible d’installer l’extension.','de'=>'Das Add-on konnte nicht installiert werden.'),
-        ' is geïnstalleerd.' => array('nl'=>' is geïnstalleerd.','en'=>' has been installed.','fr'=>' a été installée.','de'=>' wurde installiert.'),
-        ' is geactiveerd.' => array('nl'=>' is geactiveerd.','en'=>' has been activated.','fr'=>' a été activée.','de'=>' wurde aktiviert.'),
-        ' is gedeactiveerd.' => array('nl'=>' is gedeactiveerd.','en'=>' has been deactivated.','fr'=>' a été désactivée.','de'=>' wurde deaktiviert.'),
-        'Installeer regionale databanken en andere FloraSelector-uitbreidingen als een beveiligd databestand. Add-ons kunnen geen PHP-code uitvoeren.' => array('nl'=>'Installeer regionale databanken en andere FloraSelector-uitbreidingen als een beveiligd databestand. Add-ons kunnen geen PHP-code uitvoeren.','en'=>'Install regional databases and other FloraSelector extensions as secure data packages. Add-ons cannot execute PHP code.','fr'=>'Installez des bases de données régionales et d’autres extensions FloraSelector sous forme de paquets de données sécurisés. Les extensions ne peuvent pas exécuter de code PHP.','de'=>'Installieren Sie regionale Datenbanken und andere FloraSelector-Erweiterungen als sichere Datenpakete. Add-ons können keinen PHP-Code ausführen.'),
-        'Add-on installeren' => array('nl'=>'Add-on installeren','en'=>'Install add-on','fr'=>'Installer une extension','de'=>'Add-on installieren'),
-        'Geïnstalleerde add-ons' => array('nl'=>'Geïnstalleerde add-ons','en'=>'Installed add-ons','fr'=>'Extensions installées','de'=>'Installierte Add-ons'),
-        'Nog geen add-ons geïnstalleerd.' => array('nl'=>'Nog geen add-ons geïnstalleerd.','en'=>'No add-ons installed yet.','fr'=>'Aucune extension installée.','de'=>'Noch keine Add-ons installiert.'),
-        'Actief' => array('nl'=>'Actief','en'=>'Active','fr'=>'Actif','de'=>'Aktiv'),
-        'Inactief' => array('nl'=>'Inactief','en'=>'Inactive','fr'=>'Inactif','de'=>'Inaktiv'),
-        'Deactiveren' => array('nl'=>'Deactiveren','en'=>'Deactivate','fr'=>'Désactiver','de'=>'Deaktivieren'),
-        'Activeren' => array('nl'=>'Activeren','en'=>'Activate','fr'=>'Activer','de'=>'Aktivieren'),
-        'Landen' => array('nl'=>'Landen','en'=>'Countries','fr'=>'Pays','de'=>'Länder'),
-        'Add-on pakketformaat' => array('nl'=>'Add-on pakketformaat','en'=>'Add-on package format','fr'=>'Format du paquet d’extension','de'=>'Add-on-Paketformat'),
-        'Een pakket bevat minimaal ' => array('nl'=>'Een pakket bevat minimaal ','en'=>'A package contains at least ','fr'=>'Un paquet contient au minimum ','de'=>'Ein Paket enthält mindestens '),
-        '. Optioneel kunnen plantdata en postcodebestanden als JSON worden meegeleverd. FloraSelector leest uitsluitend data uit het pakket en voert geen code uit.' => array('nl'=>'. Optioneel kunnen plantdata en postcodebestanden als JSON worden meegeleverd. FloraSelector leest uitsluitend data uit het pakket en voert geen code uit.','en'=>'. Plant data and postcode files can optionally be included as JSON. FloraSelector only reads data from the package and does not execute code.','fr'=>'. Les données de plantes et les fichiers de codes postaux peuvent être inclus en JSON. FloraSelector lit uniquement les données du paquet et n’exécute aucun code.','de'=>'. Pflanzendaten und Postleitzahldateien können optional als JSON enthalten sein. FloraSelector liest ausschließlich Daten aus dem Paket und führt keinen Code aus.'),
-    );
-    foreach ($supplemental as $source => $translations) $map[$source] = $translations;
-    return $map;
-}
+function tbpa_admin_complete_translations() { return tbpa_translation_data('display-i18n'); }
 
 function tbpa_admin_translate_text($text) {
     $lang = tbpa_admin_lang();
@@ -3571,104 +3084,54 @@ function tbpa_admin_custom_option_label($field, $value) {
     $lang = tbpa_admin_lang();
     $labels = array(
         'type' => array(
-            'vaste plant'=>array('nl'=>'Vaste plant','en'=>'Perennial','fr'=>'Plante vivace','de'=>'Staude'),
-            'groente'=>array('nl'=>'Groente','en'=>'Vegetable','fr'=>'Légume','de'=>'Gemüse'),
-            'kruid'=>array('nl'=>'Kruid','en'=>'Herb','fr'=>'Herbe aromatique','de'=>'Kraut'),
-            'struik'=>array('nl'=>'Struik','en'=>'Shrub','fr'=>'Arbuste','de'=>'Strauch'),
-            'boom'=>array('nl'=>'Boom','en'=>'Tree','fr'=>'Arbre','de'=>'Baum'),
-            'bol/gewas'=>array('nl'=>'Bol/gewas','en'=>'Bulb/crop','fr'=>'Bulbe/culture','de'=>'Zwiebel/Nutzpflanze'),
-            'eenjarige'=>array('nl'=>'Eenjarige','en'=>'Annual','fr'=>'Annuelle','de'=>'Einjährige'),
-            'fruit'=>array('nl'=>'Fruit','en'=>'Fruit','fr'=>'Fruit','de'=>'Obst'),
-            'klimplant'=>array('nl'=>'Klimplant','en'=>'Climber','fr'=>'Plante grimpante','de'=>'Kletterpflanze'),
-            'gras'=>array('nl'=>'Gras','en'=>'Grass','fr'=>'Graminée','de'=>'Gras'),
-            'varens'=>array('nl'=>'Varens','en'=>'Ferns','fr'=>'Fougères','de'=>'Farne'),
-            'sierplant'=>array('nl'=>'Sierplant','en'=>'Ornamental plant','fr'=>'Plante ornementale','de'=>'Zierpflanze'),
+            'vaste plant'=>array('nl'=>'Vaste plant','en'=>'Perennial','fr'=>'Plante vivace','de'=>'Staude','sv'=>'Perenner','nb'=>'Staude','da'=>'Staude','es'=>'Planta vivaz'),
+            'groente'=>array('nl'=>'Groente','en'=>'Vegetable','fr'=>'Légume','de'=>'Gemüse','sv'=>'Grönsak','nb'=>'Grønnsak','da'=>'Grøntsag','es'=>'Hortaliza'),
+            'kruid'=>array('nl'=>'Kruid','en'=>'Herb','fr'=>'Herbe aromatique','de'=>'Kraut','sv'=>'Ört','nb'=>'Urt','da'=>'Krydderurt','es'=>'Hierba aromática'),
+            'struik'=>array('nl'=>'Struik','en'=>'Shrub','fr'=>'Arbuste','de'=>'Strauch','sv'=>'Buske','nb'=>'Busk','da'=>'Busk','es'=>'Arbusto'),
+            'boom'=>array('nl'=>'Boom','en'=>'Tree','fr'=>'Arbre','de'=>'Baum','sv'=>'Träd','nb'=>'Tre','da'=>'Træ','es'=>'Árbol'),
+            'bol/gewas'=>array('nl'=>'Bol/gewas','en'=>'Bulb/crop','fr'=>'Bulbe/culture','de'=>'Zwiebel/Nutzpflanze','sv'=>'Lökväxt/gröda','nb'=>'Løkvekst/nyttevekst','da'=>'Løgplante/afgrøde','es'=>'Bulbo/cultivo'),
+            'eenjarige'=>array('nl'=>'Eenjarige','en'=>'Annual','fr'=>'Annuelle','de'=>'Einjährige','sv'=>'Ettårig','nb'=>'Ettårig','da'=>'Etårig','es'=>'Anual'),
+            'fruit'=>array('nl'=>'Fruit','en'=>'Fruit','fr'=>'Fruit','de'=>'Obst','sv'=>'Frukt','nb'=>'Frukt','da'=>'Frugt','es'=>'Fruta'),
+            'klimplant'=>array('nl'=>'Klimplant','en'=>'Climber','fr'=>'Plante grimpante','de'=>'Kletterpflanze','sv'=>'Klätterväxt','nb'=>'Klatreplante','da'=>'Klatreplante','es'=>'Trepadora'),
+            'gras'=>array('nl'=>'Gras','en'=>'Grass','fr'=>'Graminée','de'=>'Gras','sv'=>'Gräs','nb'=>'Gress','da'=>'Græs','es'=>'Gramínea'),
+            'varens'=>array('nl'=>'Varens','en'=>'Ferns','fr'=>'Fougères','de'=>'Farne','sv'=>'Ormbunkar','nb'=>'Bregner','da'=>'Bregner','es'=>'Helechos'),
+            'sierplant'=>array('nl'=>'Sierplant','en'=>'Ornamental plant','fr'=>'Plante ornementale','de'=>'Zierpflanze','sv'=>'Prydnadsväxt','nb'=>'Prydplante','da'=>'Prydplante','es'=>'Planta ornamental'),
         ),
         'sun' => array(
-            'volle zon'=>array('nl'=>'Volle zon','en'=>'Full sun','fr'=>'Plein soleil','de'=>'Volle Sonne'),
-            'halfschaduw'=>array('nl'=>'Halfschaduw','en'=>'Partial shade','fr'=>'Mi-ombre','de'=>'Halbschatten'),
-            'schaduw'=>array('nl'=>'Schaduw','en'=>'Shade','fr'=>'Ombre','de'=>'Schatten'),
-            'zon/halfschaduw'=>array('nl'=>'Zon / halfschaduw','en'=>'Sun / partial shade','fr'=>'Soleil / mi-ombre','de'=>'Sonne / Halbschatten'),
+            'volle zon'=>array('nl'=>'Volle zon','en'=>'Full sun','fr'=>'Plein soleil','de'=>'Volle Sonne','sv'=>'Full sol','nb'=>'Full sol','da'=>'Fuld sol','es'=>'Pleno sol'),
+            'halfschaduw'=>array('nl'=>'Halfschaduw','en'=>'Partial shade','fr'=>'Mi-ombre','de'=>'Halbschatten','sv'=>'Halvskugga','nb'=>'Halvskygge','da'=>'Halvskygge','es'=>'Semisombra'),
+            'schaduw'=>array('nl'=>'Schaduw','en'=>'Shade','fr'=>'Ombre','de'=>'Schatten','sv'=>'Skugga','nb'=>'Skygge','da'=>'Skygge','es'=>'Sombra'),
+            'zon/halfschaduw'=>array('nl'=>'Zon / halfschaduw','en'=>'Sun / partial shade','fr'=>'Soleil / mi-ombre','de'=>'Sonne / Halbschatten','sv'=>'Sol/halvskugga','nb'=>'Sol/halvskygge','da'=>'Sol/halvskygge','es'=>'Sol/semisombra'),
         ),
         'water' => array(
-            'laag'=>array('nl'=>'Laag','en'=>'Low','fr'=>'Faible','de'=>'Niedrig'),
-            'gemiddeld'=>array('nl'=>'Gemiddeld','en'=>'Medium','fr'=>'Moyen','de'=>'Mittel'),
-            'hoog'=>array('nl'=>'Hoog','en'=>'High','fr'=>'Élevé','de'=>'Hoch'),
+            'laag'=>array('nl'=>'Laag','en'=>'Low','fr'=>'Faible','de'=>'Niedrig','sv'=>'Lågt','nb'=>'Lavt','da'=>'Lavt','es'=>'Bajo'),
+            'gemiddeld'=>array('nl'=>'Gemiddeld','en'=>'Medium','fr'=>'Moyen','de'=>'Mittel','sv'=>'Medel','nb'=>'Middels','da'=>'Middel','es'=>'Medio'),
+            'hoog'=>array('nl'=>'Hoog','en'=>'High','fr'=>'Élevé','de'=>'Hoch','sv'=>'Högt','nb'=>'Høyt','da'=>'Højt','es'=>'Alto'),
         ),
         'maintenance' => array(
-            'laag'=>array('nl'=>'Laag','en'=>'Low','fr'=>'Faible','de'=>'Niedrig'),
-            'gemiddeld'=>array('nl'=>'Gemiddeld','en'=>'Medium','fr'=>'Moyen','de'=>'Mittel'),
-            'hoog'=>array('nl'=>'Hoog','en'=>'High','fr'=>'Élevé','de'=>'Hoch'),
+            'laag'=>array('nl'=>'Laag','en'=>'Low','fr'=>'Faible','de'=>'Niedrig','sv'=>'Lågt','nb'=>'Lavt','da'=>'Lavt','es'=>'Bajo'),
+            'gemiddeld'=>array('nl'=>'Gemiddeld','en'=>'Medium','fr'=>'Moyen','de'=>'Mittel','sv'=>'Medel','nb'=>'Middels','da'=>'Middel','es'=>'Medio'),
+            'hoog'=>array('nl'=>'Hoog','en'=>'High','fr'=>'Élevé','de'=>'Hoch','sv'=>'Högt','nb'=>'Høyt','da'=>'Højt','es'=>'Alto'),
         ),
         'winter_hardy' => array(
-            'niet winterhard'=>array('nl'=>'Niet winterhard','en'=>'Not winter hardy','fr'=>'Non rustique','de'=>'Nicht winterhart'),
-            'matig winterhard'=>array('nl'=>'Matig winterhard','en'=>'Moderately winter hardy','fr'=>'Moyennement rustique','de'=>'Mäßig winterhart'),
-            'winterhard'=>array('nl'=>'Winterhard','en'=>'Winter hardy','fr'=>'Rustique','de'=>'Winterhart'),
-            'zeer winterhard'=>array('nl'=>'Zeer winterhard','en'=>'Very winter hardy','fr'=>'Très rustique','de'=>'Sehr winterhart'),
+            'niet winterhard'=>array('nl'=>'Niet winterhard','en'=>'Not winter hardy','fr'=>'Non rustique','de'=>'Nicht winterhart','sv'=>'Inte vinterhärdig','nb'=>'Ikke vinterherdig','da'=>'Ikke vinterhårdfør','es'=>'No resistente al frío'),
+            'matig winterhard'=>array('nl'=>'Matig winterhard','en'=>'Moderately winter hardy','fr'=>'Moyennement rustique','de'=>'Mäßig winterhart','sv'=>'Måttligt vinterhärdig','nb'=>'Moderat vinterherdig','da'=>'Moderat vinterhårdfør','es'=>'Moderadamente resistente al frío'),
+            'winterhard'=>array('nl'=>'Winterhard','en'=>'Winter hardy','fr'=>'Rustique','de'=>'Winterhart','sv'=>'Vinterhärdig','nb'=>'Vinterherdig','da'=>'Vinterhårdfør','es'=>'Resistente al frío'),
+            'zeer winterhard'=>array('nl'=>'Zeer winterhard','en'=>'Very winter hardy','fr'=>'Très rustique','de'=>'Sehr winterhart','sv'=>'Mycket vinterhärdig','nb'=>'Svært vinterherdig','da'=>'Meget vinterhårdfør','es'=>'Muy resistente al frío'),
         ),
         'available_seasons' => array(
-            'winter'=>array('nl'=>'Winter (december - februari)','en'=>'Winter (December - February)','fr'=>'Hiver (décembre - février)','de'=>'Winter (Dezember - Februar)'),
-            'spring'=>array('nl'=>'Voorjaar (maart - mei)','en'=>'Spring (March - May)','fr'=>'Printemps (mars - mai)','de'=>'Frühling (März - Mai)'),
-            'summer'=>array('nl'=>'Zomer (juni - augustus)','en'=>'Summer (June - August)','fr'=>'Été (juin - août)','de'=>'Sommer (Juni - August)'),
-            'autumn'=>array('nl'=>'Najaar (september - november)','en'=>'Autumn (September - November)','fr'=>'Automne (septembre - novembre)','de'=>'Herbst (September - November)'),
-            'multiple'=>array('nl'=>'Meerdere seizoenen','en'=>'Multiple seasons','fr'=>'Plusieurs saisons','de'=>'Mehrere Jahreszeiten'),
+            'winter'=>array('nl'=>'Winter (december - februari)','en'=>'Winter (December - February)','fr'=>'Hiver (décembre - février)','de'=>'Winter (Dezember - Februar)','sv'=>'Vinter (december–februari)','nb'=>'Vinter (desember–februar)','da'=>'Vinter (december–februar)','es'=>'Invierno (diciembre–febrero)'),
+            'spring'=>array('nl'=>'Voorjaar (maart - mei)','en'=>'Spring (March - May)','fr'=>'Printemps (mars - mai)','de'=>'Frühling (März - Mai)','sv'=>'Vår (mars–maj)','nb'=>'Vår (mars–mai)','da'=>'Forår (marts–maj)','es'=>'Primavera (marzo–mayo)'),
+            'summer'=>array('nl'=>'Zomer (juni - augustus)','en'=>'Summer (June - August)','fr'=>'Été (juin - août)','de'=>'Sommer (Juni - August)','sv'=>'Sommar (juni–augusti)','nb'=>'Sommer (juni–august)','da'=>'Sommer (juni–august)','es'=>'Verano (junio–agosto)'),
+            'autumn'=>array('nl'=>'Najaar (september - november)','en'=>'Autumn (September - November)','fr'=>'Automne (septembre - novembre)','de'=>'Herbst (September - November)','sv'=>'Höst (september–november)','nb'=>'Høst (september–november)','da'=>'Efterår (september–november)','es'=>'Otoño (septiembre–noviembre)'),
+            'multiple'=>array('nl'=>'Meerdere seizoenen','en'=>'Multiple seasons','fr'=>'Plusieurs saisons','de'=>'Mehrere Jahreszeiten','sv'=>'Flera årstider','nb'=>'Flere årstider','da'=>'Flere årstider','es'=>'Varias estaciones'),
         ),
     );
     return $labels[$field][$value][$lang] ?? ucfirst((string) $value);
 }
 
 function tbpa_admin_translate_output($html) {
-    $map = tbpa_admin_complete_translations();
-    $lang = tbpa_admin_lang();
-
-    // Longest strings first prevents a short label such as "Plant" from
-    // altering a longer phrase before that phrase can be translated.
-    uksort($map, static function($a, $b) {
-        return strlen((string) $b) <=> strlen((string) $a);
-    });
-
-    $translate_piece = static function($piece) use ($map, $lang) {
-        $replacements = array();
-        foreach ($map as $source => $translations) {
-            if ($source === '') continue;
-            $target = $translations[$lang] ?? $source;
-            if ($target !== $source) $replacements[$source] = $target;
-        }
-        return $replacements ? strtr($piece, $replacements) : $piece;
-    };
-
-    // Translate visible text and script contents, but do not blindly translate
-    // HTML attributes such as value/name/id. Several plant fields intentionally
-    // keep Dutch source values internally; changing a value attribute would
-    // rewrite source data when an administrator saves a form.
-    $parts = preg_split('/(<[^>]+>)/s', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE);
-    if (!is_array($parts)) return $html;
-    foreach ($parts as $i => $part) {
-        if ($part === '') continue;
-        if ($part[0] !== '<') {
-            $parts[$i] = $translate_piece($part);
-            continue;
-        }
-        // Safe, user-visible attributes only.
-        $parts[$i] = preg_replace_callback(
-            '/\\b(placeholder|aria-label|title|alt|onclick|onsubmit)=(["\\\'])(.*?)\\2/is',
-            static function($m) use ($translate_piece) {
-                return $m[1] . '=' . $m[2] . $translate_piece($m[3]) . $m[2];
-            },
-            $part
-        );
-    }
-    $translated = implode('', $parts);
-    // WordPress submit_button() renders labels in a value attribute. Translate
-    // only submit/button controls; ordinary input values remain untouched.
-    $translated = preg_replace_callback(
-        "/<input\\b([^>]*\\btype=([\"'])(?:submit|button)\\2[^>]*)\\bvalue=([\"'])(.*?)\\3([^>]*)>/is",
-        static function($m) use ($translate_piece) {
-            return '<input' . $m[1] . 'value=' . $m[3] . $translate_piece($m[4]) . $m[3] . $m[5] . '>';
-        },
-        $translated
-    );
-    return $translated;
+    return tbpa_translate_display_html($html, tbpa_display_phrase_map(tbpa_admin_lang()));
 }
 
 add_action('admin_menu', function() {
@@ -3949,16 +3412,7 @@ add_action('admin_post_tbpa_restore_backup',function(){
 function tbpa_premium_info_page(){
     if(!current_user_can('manage_options')) return;
     $lang=tbpa_current_language('admin');
-    $txt=array(
-      'nl'=>array(
-        'title'=>'FloraSelector versies','intro'=>'Je gebruikt FloraSelector Free. Deze versie werkt zonder licentie en bevat de volledige basisselector. Affiliate en Pro zijn afzonderlijke commerciële versies.','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','core'=>'73 Core-planten met standaardafbeeldingen','countries'=>'Klimaat- en postcodeondersteuning voor Nederland, België, Duitsland en Frankrijk','custom'=>'Eigen planten en eigen afbeeldingen toevoegen','addons'=>'Regionale add-ons ondersteund','languages'=>'Nederlands, Engels, Duits en Frans','csv_no'=>'Geen CSV-import/export','shops_no'=>'Geen webshop- of affiliatelinks','projects_no'=>'Geen klantaccounts of opgeslagen projecten','pdf_no'=>'Geen PDF-export','csv_yes'=>'CSV-import en -export','shops2'=>'Tot 2 webshop- of affiliatelinks','shops5'=>'Tot 5 webshop- of affiliatelinks','projects10'=>'Klantaccounts en maximaal 10 opgeslagen projecten','pdf_yes'=>'PDF-export en afdrukweergave','pdf_logo'=>'Eigen logo in PDF-uitvoer','license'=>'Commerciële versie met licentie','more'=>'Meer informatie op FloraSelector.com','note'=>'Add-ons kunnen in alle versies worden gebruikt en worden afzonderlijk aangeboden.'),
-      'en'=>array(
-        'title'=>'FloraSelector editions','intro'=>'You are using FloraSelector Free. This edition works without a license and includes the complete core selector. Affiliate and Pro are separate commercial editions.','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','core'=>'73 Core plants with standard images','countries'=>'Climate and postcode support for the Netherlands, Belgium, Germany and France','custom'=>'Add custom plants and custom images','addons'=>'Regional add-ons supported','languages'=>'Dutch, English, German and French','csv_no'=>'No CSV import/export','shops_no'=>'No shop or affiliate links','projects_no'=>'No customer accounts or saved projects','pdf_no'=>'No PDF export','csv_yes'=>'CSV import and export','shops2'=>'Up to 2 shop or affiliate links','shops5'=>'Up to 5 shop or affiliate links','projects10'=>'Customer accounts and up to 10 saved projects','pdf_yes'=>'PDF export and print output','pdf_logo'=>'Custom logo in PDF output','license'=>'Commercial edition with license','more'=>'More information on FloraSelector.com','note'=>'Add-ons can be used with all editions and are offered separately.'),
-      'fr'=>array(
-        'title'=>'Versions FloraSelector','intro'=>'Vous utilisez FloraSelector Free. Cette version fonctionne sans licence et comprend le sélecteur de base complet. Affiliate et Pro sont des versions commerciales distinctes.','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','core'=>'73 plantes Core avec images standard','countries'=>'Prise en charge du climat et des codes postaux pour les Pays-Bas, la Belgique, l’Allemagne et la France','custom'=>'Ajouter vos propres plantes et images','addons'=>'Add-ons régionaux pris en charge','languages'=>'Néerlandais, anglais, allemand et français','csv_no'=>'Pas d’import/export CSV','shops_no'=>'Pas de liens boutique ou affiliés','projects_no'=>'Pas de comptes clients ni de projets enregistrés','pdf_no'=>'Pas d’export PDF','csv_yes'=>'Import et export CSV','shops2'=>'Jusqu’à 2 liens boutique ou affiliés','shops5'=>'Jusqu’à 5 liens boutique ou affiliés','projects10'=>'Comptes clients et jusqu’à 10 projets enregistrés','pdf_yes'=>'Export PDF et impression','pdf_logo'=>'Logo personnalisé dans les PDF','license'=>'Version commerciale avec licence','more'=>'Plus d’informations sur FloraSelector.com','note'=>'Les add-ons peuvent être utilisés avec toutes les versions et sont proposés séparément.'),
-      'de'=>array(
-        'title'=>'FloraSelector-Versionen','intro'=>'Sie verwenden FloraSelector Free. Diese Version funktioniert ohne Lizenz und enthält den vollständigen Basis-Selector. Affiliate und Pro sind separate kommerzielle Versionen.','free'=>'Free','affiliate'=>'Affiliate','pro'=>'Pro','core'=>'73 Core-Pflanzen mit Standardbildern','countries'=>'Klima- und Postleitzahlunterstützung für die Niederlande, Belgien, Deutschland und Frankreich','custom'=>'Eigene Pflanzen und Bilder hinzufügen','addons'=>'Regionale Add-ons werden unterstützt','languages'=>'Niederländisch, Englisch, Deutsch und Französisch','csv_no'=>'Kein CSV-Import/-Export','shops_no'=>'Keine Shop- oder Affiliate-Links','projects_no'=>'Keine Kundenkonten oder gespeicherten Projekte','pdf_no'=>'Kein PDF-Export','csv_yes'=>'CSV-Import und -Export','shops2'=>'Bis zu 2 Shop- oder Affiliate-Links','shops5'=>'Bis zu 5 Shop- oder Affiliate-Links','projects10'=>'Kundenkonten und bis zu 10 gespeicherte Projekte','pdf_yes'=>'PDF-Export und Druckausgabe','pdf_logo'=>'Eigenes Logo in der PDF-Ausgabe','license'=>'Kommerzielle Version mit Lizenz','more'=>'Mehr Informationen auf FloraSelector.com','note'=>'Add-ons können mit allen Versionen verwendet werden und werden separat angeboten.')
-    );
+    $txt=tbpa_translation_data('free-info-i18n');
     $t=$txt[$lang]??$txt['en'];
     ?>
     <div class="wrap">
@@ -4162,17 +3616,17 @@ function tbpa_custom_plants_page() {
         <table class="form-table">
           <tr><th>Plantnaam *</th><td><input class="regular-text" name="name" required value="<?php echo esc_attr($edit['name']??''); ?>"></td></tr>
           <tr><th>Latijnse naam</th><td><input class="regular-text" name="latin_name" value="<?php echo esc_attr($edit['latin_name']??''); ?>"></td></tr>
-          <tr><th>Type</th><td><select class="regular-text" name="type"><option value="">— Kies —</option><?php foreach($types as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('type',$v); ?>><?php echo esc_html(ucfirst($v)); ?></option><?php endforeach; ?></select></td></tr>
+          <tr><th>Type</th><td><select class="regular-text" name="type"><option value="">— Kies —</option><?php foreach($types as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('type',$v); ?>><?php echo esc_html(tbpa_admin_custom_option_label('type',$v)); ?></option><?php endforeach; ?></select></td></tr>
           <tr><th>Omschrijving</th><td><textarea class="large-text" rows="4" name="description"><?php echo esc_textarea($edit['description']??''); ?></textarea></td></tr>
-          <tr><th>Zon / licht</th><td><select class="regular-text" name="sun"><option value="">— Kies —</option><?php foreach($sun as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('sun',$v); ?>><?php echo esc_html(ucfirst($v)); ?></option><?php endforeach; ?></select></td></tr>
-          <tr><th>Waterbehoefte</th><td><select class="regular-text" name="water"><option value="">— Kies —</option><?php foreach($water as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('water',$v); ?>><?php echo esc_html(ucfirst($v)); ?></option><?php endforeach; ?></select></td></tr>
+          <tr><th>Zon / licht</th><td><select class="regular-text" name="sun"><option value="">— Kies —</option><?php foreach($sun as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('sun',$v); ?>><?php echo esc_html(tbpa_admin_custom_option_label('sun',$v)); ?></option><?php endforeach; ?></select></td></tr>
+          <tr><th>Waterbehoefte</th><td><select class="regular-text" name="water"><option value="">— Kies —</option><?php foreach($water as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('water',$v); ?>><?php echo esc_html(tbpa_admin_custom_option_label('water',$v)); ?></option><?php endforeach; ?></select></td></tr>
           <tr><th>Hoogte</th><td><input class="regular-text" name="height" value="<?php echo esc_attr($edit['height']??''); ?>" placeholder="bijv. 80 cm"></td></tr>
           <tr><th>Breedte</th><td><input class="regular-text" name="width" value="<?php echo esc_attr($edit['width']??''); ?>" placeholder="bijv. 50 cm"></td></tr>
           <tr><th>Plantafstand</th><td><input class="regular-text" name="plant_distance" value="<?php echo esc_attr($edit['plant_distance']??''); ?>" placeholder="bijv. 30 cm"></td></tr>
-          <tr><th>Onderhoud</th><td><select class="regular-text" name="maintenance"><option value="">— Kies —</option><?php foreach($maintenance as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('maintenance',$v); ?>><?php echo esc_html(ucfirst($v)); ?></option><?php endforeach; ?></select></td></tr>
+          <tr><th>Onderhoud</th><td><select class="regular-text" name="maintenance"><option value="">— Kies —</option><?php foreach($maintenance as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('maintenance',$v); ?>><?php echo esc_html(tbpa_admin_custom_option_label('maintenance',$v)); ?></option><?php endforeach; ?></select></td></tr>
           <tr><th>Bloeitijd / oogsttijd</th><td><input class="regular-text" name="flowering" value="<?php echo esc_attr($edit['flowering']??''); ?>"></td></tr>
-          <tr><th>Beschikbare seizoenen</th><td><select class="regular-text" name="available_seasons"><option value="">— Kies —</option><?php foreach($available_seasons as $v=>$label): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('available_seasons',$v); ?>><?php echo esc_html($label); ?></option><?php endforeach; ?></select></td></tr>
-          <tr><th>Winterhardheid</th><td><select class="regular-text" name="winter_hardy"><option value="">— Kies —</option><?php foreach($winter as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('winter_hardy',$v); ?>><?php echo esc_html(ucfirst($v)); ?></option><?php endforeach; ?></select></td></tr>
+          <tr><th>Beschikbare seizoenen</th><td><select class="regular-text" name="available_seasons"><option value="">— Kies —</option><?php foreach($available_seasons as $v=>$label): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('available_seasons',$v); ?>><?php echo esc_html(tbpa_admin_custom_option_label('available_seasons',$v)); ?></option><?php endforeach; ?></select></td></tr>
+          <tr><th>Winterhardheid</th><td><select class="regular-text" name="winter_hardy"><option value="">— Kies —</option><?php foreach($winter as $v): ?><option value="<?php echo esc_attr($v); ?>" <?php selected('winter_hardy',$v); ?>><?php echo esc_html(tbpa_admin_custom_option_label('winter_hardy',$v)); ?></option><?php endforeach; ?></select></td></tr>
           <tr><th>Geschikt voor</th><td>
             <label><input type="checkbox" name="balcony" <?php checked(!empty($edit['balcony']),true); ?>> Balkon</label>&nbsp;
             <label><input type="checkbox" name="pot" <?php checked(!empty($edit['pot']),true); ?>> Pot</label>&nbsp;
@@ -4201,12 +3655,12 @@ function tbpa_custom_plants_page() {
       <?php foreach($custom as $p): ?>
         <tr>
           <td><?php $custom_preview_url = !empty($p['image_attachment_id']) ? wp_get_attachment_image_url(absint($p['image_attachment_id']), 'thumbnail') : ''; if(!$custom_preview_url && !empty($p['image_file'])) $custom_preview_url = tbpa_custom_image_url().rawurlencode($p['image_file']); if($custom_preview_url): ?><img src="<?php echo esc_url($custom_preview_url); ?>" style="width:55px;height:55px;object-fit:cover"><?php endif; ?></td>
-          <td><strong><?php echo esc_html($p['name']??''); ?></strong></td>
+          <td><strong><?php echo tbpa_admin_plant_name($p); ?></strong></td>
           <td><?php echo esc_html($p['latin_name']??''); ?></td>
           <td><?php echo esc_html($p['type']??''); ?></td>
           <td>
             <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=tbpa-custom-plants&edit='.rawurlencode($p['id']??''))); ?>">Bewerken</a>
-            <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=tbpa_delete_custom_plant&id='.rawurlencode($p['id']??'')),'tbpa_delete_custom_plant')); ?>" onclick="return confirm('Deze eigen plant verwijderen?');">Verwijderen</a>
+            <a class="button" href="<?php echo esc_url(wp_nonce_url(admin_url('admin-post.php?action=tbpa_delete_custom_plant&id='.rawurlencode($p['id']??'')),'tbpa_delete_custom_plant')); ?>" onclick="<?php echo esc_attr('return confirm(' . wp_json_encode(tbpa_admin_translate_text('Deze eigen plant verwijderen?')) . ');'); ?>">Verwijderen</a>
           </td>
         </tr>
       <?php endforeach; ?></tbody></table>
@@ -4501,8 +3955,8 @@ function tbpa_images_admin_page() {
           }
           $c = $custom_record;
       ?>
-        <div class="tbpa-image-card" data-plant-search="<?php echo esc_attr(strtolower(remove_accents($name . ' ' . ($p['latin_name'] ?? '')))); ?>">
-          <h2><?php echo esc_html($name); ?></h2>
+        <div class="tbpa-image-card" data-plant-search="<?php echo esc_attr(strtolower(remove_accents(tbpa_localize_plant($p,tbpa_current_language('admin'))['name'] . ' ' . $name . ' ' . ($p['latin_name'] ?? '')))); ?>">
+          <h2><?php echo tbpa_admin_plant_name($p); ?></h2>
           <div class="tbpa-image-columns">
             <div class="tbpa-image-box">
               <strong>Standaardafbeelding</strong>
@@ -4557,7 +4011,7 @@ function tbpa_admin_styles($hook) {
     wp_enqueue_style('dashicons');
     wp_enqueue_style('floraselector-admin', TBPA_URL . 'assets/admin.css', array(), TBPA_VERSION);
     wp_enqueue_script('floraselector-admin', TBPA_URL . 'assets/admin.js', array('jquery'), TBPA_VERSION, true);
-    wp_localize_script('floraselector-admin', 'FSIR_ADMIN', array('ajaxUrl'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('fsir_action')));
+    wp_localize_script('floraselector-admin', 'FSIR_ADMIN', array('ajaxUrl'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('fsir_action'),'i18n'=>tbpa_display_phrase_map(tbpa_admin_lang())));
     ?><?php
 }
 add_action('admin_enqueue_scripts','tbpa_admin_styles');
@@ -4688,13 +4142,13 @@ function tbpa_plants_page() {
               $complete=tbpa_plant_data_complete($p);
             ?>
               <tr>
-                <td><strong><?php echo esc_html($p['name']??''); ?></strong><br><small><?php echo esc_html($p['latin_name']??''); ?></small></td>
+                <td><strong><?php echo tbpa_admin_plant_name($p); ?></strong><br><small><?php echo esc_html($p['latin_name']??''); ?></small></td>
                 <td><?php echo esc_html($p['height_range']??'—'); ?></td>
-                <td><?php echo esc_html($p['flowering']??'—'); ?></td>
+                <td><?php echo esc_html(tbpa_flowering_label($p,'admin')); ?></td>
                 <td><span class="tbpa-status <?php echo $complete?'ok':'warn'; ?>"><?php echo $complete?'✓ compleet':'Aanvullen'; ?></span></td>
                 <td>
                   <?php if(!empty($p['_tbpa_custom'])): ?><a class="button button-small" href="<?php echo esc_url(admin_url('admin.php?page=tbpa-custom-plants&edit='.rawurlencode($p['id']??''))); ?>">Bewerken</a><?php else: ?><a class="button button-small" href="<?php echo esc_url(admin_url('admin.php?page=tbpa-plants&plant='.$i)); ?>">Bewerken</a>
-                  <form method="post" style="display:inline" onsubmit="return confirm('Weet je zeker dat je deze plant wilt verwijderen? Dit kan niet ongedaan worden gemaakt.');">
+                  <form method="post" style="display:inline" onsubmit="<?php echo esc_attr('return confirm(' . wp_json_encode(tbpa_admin_translate_text('Weet je zeker dat je deze plant wilt verwijderen? Dit kan niet ongedaan worden gemaakt.')) . ');'); ?>">
                     <?php wp_nonce_field('tbpa_delete_plant'); ?>
                     <input type="hidden" name="plant_index" value="<?php echo esc_attr($i); ?>">
                     <button type="submit" class="button button-small" name="tbpa_delete_plant" value="1">Verwijderen</button>
@@ -4711,7 +4165,7 @@ function tbpa_plants_page() {
           if($selected>=0 && isset($plants[$selected]) && empty($plants[$selected]['_tbpa_custom'])) {
               $p=$plants[$selected];
           ?>
-          <h2><?php echo esc_html($p['name']??'Plant'); ?></h2>
+          <h2><?php echo tbpa_admin_plant_name($p); ?></h2>
           <form method="post" class="tbpa-admin-form">
             <?php wp_nonce_field('tbpa_save_plant'); ?>
             <input type="hidden" name="plant_index" value="<?php echo esc_attr($selected); ?>">
@@ -4737,7 +4191,7 @@ function tbpa_plants_page() {
             <p><label>Bloeiperiode (tekst)<br><input class="widefat" name="flowering" value="<?php echo esc_attr($p['flowering']??''); ?>" placeholder="bijv. juni - augustus"></label></p>
             <p><strong>Bloeimaanden</strong></p>
             <div class="tbpa-months">
-            <?php $monthnames=array(1=>'Jan',2=>'Feb',3=>'Mrt',4=>'Apr',5=>'Mei',6=>'Jun',7=>'Jul',8=>'Aug',9=>'Sep',10=>'Okt',11=>'Nov',12=>'Dec'); $fm=array_map('intval',$p['flowering_months']??array()); foreach($monthnames as $m=>$mn): ?>
+            <?php $monthnames=array_combine(range(1,12),tbpa_month_labels('admin')); $fm=array_map('intval',$p['flowering_months']??array()); foreach($monthnames as $m=>$mn): ?>
               <label><input type="checkbox" name="flowering_months[]" value="<?php echo esc_attr($m); ?>" <?php checked(in_array($m,$fm,true)); ?>> <?php echo esc_html($mn); ?></label>
             <?php endforeach; ?>
             </div>
@@ -4772,7 +4226,7 @@ function tbpa_plants_page() {
             <p><label>Datakwaliteit<br><select class="widefat" name="data_quality"><option value="geverifieerd">Geverifieerd</option><option value="basis/afgeleid">Basis/afgeleid</option></select></label></p>
             <p><button class="button button-primary" name="tbpa_save_plant" value="1">💾 Plantgegevens opslaan</button></p>
           </form>
-          <form method="post" onsubmit="return confirm('Weet je zeker dat je deze plant wilt verwijderen?');">
+          <form method="post" onsubmit="<?php echo esc_attr('return confirm(' . wp_json_encode(tbpa_admin_translate_text('Weet je zeker dat je deze plant wilt verwijderen?')) . ');'); ?>">
             <?php wp_nonce_field('tbpa_delete_plant'); ?>
             <input type="hidden" name="plant_index" value="<?php echo esc_attr($selected); ?>">
             <button class="button" name="tbpa_delete_plant" value="1">🗑 Plant verwijderen</button>
@@ -5020,7 +4474,7 @@ final class FloraSelector_Integrated_Image_Repository {
                 <?php submit_button('Controleer koppelingen', 'secondary', 'submit', false); ?>
             </form>
 
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" onsubmit="return confirm('LET OP: hiermee worden alle door FloraSelector Image Repository beheerde standaardafbeeldingen, hun Media Library attachments, lokale bestanden en alle repositorydatabase-records verwijderd. Custom en legacy afbeeldingen worden niet verwijderd. Doorgaan?');">
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" onsubmit="<?php echo esc_attr('return confirm(' . wp_json_encode(tbpa_admin_translate_text('LET OP: hiermee worden alle door FloraSelector Image Repository beheerde standaardafbeeldingen, hun Media Library attachments, lokale bestanden en alle repositorydatabase-records verwijderd. Custom en legacy afbeeldingen worden niet verwijderd. Doorgaan?')) . ');'); ?>">
                 <input type="hidden" name="action" value="fsir_reset">
                 <?php wp_nonce_field(self::NONCE); ?>
                 <?php submit_button('RESET Repository volledig', 'delete', 'submit', false); ?>
@@ -5620,7 +5074,7 @@ final class FloraSelector_Integrated_Image_Repository {
 
     public function ajax_import_next_one() {
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => 'Onvoldoende rechten.'], 403);
+            wp_send_json_error(['message' => tbpa_admin_translate_text('Onvoldoende rechten.')], 403);
         }
         check_ajax_referer(self::NONCE, 'nonce');
 
@@ -5642,7 +5096,7 @@ final class FloraSelector_Integrated_Image_Repository {
                 // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifier is an internally generated FloraSelector table name, not user input.
                 "SELECT last_error FROM {$this->table()} WHERE id = %d", (int)$row['id']
             ));
-            wp_send_json_error(['message' => 'Import van Plant ID ' . $row['plant_id'] . ' mislukt: ' . ($fresh_error ?: 'Onbekende importfout.')], 500);
+            wp_send_json_error(['message' => tbpa_translate_display_piece('Import van Plant ID ' . $row['plant_id'] . ' mislukt: ' . ($fresh_error ?: 'Onbekende importfout.'),tbpa_display_phrase_map(tbpa_admin_lang()))], 500);
         }
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Intentional access to FloraSelector's own custom repository table; live admin state should not be cached.
@@ -5660,7 +5114,7 @@ final class FloraSelector_Integrated_Image_Repository {
 
     public function ajax_import_missing_one() {
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => 'Onvoldoende rechten.'], 403);
+            wp_send_json_error(['message' => tbpa_admin_translate_text('Onvoldoende rechten.')], 403);
         }
 
         check_ajax_referer(self::NONCE, 'nonce');
@@ -5704,7 +5158,7 @@ final class FloraSelector_Integrated_Image_Repository {
                 "SELECT last_error FROM {$this->table()} WHERE id = %d", (int)$row['id']
             ));
             wp_send_json_error([
-                'message' => 'Import van Plant ID ' . $row['plant_id'] . ' mislukt: ' . ($error ?: 'Onbekende importfout.')
+                'message' => tbpa_translate_display_piece('Import van Plant ID ' . $row['plant_id'] . ' mislukt: ' . ($error ?: 'Onbekende importfout.'),tbpa_display_phrase_map(tbpa_admin_lang()))
             ], 500);
         }
 

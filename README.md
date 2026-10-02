@@ -1,19 +1,15 @@
-# FloraSelector
+# FloraSelector Free 1.0.7
 
-FloraSelector is the standalone free edition intended for distribution through the WordPress Plugin Directory.
+Correctie van de zichtbare frontendtaalkiezer en de opgeslagen bezoekerskeuze voor alle acht talen. Zie UPGRADE-1.0.7.txt.
 
-## License
-GPL-2.0-or-later.
+# FloraSelector Free 1.0.6 — Final
 
-## External service
-The administrator can explicitly scan/import standard FloraSelector images from:
-https://assets.floraselector.com/core/images/
+Landenvertalingen in acht talen, inclusief labels uit oudere add-ons. Zie UPGRADE-1.0.6.md.
 
-The repository request is administrator-initiated. It retrieves the standard image catalogue and image URLs. FloraSelector does not send frontend plant-advisor answers, visitor postal codes, customer license information, or analytics to this service.
+Historische release-informatie:
 
-## Commercial editions
-Affiliate and Pro are separate commercial editions distributed outside WordPress.org. They are not contained or license-locked inside this Free package.
+# FloraSelector Free 1.0.5
 
+Eight-language WordPress edition: Dutch, English, French, German, Swedish, Norwegian (Bokmål), Danish and Spanish. Localization follows commercial FloraSelector 1.16.11 for shared features.
 
-## 1.0.3 storage change
-Standard Core images are distributed from `https://assets.floraselector.com/core/images/` and imported into `wp-content/uploads/floraselector/core/`.
+See readme.txt for WordPress distribution information and UPGRADE-1.0.5.md for changes, validation scope and installation.

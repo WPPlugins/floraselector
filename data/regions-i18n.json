@@ -1,0 +1,622 @@
+{
+  "NL_WEST": {
+    "nl": "Nederland West",
+    "en": "Netherlands – West",
+    "fr": "Pays-Bas – Ouest",
+    "de": "Niederlande – West",
+    "sv": "Nederländerna – Väst",
+    "nb": "Nederland – Vest",
+    "da": "Nederlandene – Vest",
+    "es": "Países Bajos – Oeste"
+  },
+  "NL_NORTH": {
+    "nl": "Nederland Noord",
+    "en": "Netherlands – North",
+    "fr": "Pays-Bas – Nord",
+    "de": "Niederlande – Nord",
+    "sv": "Nederländerna – Nord",
+    "nb": "Nederland – Nord",
+    "da": "Nederlandene – Nord",
+    "es": "Países Bajos – Norte"
+  },
+  "NL_EAST": {
+    "nl": "Nederland Oost",
+    "en": "Netherlands – East",
+    "fr": "Pays-Bas – Est",
+    "de": "Niederlande – Ost",
+    "sv": "Nederländerna – Öst",
+    "nb": "Nederland – Øst",
+    "da": "Nederlandene – Øst",
+    "es": "Países Bajos – Este"
+  },
+  "NL_SOUTH": {
+    "nl": "Nederland Zuid",
+    "en": "Netherlands – South",
+    "fr": "Pays-Bas – Sud",
+    "de": "Niederlande – Süd",
+    "sv": "Nederländerna – Syd",
+    "nb": "Nederland – Sør",
+    "da": "Nederlandene – Syd",
+    "es": "Países Bajos – Sur"
+  },
+  "BE_COAST": {
+    "nl": "België Kust",
+    "en": "Belgium – Coast",
+    "fr": "Belgique – Côte",
+    "de": "Belgien – Küste",
+    "sv": "Belgien – Kust",
+    "nb": "Belgia – Kyst",
+    "da": "Belgien – Kyst",
+    "es": "Bélgica – Costa"
+  },
+  "BE_CENTER": {
+    "nl": "België Centraal",
+    "en": "Belgium – Central",
+    "fr": "Belgique – Centre",
+    "de": "Belgien – Zentral",
+    "sv": "Belgien – Centrala delen",
+    "nb": "Belgia – Sentrale områder",
+    "da": "Belgien – Centrale områder",
+    "es": "Bélgica – Centro"
+  },
+  "BE_ARDENNES": {
+    "nl": "België Ardennen",
+    "en": "Belgium – Ardennes",
+    "fr": "Belgique – Ardennes",
+    "de": "Belgien – Ardennen",
+    "sv": "Belgien – Ardennerna",
+    "nb": "Belgia – Ardennene",
+    "da": "Belgien – Ardennerne",
+    "es": "Bélgica – Ardenas"
+  },
+  "DE_NORTHWEST": {
+    "nl": "Duitsland Noordwest",
+    "en": "Germany – Northwest",
+    "fr": "Allemagne – Nord-ouest",
+    "de": "Deutschland – Nordwest",
+    "sv": "Tyskland – Nordväst",
+    "nb": "Tyskland – Nordvest",
+    "da": "Tyskland – Nordvest",
+    "es": "Alemania – Noroeste"
+  },
+  "DE_NORTH": {
+    "nl": "Duitsland Noord",
+    "en": "Germany – North",
+    "fr": "Allemagne – Nord",
+    "de": "Deutschland – Nord",
+    "sv": "Tyskland – Nord",
+    "nb": "Tyskland – Nord",
+    "da": "Tyskland – Nord",
+    "es": "Alemania – Norte"
+  },
+  "DE_EAST": {
+    "nl": "Duitsland Oost",
+    "en": "Germany – East",
+    "fr": "Allemagne – Est",
+    "de": "Deutschland – Ost",
+    "sv": "Tyskland – Öst",
+    "nb": "Tyskland – Øst",
+    "da": "Tyskland – Øst",
+    "es": "Alemania – Este"
+  },
+  "DE_WEST": {
+    "nl": "Duitsland West",
+    "en": "Germany – West",
+    "fr": "Allemagne – Ouest",
+    "de": "Deutschland – West",
+    "sv": "Tyskland – Väst",
+    "nb": "Tyskland – Vest",
+    "da": "Tyskland – Vest",
+    "es": "Alemania – Oeste"
+  },
+  "DE_CENTER": {
+    "nl": "Duitsland Centraal",
+    "en": "Germany – Central",
+    "fr": "Allemagne – Centre",
+    "de": "Deutschland – Zentral",
+    "sv": "Tyskland – Centrala delen",
+    "nb": "Tyskland – Sentrale områder",
+    "da": "Tyskland – Centrale områder",
+    "es": "Alemania – Centro"
+  },
+  "DE_SOUTHWEST": {
+    "nl": "Duitsland Zuidwest",
+    "en": "Germany – Southwest",
+    "fr": "Allemagne – Sud-ouest",
+    "de": "Deutschland – Südwest",
+    "sv": "Tyskland – Sydväst",
+    "nb": "Tyskland – Sørvest",
+    "da": "Tyskland – Sydvest",
+    "es": "Alemania – Suroeste"
+  },
+  "DE_SOUTHEAST": {
+    "nl": "Duitsland Zuidoost",
+    "en": "Germany – Southeast",
+    "fr": "Allemagne – Sud-est",
+    "de": "Deutschland – Südost",
+    "sv": "Tyskland – Sydöst",
+    "nb": "Tyskland – Sørøst",
+    "da": "Tyskland – Sydøst",
+    "es": "Alemania – Sureste"
+  },
+  "DE_ALPINE": {
+    "nl": "Duitsland Alpenregio",
+    "en": "Germany – Alps",
+    "fr": "Allemagne – Alpes",
+    "de": "Deutschland – Alpen",
+    "sv": "Tyskland – Alperna",
+    "nb": "Tyskland – Alpene",
+    "da": "Tyskland – Alperne",
+    "es": "Alemania – Alpes"
+  },
+  "FR_NORTHWEST": {
+    "nl": "Frankrijk Noordwest",
+    "en": "France – Northwest",
+    "fr": "France – Nord-ouest",
+    "de": "Frankreich – Nordwest",
+    "sv": "Frankrike – Nordväst",
+    "nb": "Frankrike – Nordvest",
+    "da": "Frankrig – Nordvest",
+    "es": "Francia – Noroeste"
+  },
+  "FR_NORTH": {
+    "nl": "Frankrijk Noord",
+    "en": "France – North",
+    "fr": "France – Nord",
+    "de": "Frankreich – Nord",
+    "sv": "Frankrike – Nord",
+    "nb": "Frankrike – Nord",
+    "da": "Frankrig – Nord",
+    "es": "Francia – Norte"
+  },
+  "FR_NORTHEAST": {
+    "nl": "Frankrijk Noordoost",
+    "en": "France – Northeast",
+    "fr": "France – Nord-est",
+    "de": "Frankreich – Nordost",
+    "sv": "Frankrike – Nordöst",
+    "nb": "Frankrike – Nordøst",
+    "da": "Frankrig – Nordøst",
+    "es": "Francia – Noreste"
+  },
+  "FR_WEST": {
+    "nl": "Frankrijk West",
+    "en": "France – West",
+    "fr": "France – Ouest",
+    "de": "Frankreich – West",
+    "sv": "Frankrike – Väst",
+    "nb": "Frankrike – Vest",
+    "da": "Frankrig – Vest",
+    "es": "Francia – Oeste"
+  },
+  "FR_CENTER": {
+    "nl": "Frankrijk Centraal",
+    "en": "France – Central",
+    "fr": "France – Centre",
+    "de": "Frankreich – Zentral",
+    "sv": "Frankrike – Centrala delen",
+    "nb": "Frankrike – Sentrale områder",
+    "da": "Frankrig – Centrale områder",
+    "es": "Francia – Centro"
+  },
+  "FR_SOUTHWEST": {
+    "nl": "Frankrijk Zuidwest",
+    "en": "France – Southwest",
+    "fr": "France – Sud-ouest",
+    "de": "Frankreich – Südwest",
+    "sv": "Frankrike – Sydväst",
+    "nb": "Frankrike – Sørvest",
+    "da": "Frankrig – Sydvest",
+    "es": "Francia – Suroeste"
+  },
+  "FR_SOUTHEAST": {
+    "nl": "Frankrijk Zuidoost",
+    "en": "France – Southeast",
+    "fr": "France – Sud-est",
+    "de": "Frankreich – Südost",
+    "sv": "Frankrike – Sydöst",
+    "nb": "Frankrike – Sørøst",
+    "da": "Frankrig – Sydøst",
+    "es": "Francia – Sureste"
+  },
+  "FR_MEDITERRANEAN": {
+    "nl": "Frankrijk Middellandse Zee",
+    "en": "France – Mediterranean region",
+    "fr": "France – Région méditerranéenne",
+    "de": "Frankreich – Mittelmeerregion",
+    "sv": "Frankrike – Medelhavsområdet",
+    "nb": "Frankrike – Middelhavsområdet",
+    "da": "Frankrig – Middelhavsområdet",
+    "es": "Francia – Región mediterránea"
+  },
+  "FR_ALPINE": {
+    "nl": "Frankrijk Alpen",
+    "en": "France – Alps",
+    "fr": "France – Alpes",
+    "de": "Frankreich – Alpen",
+    "sv": "Frankrike – Alperna",
+    "nb": "Frankrike – Alpene",
+    "da": "Frankrig – Alperne",
+    "es": "Francia – Alpes"
+  },
+  "FR_CORSICA": {
+    "nl": "Corsica",
+    "en": "Corsica",
+    "fr": "Corse",
+    "de": "Korsika",
+    "sv": "Korsika",
+    "nb": "Korsika",
+    "da": "Korsika",
+    "es": "Córcega"
+  },
+  "LU_CENTER": {
+    "nl": "Luxemburg",
+    "en": "Luxembourg – Central",
+    "fr": "Luxembourg – Centre",
+    "de": "Luxemburg – Zentral",
+    "sv": "Luxemburg – Centrala delen",
+    "nb": "Luxembourg – Sentrale områder",
+    "da": "Luxembourg – Centrale områder",
+    "es": "Luxemburgo – Centro"
+  },
+  "AT_EAST": {
+    "nl": "Oostenrijk Oost",
+    "en": "Austria – East",
+    "fr": "Autriche – Est",
+    "de": "Österreich – Ost",
+    "sv": "Österrike – Öst",
+    "nb": "Østerrike – Øst",
+    "da": "Østrig – Øst",
+    "es": "Austria – Este"
+  },
+  "AT_NORTH": {
+    "nl": "Oostenrijk Noord",
+    "en": "Austria – North",
+    "fr": "Autriche – Nord",
+    "de": "Österreich – Nord",
+    "sv": "Österrike – Nord",
+    "nb": "Østerrike – Nord",
+    "da": "Østrig – Nord",
+    "es": "Austria – Norte"
+  },
+  "AT_ALPINE": {
+    "nl": "Oostenrijk Alpen",
+    "en": "Austria – Alps",
+    "fr": "Autriche – Alpes",
+    "de": "Österreich – Alpen",
+    "sv": "Österrike – Alperna",
+    "nb": "Østerrike – Alpene",
+    "da": "Østrig – Alperne",
+    "es": "Austria – Alpes"
+  },
+  "AT_SOUTH": {
+    "nl": "Oostenrijk Zuid",
+    "en": "Austria – South",
+    "fr": "Autriche – Sud",
+    "de": "Österreich – Süd",
+    "sv": "Österrike – Syd",
+    "nb": "Østerrike – Sør",
+    "da": "Østrig – Syd",
+    "es": "Austria – Sur"
+  },
+  "CH_WEST": {
+    "nl": "Zwitserland West",
+    "en": "Switzerland – West",
+    "fr": "Suisse – Ouest",
+    "de": "Schweiz – West",
+    "sv": "Schweiz – Väst",
+    "nb": "Sveits – Vest",
+    "da": "Schweiz – Vest",
+    "es": "Suiza – Oeste"
+  },
+  "CH_CENTRAL": {
+    "nl": "Zwitserland Centraal",
+    "en": "Switzerland – Central",
+    "fr": "Suisse – Centre",
+    "de": "Schweiz – Zentral",
+    "sv": "Schweiz – Centrala delen",
+    "nb": "Sveits – Sentrale områder",
+    "da": "Schweiz – Centrale områder",
+    "es": "Suiza – Centro"
+  },
+  "CH_ALPINE": {
+    "nl": "Zwitserland Alpen",
+    "en": "Switzerland – Alps",
+    "fr": "Suisse – Alpes",
+    "de": "Schweiz – Alpen",
+    "sv": "Schweiz – Alperna",
+    "nb": "Sveits – Alpene",
+    "da": "Schweiz – Alperne",
+    "es": "Suiza – Alpes"
+  },
+  "CH_EAST": {
+    "nl": "Zwitserland Oost",
+    "en": "Switzerland – East",
+    "fr": "Suisse – Est",
+    "de": "Schweiz – Ost",
+    "sv": "Schweiz – Öst",
+    "nb": "Sveits – Øst",
+    "da": "Schweiz – Øst",
+    "es": "Suiza – Este"
+  },
+  "ES_ATLANTIC": {
+    "nl": "Spanje Atlantisch",
+    "en": "Spain – Atlantic region",
+    "fr": "Espagne – Région atlantique",
+    "de": "Spanien – Atlantikregion",
+    "sv": "Spanien – Atlantområdet",
+    "nb": "Spania – Atlanterhavsområdet",
+    "da": "Spanien – Atlanterhavsområdet",
+    "es": "España – Región atlántica"
+  },
+  "ES_INTERIOR": {
+    "nl": "Spanje Binnenland",
+    "en": "Spain – Interior",
+    "fr": "Espagne – Intérieur",
+    "de": "Spanien – Binnenland",
+    "sv": "Spanien – Inlandet",
+    "nb": "Spania – Innlandet",
+    "da": "Spanien – Indlandet",
+    "es": "España – Interior"
+  },
+  "ES_MEDITERRANEAN": {
+    "nl": "Spanje Middellandse Zee",
+    "en": "Spain – Mediterranean region",
+    "fr": "Espagne – Région méditerranéenne",
+    "de": "Spanien – Mittelmeerregion",
+    "sv": "Spanien – Medelhavsområdet",
+    "nb": "Spania – Middelhavsområdet",
+    "da": "Spanien – Middelhavsområdet",
+    "es": "España – Región mediterránea"
+  },
+  "ES_SOUTH": {
+    "nl": "Spanje Zuid",
+    "en": "Spain – South",
+    "fr": "Espagne – Sud",
+    "de": "Spanien – Süd",
+    "sv": "Spanien – Syd",
+    "nb": "Spania – Sør",
+    "da": "Spanien – Syd",
+    "es": "España – Sur"
+  },
+  "ES_ISLANDS": {
+    "nl": "Spanje Eilanden",
+    "en": "Spain – Islands",
+    "fr": "Espagne – Îles",
+    "de": "Spanien – Inseln",
+    "sv": "Spanien – Öar",
+    "nb": "Spania – Øyer",
+    "da": "Spanien – Øer",
+    "es": "España – Islas"
+  },
+  "PT_NORTH": {
+    "nl": "Portugal Noord",
+    "en": "Portugal – North",
+    "fr": "Portugal – Nord",
+    "de": "Portugal – Nord",
+    "sv": "Portugal – Nord",
+    "nb": "Portugal – Nord",
+    "da": "Portugal – Nord",
+    "es": "Portugal – Norte"
+  },
+  "PT_CENTER": {
+    "nl": "Portugal Centraal",
+    "en": "Portugal – Central",
+    "fr": "Portugal – Centre",
+    "de": "Portugal – Zentral",
+    "sv": "Portugal – Centrala delen",
+    "nb": "Portugal – Sentrale områder",
+    "da": "Portugal – Centrale områder",
+    "es": "Portugal – Centro"
+  },
+  "PT_SOUTH": {
+    "nl": "Portugal Zuid",
+    "en": "Portugal – South",
+    "fr": "Portugal – Sud",
+    "de": "Portugal – Süd",
+    "sv": "Portugal – Syd",
+    "nb": "Portugal – Sør",
+    "da": "Portugal – Syd",
+    "es": "Portugal – Sur"
+  },
+  "PT_ISLANDS": {
+    "nl": "Portugal Eilanden",
+    "en": "Portugal – Islands",
+    "fr": "Portugal – Îles",
+    "de": "Portugal – Inseln",
+    "sv": "Portugal – Öar",
+    "nb": "Portugal – Øyer",
+    "da": "Portugal – Øer",
+    "es": "Portugal – Islas"
+  },
+  "IT_NORTH": {
+    "nl": "Italië Noord",
+    "en": "Italy – North",
+    "fr": "Italie – Nord",
+    "de": "Italien – Nord",
+    "sv": "Italien – Nord",
+    "nb": "Italia – Nord",
+    "da": "Italien – Nord",
+    "es": "Italia – Norte"
+  },
+  "IT_CENTER": {
+    "nl": "Italië Centraal",
+    "en": "Italy – Central",
+    "fr": "Italie – Centre",
+    "de": "Italien – Zentral",
+    "sv": "Italien – Centrala delen",
+    "nb": "Italia – Sentrale områder",
+    "da": "Italien – Centrale områder",
+    "es": "Italia – Centro"
+  },
+  "IT_SOUTH": {
+    "nl": "Italië Zuid",
+    "en": "Italy – South",
+    "fr": "Italie – Sud",
+    "de": "Italien – Süd",
+    "sv": "Italien – Syd",
+    "nb": "Italia – Sør",
+    "da": "Italien – Syd",
+    "es": "Italia – Sur"
+  },
+  "IT_ISLANDS": {
+    "nl": "Italië Eilanden",
+    "en": "Italy – Islands",
+    "fr": "Italie – Îles",
+    "de": "Italien – Inseln",
+    "sv": "Italien – Öar",
+    "nb": "Italia – Øyer",
+    "da": "Italien – Øer",
+    "es": "Italia – Islas"
+  },
+  "IT_ALPINE": {
+    "nl": "Italië Alpen",
+    "en": "Italy – Alps",
+    "fr": "Italie – Alpes",
+    "de": "Italien – Alpen",
+    "sv": "Italien – Alperna",
+    "nb": "Italia – Alpene",
+    "da": "Italien – Alperne",
+    "es": "Italia – Alpes"
+  },
+  "GB_GENERIC": {
+    "nl": "Verenigd Koninkrijk",
+    "en": "United Kingdom",
+    "fr": "Royaume-Uni",
+    "de": "Vereinigtes Königreich",
+    "sv": "Storbritannien",
+    "nb": "Storbritannia",
+    "da": "Storbritannien",
+    "es": "Reino Unido"
+  },
+  "IE_GENERIC": {
+    "nl": "Ierland",
+    "en": "Ireland",
+    "fr": "Irlande",
+    "de": "Irland",
+    "sv": "Irland",
+    "nb": "Irland",
+    "da": "Irland",
+    "es": "Irlanda"
+  },
+  "DK_EAST": {
+    "nl": "Denemarken Oost",
+    "en": "Denmark – East",
+    "fr": "Danemark – Est",
+    "de": "Dänemark – Ost",
+    "sv": "Danmark – Öst",
+    "nb": "Danmark – Øst",
+    "da": "Danmark – Øst",
+    "es": "Dinamarca – Este"
+  },
+  "DK_WEST": {
+    "nl": "Denemarken West",
+    "en": "Denmark – West",
+    "fr": "Danemark – Ouest",
+    "de": "Dänemark – West",
+    "sv": "Danmark – Väst",
+    "nb": "Danmark – Vest",
+    "da": "Danmark – Vest",
+    "es": "Dinamarca – Oeste"
+  },
+  "NO_SOUTH": {
+    "nl": "Noorwegen Zuid/Oost",
+    "en": "Norway – South/East",
+    "fr": "Norvège – Sud/Est",
+    "de": "Norwegen – Süd/Ost",
+    "sv": "Norge – Syd/Öst",
+    "nb": "Norge – Sør/Øst",
+    "da": "Norge – Syd/Øst",
+    "es": "Noruega – Sur/Este"
+  },
+  "NO_WEST": {
+    "nl": "Noorwegen West",
+    "en": "Norway – West",
+    "fr": "Norvège – Ouest",
+    "de": "Norwegen – West",
+    "sv": "Norge – Väst",
+    "nb": "Norge – Vest",
+    "da": "Norge – Vest",
+    "es": "Noruega – Oeste"
+  },
+  "NO_CENTRAL": {
+    "nl": "Noorwegen Centraal",
+    "en": "Norway – Central",
+    "fr": "Norvège – Centre",
+    "de": "Norwegen – Zentral",
+    "sv": "Norge – Centrala delen",
+    "nb": "Norge – Sentrale områder",
+    "da": "Norge – Centrale områder",
+    "es": "Noruega – Centro"
+  },
+  "NO_NORTH": {
+    "nl": "Noorwegen Noord",
+    "en": "Norway – North",
+    "fr": "Norvège – Nord",
+    "de": "Norwegen – Nord",
+    "sv": "Norge – Nord",
+    "nb": "Norge – Nord",
+    "da": "Norge – Nord",
+    "es": "Noruega – Norte"
+  },
+  "SE_SOUTH": {
+    "nl": "Zweden Zuid",
+    "en": "Sweden – South",
+    "fr": "Suède – Sud",
+    "de": "Schweden – Süd",
+    "sv": "Sverige – Syd",
+    "nb": "Sverige – Sør",
+    "da": "Sverige – Syd",
+    "es": "Suecia – Sur"
+  },
+  "SE_CENTRAL": {
+    "nl": "Zweden Centraal",
+    "en": "Sweden – Central",
+    "fr": "Suède – Centre",
+    "de": "Schweden – Zentral",
+    "sv": "Sverige – Centrala delen",
+    "nb": "Sverige – Sentrale områder",
+    "da": "Sverige – Centrale områder",
+    "es": "Suecia – Centro"
+  },
+  "SE_NORTH": {
+    "nl": "Zweden Noord",
+    "en": "Sweden – North",
+    "fr": "Suède – Nord",
+    "de": "Schweden – Nord",
+    "sv": "Sverige – Nord",
+    "nb": "Sverige – Nord",
+    "da": "Sverige – Nord",
+    "es": "Suecia – Norte"
+  },
+  "FI_SOUTH": {
+    "nl": "Finland Zuid",
+    "en": "Finland – South",
+    "fr": "Finlande – Sud",
+    "de": "Finnland – Süd",
+    "sv": "Finland – Syd",
+    "nb": "Finland – Sør",
+    "da": "Finland – Syd",
+    "es": "Finlandia – Sur"
+  },
+  "FI_CENTRAL": {
+    "nl": "Finland Centraal",
+    "en": "Finland – Central",
+    "fr": "Finlande – Centre",
+    "de": "Finnland – Zentral",
+    "sv": "Finland – Centrala delen",
+    "nb": "Finland – Sentrale områder",
+    "da": "Finland – Centrale områder",
+    "es": "Finlandia – Centro"
+  },
+  "FI_NORTH": {
+    "nl": "Finland Noord",
+    "en": "Finland – North",
+    "fr": "Finlande – Nord",
+    "de": "Finnland – Nord",
+    "sv": "Finland – Nord",
+    "nb": "Finland – Nord",
+    "da": "Finland – Nord",
+    "es": "Finlandia – Norte"
+  }
+}

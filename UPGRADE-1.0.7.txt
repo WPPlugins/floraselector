@@ -1,0 +1,22 @@
+FloraSelector Free 1.0.7 — taalkiezer
+
+Herstelt twee fouten in WordPress Free 1.0.6:
+- De frontend bevatte nog een vaste lijst met alleen NL/EN/FR/DE.
+- De PHP-controle van de opgeslagen bezoekerskeuze accepteerde alleen die vier talen.
+
+Beide gebruiken nu tbpa_supported_languages() met acht talen.
+NL, EN, FR, DE, SV, NB (Bokmål), DA en ES zijn zichtbaar en geldig.
+
+Controle: zichtbare taalkiezer en opgeslagen bezoekerskeuze getest voor alle
+acht talen. Frontendregressiecontrole, 288 veiligheidsscenario’s,
+128 plantwaarschuwingen en 104 schermuitvoeren slagen. PHP/JS/JSON geldig.
+Tests gebruiken WordPress-testinterfaces en een DOM-testomgeving;
+geen nieuwe live WordPress-validatie uitgevoerd.
+
+Installeer over de bestaande WordPress Free-versie en leeg de websitecache.
+Stel FloraSelector > Talen > bezoekerstaal in op Automatisch wanneer
+bezoekers zelf een taal moeten kunnen kiezen. Een vaste beheerderskeuze
+voor de bezoekerstaal blijft in deze Free-versie voorrang houden.
+
+Pluginmap floraselector/ en hoofdpluginbestand floraselector.php behouden.
+De licentieversie behoeft geen update voor deze Free-specifieke correctie.

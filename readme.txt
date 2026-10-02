@@ -4,7 +4,7 @@ Tags: plants, garden, plant advisor, climate, flora
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ The Free edition includes:
 * Plant quantity calculations
 * Unlimited custom plants
 * Unlimited custom images
-* FloraSelector interface in Dutch, English, German and French
+* FloraSelector visitor and administrator interface in Dutch, English, French, German, Swedish, Norwegian (Bokmål), Danish and Spanish
 * Regional add-on support
 
 FloraSelector is a complete standalone plugin and does not require a license.
@@ -97,12 +97,25 @@ FloraSelector Free supports Unlimited custom plants and custom images.
 
 == Changelog ==
 
-= 1.0.4 =
-* Added plant image thumbnails to the Top 20 recommendations.
-* Improved the Top 20 plant recommendation and selection interface.
-* Improved manual and automatic planting combinations.
-* Added clearer plant quantities and placement information for planting combinations.
-* Improved multilingual texts and frontend styling.
+= 1.0.7 =
+* FloraSelector now supports eight languages: Dutch, English, German, French, Spanish, Norwegian (Bokmål), Swedish and Danish.
+* Fixed the visitor language selector to display all eight supported languages.
+* Fixed validation of saved visitor language preferences for all eight languages.
+* Improved multilingual consistency between visitor and administrator settings.
+
+
+= 1.0.6 =
+* Added complete eight-language country names for all 16 European countries, including names supplied by older add-ons.
+* Matched visitor country labels by country code and protected them from repeated translation.
+
+
+= 1.0.5 =
+* Added Swedish, Norwegian (Bokmål), Danish and Spanish alongside Dutch, English, French and German.
+* Aligned plant names, visitor/admin language data and safety messages with the commercial edition 1.16.11.
+* Fixed word boundaries and protected already localized messages from repeated text replacement.
+* Localized image management, import messages, climate errors, seasons and the edition information page.
+* Preserved the Free feature set, plugin identity and bundled source data.
+
 
 = 1.0.3 =
 * Added complete FloraSelector language handling for Dutch, English, German and French, matching the commercial edition structure.

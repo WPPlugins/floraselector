@@ -1,3 +1,15 @@
+// Centralized visitor-language climate terminology. Keep numerical climate data untouched.
+const tbpaClimateI18n = {
+ sv:['Klimatprofil fastställd','Region','Profil','Medeltemperatur','Lägsta uppmätta dygnsmedeltemperatur','Högsta uppmätta dygnsmedeltemperatur','Nederbörd','Medelvindhastighet','Klimatvärdena kunde tillfälligt inte hämtas. Platsen har identifierats.','Klimatvärdena är för närvarande inte tillgängliga. Platsen har identifierats.','Källa','Referensperiod','Fullständiga växtklimatdata utgör 35 % av växtpoängen.','klimatdata','av slutpoängen'],
+ nb:['Klimaprofil fastsatt','Region','Profil','Gjennomsnittstemperatur','Laveste målte døgnmiddeltemperatur','Høyeste målte døgnmiddeltemperatur','Nedbør','Gjennomsnittlig vindhastighet','Klimaverdiene kunne ikke hentes midlertidig. Stedet er identifisert.','Klimaverdiene er ikke tilgjengelige for øyeblikket. Stedet er identifisert.','Kilde','Referanseperiode','Fullstendige planteklimadata utgjør 35 % av planteskåren.','klimadata','av sluttskåren'],
+ da:['Klimaprofil fastlagt','Region','Profil','Gennemsnitstemperatur','Laveste målte døgnmiddeltemperatur','Højeste målte døgnmiddeltemperatur','Nedbør','Gennemsnitlig vindhastighed','Klimaværdierne kunne midlertidigt ikke hentes. Placeringen er fundet.','Klimaværdierne er i øjeblikket ikke tilgængelige. Placeringen er fundet.','Kilde','Referenceperiode','Fuldstændige planteklimadata udgør 35 % af plantescoren.','klimadata','af den endelige score'],
+ es:['Perfil climático determinado','Región','Perfil','Temperatura media','Media diaria mínima registrada','Media diaria máxima registrada','Precipitación','Velocidad media del viento','No se han podido obtener temporalmente los datos climáticos. Se ha identificado la ubicación.','Los datos climáticos no están disponibles actualmente. Se ha identificado la ubicación.','Fuente','Período de referencia','Los datos climáticos completos de la planta representan el 35 % de su puntuación.','datos climáticos','de la puntuación final']
+};
+function tbpaClimateTerm(index, fallback){
+ const lang=(window.TBPA_DATA && TBPA_DATA.language)||'nl';
+ return (tbpaClimateI18n[lang] && tbpaClimateI18n[lang][index]) || tbpaTranslateTextValue(fallback);
+}
+
 function tbpaI18n(key, fallback) {
   try {
     if (window.TBPA_DATA && TBPA_DATA.i18n && TBPA_DATA.i18n[key]) return TBPA_DATA.i18n[key];
@@ -109,100 +121,22 @@ function tbpaTranslateControlledValue(value) {
   const k=m[value.trim().toLowerCase()]; return k?tbpaR(k,value):tbpaTranslateDirection(value);
 }
 
-function tbpaTranslateClimateRegion(value) {
-  if (typeof value !== 'string' || !window.TBPA_DATA) return value;
-  const lang=TBPA_DATA.language || 'en';
-  if(lang==='nl') return value;
-  const regions={
-    'Nederland Noord': {en:'Northern Netherlands', fr:'Pays-Bas du Nord', de:'Nordniederlande'},
-    'Nederland Oost': {en:'Eastern Netherlands', fr:'Pays-Bas de l’Est', de:'Ostniederlande'},
-    'Nederland Zuid': {en:'Southern Netherlands', fr:'Pays-Bas du Sud', de:'Südniederlande'},
-    'Nederland West': {en:'Western Netherlands', fr:'Pays-Bas de l’Ouest', de:'Westniederlande'},
-    'België Kust': {en:'Belgian Coast', fr:'Côte belge', de:'Belgische Küste'},
-    'België Centraal': {en:'Central Belgium', fr:'Belgique centrale', de:'Zentralbelgien'},
-    'België Ardennen': {en:'Belgian Ardennes', fr:'Ardennes belges', de:'Belgische Ardennen'},
-    'Duitsland Noord': {en:'Northern Germany', fr:'Allemagne du Nord', de:'Norddeutschland'},
-    'Duitsland Noordwest': {en:'Northwestern Germany', fr:'Allemagne du Nord-Ouest', de:'Nordwestdeutschland'},
-    'Duitsland Oost': {en:'Eastern Germany', fr:'Allemagne de l’Est', de:'Ostdeutschland'},
-    'Duitsland Centraal': {en:'Central Germany', fr:'Allemagne centrale', de:'Mitteldeutschland'},
-    'Duitsland West': {en:'Western Germany', fr:'Allemagne de l’Ouest', de:'Westdeutschland'},
-    'Duitsland Zuidwest': {en:'Southwestern Germany', fr:'Allemagne du Sud-Ouest', de:'Südwestdeutschland'},
-    'Duitsland Zuidoost': {en:'Southeastern Germany', fr:'Allemagne du Sud-Est', de:'Südostdeutschland'},
-    'Duitsland Alpenregio': {en:'German Alpine Region', fr:'Région alpine allemande', de:'Deutsche Alpenregion'},
-    'Frankrijk Noord': {en:'Northern France', fr:'France du Nord', de:'Nordfrankreich'},
-    'Frankrijk Noordoost': {en:'Northeastern France', fr:'France du Nord-Est', de:'Nordostfrankreich'},
-    'Frankrijk Noordwest': {en:'Northwestern France', fr:'France du Nord-Ouest', de:'Nordwestfrankreich'},
-    'Frankrijk Centraal': {en:'Central France', fr:'France centrale', de:'Zentralfrankreich'},
-    'Frankrijk West': {en:'Western France', fr:'France de l’Ouest', de:'Westfrankreich'},
-    'Frankrijk Zuidwest': {en:'Southwestern France', fr:'France du Sud-Ouest', de:'Südwestfrankreich'},
-    'Frankrijk Zuidoost': {en:'Southeastern France', fr:'France du Sud-Est', de:'Südostfrankreich'},
-    'Frankrijk Middellandse Zee': {en:'Mediterranean France', fr:'France méditerranéenne', de:'Mittelmeerregion Frankreich'},
-    'Frankrijk Alpen': {en:'French Alps', fr:'Alpes françaises', de:'Französische Alpen'},
-    'Corsica': {en:'Corsica', fr:'Corse', de:'Korsika'}
-  };
-  let s=value;
-  Object.keys(regions).forEach(function(source){
-    const target=regions[source][lang] || regions[source].en;
-    s=s.split(source).join(target);
-  });
-  return s;
+let tbpaDisplayPattern=null;
+function tbpaTranslateDisplayFragments(value){
+  if(typeof value!=='string'||!window.TBPA_DATA)return value;
+  const map=TBPA_DATA.frontendPhrases||{};
+  const trimmed=value.trim();
+  if(Object.prototype.hasOwnProperty.call(map,trimmed))return value.replace(trimmed,map[trimmed]);
+  if(!tbpaDisplayPattern){
+    const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const sources=Object.keys(map).filter(Boolean).sort((a,b)=>b.length-a.length);
+    const parts=sources.map(src=>(/^[\p{L}\p{N}_]/u.test(src)?'(?<![\\p{L}\\p{N}_])':'')+escape(src)+(/[\p{L}\p{N}_]$/u.test(src)?'(?![\\p{L}\\p{N}_])':''));
+    tbpaDisplayPattern=new RegExp(parts.join('|'),'gu');
+  }
+  return value.replace(tbpaDisplayPattern,source=>map[source]||source);
 }
-
-function tbpaTranslateClimateText(value) {
-  if (typeof value !== 'string' || !window.TBPA_DATA) return value;
-  const lang = TBPA_DATA.language || 'en';
-  if (lang === 'nl') return value;
-
-  const tables = {
-    en: [
-      ['Klimaatprofiel bepaald','Climate profile determined'],
-      ['Profile:','Profile:'],
-      ['Profiel:','Profile:'],
-      ['Gematigd klimaat','Temperate climate'],
-      ['Gematigd koel klimaat','Temperate cool climate'],
-      ['Koel klimaat','Cool climate'],
-      ['Gematigd warm klimaat','Temperate warm climate'],
-      ['Warm klimaat','Warm climate'],
-      ['Duitsland West','Western Germany'],
-      ['Bron: Lokale klimaatdatabase','Source: Local climate database'],
-      ['Referentieperiode:','Reference period:'],
-      ['Volledig ingevulde plant-klimaatgegevens worden voor 20% meegenomen in de plantenscore.','Complete plant-climate data accounts for 20% of the plant score.']
-    ],
-    fr: [
-      ['Klimaatprofiel bepaald','Profil climatique déterminé'],
-      ['Profile:','Profil :'],
-      ['Profiel:','Profil :'],
-      ['Gematigd klimaat','Climat tempéré'],
-      ['Gematigd koel klimaat','Climat tempéré frais'],
-      ['Koel klimaat','Climat frais'],
-      ['Gematigd warm klimaat','Climat tempéré chaud'],
-      ['Warm klimaat','Climat chaud'],
-      ['Duitsland West','Allemagne de l’Ouest'],
-      ['Bron: Lokale klimaatdatabase','Source : base de données climatiques locale'],
-      ['Referentieperiode:','Période de référence :'],
-      ['Volledig ingevulde plant-klimaatgegevens worden voor 20% meegenomen in de plantenscore.','Les données plante-climat complètes représentent 20 % du score de la plante.']
-    ],
-    de: [
-      ['Klimaatprofiel bepaald','Klimaprofil bestimmt'],
-      ['Profile:','Profil:'],
-      ['Profiel:','Profil:'],
-      ['Gematigd klimaat','Gemäßigtes Klima'],
-      ['Gematigd koel klimaat','Gemäßigt kühles Klima'],
-      ['Koel klimaat','Kühles Klima'],
-      ['Gematigd warm klimaat','Gemäßigt warmes Klima'],
-      ['Warm klimaat','Warmes Klima'],
-      ['Duitsland West','Westdeutschland'],
-      ['Bron: Lokale klimaatdatabase','Quelle: Lokale Klimadatenbank'],
-      ['Referentieperiode:','Referenzzeitraum:'],
-      ['Volledig ingevulde plant-klimaatgegevens worden voor 20% meegenomen in de plantenscore.','Vollständig ausgefüllte Pflanzen-Klimadaten fließen zu 20 % in die Pflanzenbewertung ein.']
-    ]
-  };
-  let s=tbpaTranslateClimateRegion(value);
-  (tables[lang] || tables.en).forEach(function(pair){
-    s=s.split(pair[0]).join(pair[1]);
-  });
-  return s;
-}
+function tbpaTranslateClimateRegion(value){return tbpaTranslateDisplayFragments(value);}
+function tbpaTranslateClimateText(value){return tbpaTranslateDisplayFragments(value);}
 
 function tbpaTranslateDynamicSentence(value) {
   if (typeof value !== 'string') return value;
@@ -217,72 +151,14 @@ function tbpaTranslateDynamicSentence(value) {
 }
 
 function tbpaTranslateTextValue(value) {
-  if (!value || !window.TBPA_DATA || !TBPA_DATA.frontendPhrases) return value;
-  const map = TBPA_DATA.frontendPhrases;
-  const raw = String(value);
-  const safetyTranslated = tbpaTranslateSafetySentence(raw);
-  if (safetyTranslated !== raw) return safetyTranslated;
-  const climateTranslated = tbpaTranslateClimateText(raw);
-  if (climateTranslated !== raw) return climateTranslated;
-  const trimmed = raw.trim();
-
-  const climateExact = {
-    'Klimaatprofiel bepaald': {
-      en:'Climate profile determined', fr:'Profil climatique déterminé', de:'Klimaprofil bestimmt'
-    },
-    'Duitsland West': {
-      en:'Western Germany', fr:'Allemagne de l’Ouest', de:'Westdeutschland'
-    },
-    'Gematigd koel klimaat': {
-      en:'Temperate cool climate', fr:'Climat tempéré frais', de:'Gemäßigt kühles Klima'
-    },
-    'Bron: Lokale klimaatdatabase · Referentieperiode: 1991–2020.': {
-      en:'Source: Local climate database · Reference period: 1991–2020.',
-      fr:'Source : base de données climatiques locale · Période de référence : 1991–2020.',
-      de:'Quelle: Lokale Klimadatenbank · Referenzzeitraum: 1991–2020.'
-    },
-    'Volledig ingevulde plant-klimaatgegevens worden voor 20% meegenomen in de plantenscore.': {
-      en:'Complete plant-climate data accounts for 20% of the plant score.',
-      fr:'Les données plante-climat complètes représentent 20 % du score de la plante.',
-      de:'Vollständig ausgefüllte Pflanzen-Klimadaten fließen zu 20 % in die Pflanzenbewertung ein.'
-    }
-  };
-  if (TBPA_DATA.language !== 'nl' && climateExact[trimmed] && climateExact[trimmed][TBPA_DATA.language]) {
-    return raw.replace(trimmed, climateExact[trimmed][TBPA_DATA.language]);
-  }
-
-  if (Object.prototype.hasOwnProperty.call(map, trimmed)) {
-    return raw.replace(trimmed, map[trimmed]);
-  }
-  const dynamic = tbpaTranslateDynamicSentence(raw);
-  if (dynamic !== raw) return dynamic;
-  // Common dynamic Dutch fragments used by result cards and climate output.
-  let s = raw;
-  const pairs = [
-    [' planten bij volledige beplanting',' plants for full planting'],
-    [' planten in deze combinatie',' plants in this combination'],
-    [' geselecteerd',' selected'],
-    [' planten totaal',' plants total'],
-    [' plantsoorten',' plant species'],
-    [' onderhoud ',' maintenance '],
-    ['Regio: ','Region: '],['Duitsland West','Western Germany'],['Gematigd koel klimaat','Temperate cool climate'],
-    ['Profiel: ','Profile: '],
-    ['Gemiddelde temperatuur: ','Mean temperature: '],
-    ['Laagste gemeten daggemiddelde: ','Lowest measured daily mean: '],
-    ['Hoogste gemeten daggemiddelde: ','Highest measured daily mean: '],
-    ['Neerslag: ','Precipitation: '],
-    ['Gemiddelde windsnelheid: ','Average wind speed: ']
-  ];
-  if (TBPA_DATA.language === 'en') pairs.forEach(p=>{ s=s.split(p[0]).join(p[1]); });
-  if (TBPA_DATA.language === 'fr') {
-    const fr=[[' planten bij volledige beplanting',' plantes pour plantation complète'],[' planten in deze combinatie',' plantes dans cette combinaison'],[' geselecteerd',' sélectionné(s)'],[' planten totaal',' plantes au total'],[' plantsoorten',' espèces végétales'],[' onderhoud ',' entretien '],['Regio: ','Région : '],['Duitsland West','Allemagne de l’Ouest'],['Gematigd koel klimaat','Climat tempéré frais'],['Profiel: ','Profil : '],['Gemiddelde temperatuur: ','Température moyenne : '],['Laagste gemeten daggemiddelde: ','Moyenne journalière minimale mesurée : '],['Hoogste gemeten daggemiddelde: ','Moyenne journalière maximale mesurée : '],['Neerslag: ','Précipitations : '],['Gemiddelde windsnelheid: ','Vitesse moyenne du vent : ']];
-    fr.forEach(p=>{s=s.split(p[0]).join(p[1]);});
-  }
-  if (TBPA_DATA.language === 'de') {
-    const de=[[' planten bij volledige beplanting',' Pflanzen bei vollständiger Bepflanzung'],[' planten in deze combinatie',' Pflanzen in dieser Kombination'],[' geselecteerd',' ausgewählt'],[' planten totaal',' Pflanzen insgesamt'],[' plantsoorten',' Pflanzenarten'],[' onderhoud ',' Pflege '],['Regio: ','Region: '],['Duitsland West','Westdeutschland'],['Gematigd koel klimaat','Gemäßigt kühles Klima'],['Profiel: ','Profil: '],['Gemiddelde temperatuur: ','Durchschnittstemperatur: '],['Laagste gemeten daggemiddelde: ','Niedrigstes gemessenes Tagesmittel: '],['Hoogste gemeten daggemiddelde: ','Höchstes gemessenes Tagesmittel: '],['Neerslag: ','Niederschlag: '],['Gemiddelde windsnelheid: ','Durchschnittliche Windgeschwindigkeit: ']];
-    de.forEach(p=>{s=s.split(p[0]).join(p[1]);});
-  }
-  return s;
+  if(!value || !window.TBPA_DATA)return value;
+  const raw=String(value),map=TBPA_DATA.frontendPhrases||{},trimmed=raw.trim();
+  if(Object.prototype.hasOwnProperty.call(map,trimmed))return raw.replace(trimmed,map[trimmed]);
+  const safety=tbpaTranslateSafetySentence(raw);
+  if(safety!==raw)return safety;
+  const dynamic=tbpaTranslateDynamicSentence(raw);
+  if(dynamic!==raw)return dynamic;
+  return tbpaTranslateDisplayFragments(raw);
 }
 
 function tbpaTranslateFrontend(root) {
@@ -291,7 +167,8 @@ function tbpaTranslateFrontend(root) {
   const nodes=[];
   while(walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(n=>{
-    if(!n.parentElement || ['SCRIPT','STYLE','NOSCRIPT'].includes(n.parentElement.tagName)) return;
+    if(!n.parentElement || ['SCRIPT','STYLE','NOSCRIPT','TEXTAREA'].includes(n.parentElement.tagName)) return;
+    if(n.parentElement.closest('[data-tbpa-localized],.tbpa-card h3,.tbpa-card > p,.tbpa-top20-option,.tbpa-combination-row')) return;
     const translated=tbpaTranslateTextValue(n.nodeValue);
     if(translated!==n.nodeValue) n.nodeValue=translated;
   });
@@ -314,6 +191,23 @@ const steps=[...app.querySelectorAll(".tbpa-step")], bar=app.querySelector(".tbp
 let current=0, plants=[];
 const form=()=>Object.fromEntries([...app.querySelectorAll("input,select")].map(x=>[x.name,x.value]));
 function tbpaImageSlug(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+function tbpaCanonicalYesNo(value){
+  if(typeof value==='boolean') return value?'Ja':'Nee';
+  const v=String(value==null?'':value).trim().toLowerCase();
+  return ['ja','yes','oui','sí','si','true','1'].includes(v)?'Ja':'Nee';
+}
+function tbpaFloweringLabel(plant){
+  const labels=(window.TBPA_DATA && TBPA_DATA.monthNames)||[];
+  let months=plant.flowering_months||[];
+  if(!Array.isArray(months))months=String(months).split(/[,;\s]+/);
+  months=[...new Set(months.map(Number).filter(n=>n>=1&&n<=12))].sort((a,b)=>a-b);
+  if(months.length && labels.length===12){
+    const runs=[];let first=months[0],last=first;
+    months.slice(1).forEach(n=>{if(n===last+1){last=n;return;}runs.push(labels[first-1]+(last!==first?'–'+labels[last-1]:''));first=last=n;});
+    runs.push(labels[first-1]+(last!==first?'–'+labels[last-1]:''));return runs.join(', ');
+  }
+  return tbpaTranslateTextValue(plant.flowering||tbpaR('unknown','Unknown'));
+}
 function tbpaNormalizePlant(p){
   if(!p||typeof p!=="object") return p;
   const q=Object.assign({},p);
@@ -321,25 +215,61 @@ function tbpaNormalizePlant(p){
   const level=(v,d=2)=>{ if(Number.isFinite(Number(v)) && String(v).trim()!=="") return Number(v); const s=String(v||"").trim().toLowerCase(); if(["laag","schaduw"].includes(s))return 1; if(["gemiddeld","middel","halfschaduw","zon/halfschaduw"].includes(s))return 2; if(["hoog","volle zon","beschut"].includes(s))return 3; return d; };
   q.sun=level(q.sun,2); q.water=level(q.water,2); q.maintenance=level(q.maintenance,2); q.wind=level(q.wind,2);
   if(q.hardiness==null||q.hardiness==="") q.hardiness=q.winter_hardy||"";
-  if(q.pot!==tbpaI18n('yes', 'Yes')) q.pot=q.pot?tbpaI18n('yes', 'Yes'):tbpaI18n('no', 'No');
-  if(q.pollinators==null||q.pollinators==="") q.pollinators=(q.bee_friendly||q.butterfly_friendly)?tbpaI18n('yes', 'Yes'):tbpaI18n('no', 'No');
-  if(q.edible==null||q.edible==="") q.edible=tbpaI18n('no', 'No');
-  if(q.privacy==null||q.privacy==="") q.privacy=tbpaI18n('no', 'No');
+  q.pot=tbpaCanonicalYesNo(q.pot);
+  if(q.pollinators==null||q.pollinators==="") q.pollinators=(q.bee_friendly||q.butterfly_friendly)?'Ja':'Nee';
+  if(q.edible==null||q.edible==="") q.edible='Nee';
+  if(q.privacy==null||q.privacy==="") q.privacy='Nee';
   if(!Number.isFinite(Number(q.area)) || Number(q.area)<=0){const d=parseFloat(String(q.plant_distance||"").replace(",","."));q.area=d>0?Math.max(.05,(d/100)*(d/100)):1;}
   if(!q.height_category){const h=parseFloat(String(q.height||"").replace(",","."));q.height_category=h>=120?"hoog":(h>=50?"midden":"laag");}
   return q;
 }
 function tbpaPlantImageUrl(p){const key=String(p&&(p._tbpaSourceName||p.name)||"").trim().toLowerCase();const isCustom=String(p&&p.source||"").toLowerCase()==="custom"||!!(p&&p.is_custom);const custom=(TBPA_DATA.customImages||{})[key];const customBase=String(TBPA_DATA.customImageBaseUrl||"");const file=String(p&&p.image_file||"").trim();if(isCustom){if(custom&&custom.url)return String(custom.url);if(file&&customBase)return customBase+encodeURIComponent(file);if(p&&p.image_url)return String(p.image_url);if(p&&p.image)return String(p.image);}const masters=(TBPA_DATA.approvedImages||{});const master=String(masters[key]||"").trim();if(master)return master;if(p&&p.image_url)return String(p.image_url);if(custom&&custom.url)return String(custom.url);return file?(String(TBPA_DATA.plantImagesBaseUrl||"")+file):String(p&&p.image||"");}
 function tbpaPlantImageHtml(p){const url=tbpaPlantImageUrl(p); const name=esc(p&&p.name||"Plant"); const key=String(p&&(p._tbpaSourceName||p.name)||"").trim().toLowerCase(); const c=(TBPA_DATA.customImages||{})[key]; const credit=c&&c.credit?`<div class="tbpa-image-credit">${esc(c.credit)}</div>`:""; return `<div class="tbpa-card-image-wrap"><img class="tbpa-plant-image" src="${esc(url)}" alt="${name}" loading="lazy" decoding="async" onerror="this.style.display='none';">${credit}</div>`;}
-const loadPlants = Array.isArray(TBPA_DATA.plantsData) && TBPA_DATA.plantsData.length
-  ? Promise.resolve(TBPA_DATA.plantsData)
-  : fetch(TBPA_DATA.plantsUrl).then(r=>r.json());
-loadPlants.then(data=>{
-  plants=data.map((p,i)=>tbpaPlantDisplayTranslation(tbpaNormalizePlant(p),i)).filter(p=>p&&p.name);
+// Prefer the server-provided catalogue; fall back to the bundled catalogue if
+// the localized payload is absent or invalid (e.g. a stale optimization cache).
+const loadPlants = (async function(){
+  const inline=TBPA_DATA && TBPA_DATA.plantsData;
+  if(Array.isArray(inline) && inline.some(p=>p && typeof p==='object' && p.name)) return inline;
+  const url=TBPA_DATA && TBPA_DATA.plantsUrl;
+  if(!url) throw new Error('Missing FloraSelector plant catalogue URL');
+  const response=await fetch(url,{credentials:'same-origin',cache:'no-store'});
+  if(!response.ok) throw new Error('Plant data HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data) || !data.some(p=>p && typeof p==='object' && p.name)) throw new Error('Empty or invalid plant catalogue');
+  return data;
+})();
+let tbpaPlantsReady=false, tbpaPlantsError=null;
+const tbpaColors={
+  en:{blue:"Blue",yellow:"Yellow",mixed:"Mixed",green:"Green",orange:"Orange",purple:"Purple",red:"Red",pink:"Pink",white:"White",silver:"Silver"},
+  nl:{blue:"Blauw",yellow:"Geel",mixed:"Gemengd",green:"Groen",orange:"Oranje",purple:"Paars",red:"Rood",pink:"Roze",white:"Wit",silver:"Zilver"},
+  de:{blue:"Blau",yellow:"Gelb",mixed:"Gemischt",green:"Grün",orange:"Orange",purple:"Violett",red:"Rot",pink:"Rosa",white:"Weiß",silver:"Silber"},
+  fr:{blue:"Bleu",yellow:"Jaune",mixed:"Mélangé",green:"Vert",orange:"Orange",purple:"Violet",red:"Rouge",pink:"Rose",white:"Blanc",silver:"Argenté"},
+  sv:{blue:"Blå",yellow:"Gul",mixed:"Blandade färger",green:"Grön",orange:"Orange",purple:"Lila",red:"Röd",pink:"Rosa",white:"Vit",silver:"Silver"},
+  nb:{blue:"Blå",yellow:"Gul",mixed:"Blandede farger",green:"Grønn",orange:"Oransje",purple:"Lilla",red:"Rød",pink:"Rosa",white:"Hvit",silver:"Sølv"},
+  da:{blue:"Blå",yellow:"Gul",mixed:"Blandede farver",green:"Grøn",orange:"Orange",purple:"Lilla",red:"Rød",pink:"Lyserød",white:"Hvid",silver:"Sølv"},
+  es:{blue:"Azul",yellow:"Amarillo",mixed:"Mezcla de colores",green:"Verde",orange:"Naranja",purple:"Morado",red:"Rojo",pink:"Rosa",white:"Blanco",silver:"Plateado"}
+};
+function tbpaColorLabel(color){
+ const aliases={blauw:"blue",geel:"yellow",gemengd:"mixed",groen:"green",oranje:"orange",paars:"purple",rood:"red",roze:"pink",wit:"white",zilver:"silver"};
+ const key=String(color||"").trim().toLowerCase();
+ const normalized=aliases[key]||key;
+ const lang=String(TBPA_DATA.language||"en").toLowerCase().replace("-","_").split("_")[0];
+ return (tbpaColors[lang]||tbpaColors.en)[normalized]||String(color||"");
+}
+const tbpaPlantsPromise=loadPlants.then(data=>{
+  if(!Array.isArray(data))throw new Error("Invalid plant data");
+  // A malformed individual translation must not disable all recommendations.
+  plants=data.map((p,i)=>{
+    if(!p || typeof p!=='object' || !p.name) return null;
+    try {return tbpaPlantDisplayTranslation(tbpaNormalizePlant(p),i);}
+    catch(error){console.warn('FloraSelector: plant translation skipped',p.name,error);return p;}
+  }).filter(p=>p&&p.name);
+  if(!plants.length) throw new Error('No usable plants in catalogue');
   const colors=[...new Set(data.map(p=>p.color).filter(Boolean))].sort();
   const sel=app.querySelector('[name="color"]');
-  colors.forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o)});
-});
+  if(sel)colors.forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=tbpaColorLabel(c);sel.appendChild(o)});
+  tbpaPlantsReady=true;
+}).catch(e=>{tbpaPlantsError=e;console.error("FloraSelector: plant loading failed",e);});
 function tbpaInsight(event,dimension,value){
   const cfg=TBPA_DATA.insights||{}; if(!cfg.enabled||!cfg.nonce) return;
   const body=new URLSearchParams({action:"tbpa_insights_track",nonce:cfg.nonce,event:String(event||"")});
@@ -351,127 +281,37 @@ function tbpaInsightStart(){if(tbpaInsightsStarted)return;tbpaInsightsStarted=tr
 function show(i){current=i;steps.forEach((s,n)=>s.classList.toggle("is-active",n===i));bar.style.width=((i+1)/steps.length*100)+"%";window.scrollTo({top:app.offsetTop-20,behavior:"smooth"})}
 app.querySelectorAll(".tbpa-next").forEach(b=>b.onclick=()=>{tbpaInsightStart();show(current+1)});
 app.querySelectorAll(".tbpa-back").forEach(b=>b.onclick=()=>show(current-1));
-app.querySelector(".tbpa-results").onclick=()=>{tbpaInsightStart();render();show(3)};
+const tbpaResultsButton=app.querySelector(".tbpa-results");
+if(tbpaResultsButton){
+ tbpaResultsButton.setAttribute("type","button");
+ tbpaResultsButton.addEventListener("click",async function(e){
+  e.preventDefault();
+  if(tbpaResultsButton.disabled)return;
+  tbpaResultsButton.disabled=true;
+  let message=app.querySelector(".tbpa-results-error");
+  if(!message){message=document.createElement("p");message.className="tbpa-results-error";message.setAttribute("role","alert");tbpaResultsButton.parentNode.appendChild(message);}
+  message.textContent="";
+  try{
+   await tbpaPlantsPromise;
+   if(tbpaPlantsError)throw tbpaPlantsError;
+   if(!tbpaPlantsReady)throw new Error("Plant data not ready");
+   tbpaInsightStart();
+   // Keep rendering failures separate from catalogue-loading failures.
+   render();
+   show(3);
+  }catch(error){
+   console.error("FloraSelector: unable to show recommendations",error);
+   // A previous load error should be visible in the browser console for diagnosis.
+   const lang=String(TBPA_DATA.language||"en").toLowerCase().split(/[-_]/)[0];
+   const messages={nl:"De aanbevelingen konden niet worden geladen. Vernieuw de pagina en probeer het opnieuw.",en:"Recommendations could not be loaded. Refresh the page and try again.",de:"Die Empfehlungen konnten nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.",fr:"Impossible de charger les recommandations. Actualisez la page et réessayez.",sv:"Rekommendationerna kunde inte laddas. Uppdatera sidan och försök igen.",nb:"Anbefalingene kunne ikke lastes. Oppdater siden og prøv igjen.",da:"Anbefalingerne kunne ikke indlæses. Opdater siden, og prøv igen.",es:"No se pudieron cargar las recomendaciones. Actualiza la página e inténtalo de nuevo."};
+   message.textContent=messages[lang]||messages.en;
+  }finally{tbpaResultsButton.disabled=false;}
+ });
+}
 app.querySelector(".tbpa-reset").onclick=()=>show(0);
 app.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.tbpa-link.shop[data-tbpa-plant]");if(a)tbpaInsight("shop_click","plant",a.dataset.tbpaPlant||"");});
 
 // v1.3.84 — PDF exports only the manually selected top-20 plants and includes quantities; flowering period omitted.
-function tbpaExportPdf(){
-  const screen=app.querySelector(".tbpa-results-screen");
-  if(!screen) return;
-
-  const selectedNames=[...screen.querySelectorAll(".tbpa-combination-choice:checked")].map(el=>String(el.dataset.name||el.value||""));
-  const topRows=[...screen.querySelectorAll(".tbpa-results-list .tbpa-card")].slice(0,20);
-  const selectedRows=selectedNames.length
-    ? topRows.filter(card=>selectedNames.includes(card.querySelector("h3")?.textContent.trim()||""))
-    : [];
-  const combinationRows=selectedNames.length ? [] : [...screen.querySelectorAll(".tbpa-combination-row")].filter(r=>!r.classList.contains("tbpa-combination-header"));
-
-  const combinationHtml=combinationRows.length ? `
-    <section class="pdf-section">
-      <h2>${esc(tbpaR("pdfCombinationTitle","Planting combination"))}</h2>
-      <table><thead><tr><th>${esc(tbpaR("plantHeader","Plant"))}</th><th>${esc(tbpaR("position","Position"))}</th><th>${esc(tbpaR("share","Share"))}</th><th>${esc(tbpaR("quantity","Quantity"))}</th></tr></thead><tbody>
-      ${combinationRows.map(r=>{
-        const c=[...r.children].map(x=>x.textContent.replace(/\s+/g," ").trim());
-        return `<tr><td>${esc(c[0]||"")}</td><td>${esc(c[1]||"")}</td><td>${esc(c[2]||"")}</td><td>${esc(c[3]||"")}</td></tr>`;
-      }).join("")}
-      </tbody></table>
-    </section>` : "";
-
-  const exportRows=selectedNames.length ? selectedRows : topRows;
-  const topHtml=exportRows.length ? `
-    <section class="pdf-section">
-      <h2>${selectedNames.length ? esc(tbpaR("pdfSelectedPlants","Selected plants")) : "Top 20"}</h2>
-      <table><thead><tr><th>#</th><th>${esc(tbpaR("plantHeader","Plant"))}</th><th>${esc(tbpaR("pdfScore","Score"))}</th><th>${esc(tbpaR("pdfSite","Position"))}</th><th>${esc(tbpaR("quantity","Quantity"))}</th></tr></thead><tbody>
-      ${exportRows.map((card,i)=>{
-        const name=card.querySelector("h3")?.textContent.trim()||"";
-        const score=card.querySelector(".tbpa-score")?.textContent.trim()||"";
-        const pills=[...card.querySelectorAll(".tbpa-meta .tbpa-pill")].map(x=>x.textContent.replace(/\s+/g," ").trim());
-        const sun=pills[0]||"";
-        const option=[...screen.querySelectorAll(".tbpa-top20-option")].find(el=>String(el.dataset.name||el.querySelector(".tbpa-combination-choice")?.value||"")===name);
-        const qty=option?.querySelector(".tbpa-picker-quantity")?.textContent.trim() || (card.querySelector(".tbpa-quantity strong")?.textContent.replace(/[^0-9±]/g,"") || "");
-        return `<tr><td>${selectedNames.length ? selectedNames.indexOf(name)+1 : i+1}</td><td><strong>${esc(name)}</strong></td><td><strong>${esc(score)}</strong></td><td>${esc(sun)}</td><td>${esc(qty)}</td></tr>`;
-      }).join("")}
-      </tbody></table>
-    </section>` : "";
-
-  const brand=(TBPA_DATA&&TBPA_DATA.branding)||{};
-  const defaultTitle=selectedNames.length ? tbpaR("pdfSelectedTitle","Selected plants by Ollicom") : tbpaR("pdfAutoTitle","Planting combination and Top 20 by Ollicom");
-  const brandNameForTitle=String(brand.company_name||"").trim();
-  const title=brandNameForTitle ? defaultTitle.replace(/Ollicom(?: Belgium)?/gi,brandNameForTitle) : (String(brand.show_floraselector_branding||"1")==="0" ? defaultTitle.replace(/\s+(?:by|door|par|von)\s+Ollicom(?: Belgium)?/i,"") : defaultTitle);
-  const logoUrl=String(TBPA_DATA.pdfLogoUrl||"");
-  const brandName=String(brand.company_name||"").trim();
-  const brandWebsite=String(brand.website||"").trim();
-  const brandEmail=String(brand.email||"").trim();
-  const brandPhone=String(brand.phone||"").trim();
-  const showVendorBrand=String(brand.show_floraselector_branding||"1")!=="0";
-  const pdfFooter=[brandName,brandWebsite,brandEmail,brandPhone].filter(Boolean).join(" · ") || (showVendorBrand ? "Ollicom · ollicom.eu" : "");
-  const pdfText=String(brand.text_color||"#111111");
-  const pdfMuted=String(brand.muted_text_color||"#666666");
-  const pdfSecondary=String(brand.secondary_color||"#2f4f3a");
-  const pdfAccent=String(brand.accent_color||"#5b8c5a");
-  const pdfBorder=String(brand.border_color||"#dddddd");
-  const pdfBodyFont=String(brand.body_font_css||"Arial,sans-serif");
-  const pdfHeadingFont=String(brand.heading_font_css||pdfBodyFont);
-  const logoHtml=logoUrl ? `<img class="pdf-logo" src="${esc(logoUrl)}" alt="${esc(brandName||"FloraSelector")}">` : "";
-  const win=window.open("about:blank","tbpaPdfExport","width=1000,height=800,resizable=yes,scrollbars=yes");
-  if(!win){ window.alert(tbpaR("pdfPopupError","The PDF export could not be opened. Allow pop-ups for this page.")); return; }
-  win.document.open();
-  const pdfLang=String((window.TBPA_DATA&&TBPA_DATA.language)||"en").replace(/[^a-z-]/gi,"")||"en";
-  win.document.write(`<!doctype html><html lang="${esc(pdfLang)}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
-    @page{size:A4 portrait;margin:10mm}
-    *{box-sizing:border-box}
-    html,body{background:#fff!important;margin:0!important;padding:0!important;color:${esc(pdfText)};font-family:${esc(pdfBodyFont)}}
-    body{font-size:8.5pt;line-height:1.18}
-    main{width:100%;max-width:none}
-    h1{font-size:15pt;line-height:1.1;margin:0 0 7px;padding-bottom:5px;border-bottom:1px solid ${esc(pdfBorder)};color:${esc(pdfSecondary)};font-family:${esc(pdfHeadingFont)}}
-    h2{font-size:10pt;line-height:1.1;margin:8px 0 4px;color:${esc(pdfSecondary)};font-family:${esc(pdfHeadingFont)}}
-    .pdf-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 7px;padding-bottom:5px;border-bottom:1px solid ${esc(pdfAccent)}}
-    .pdf-header h1{border:0;margin:0;padding:0;flex:1}
-    .pdf-logo{display:block;max-width:45mm;max-height:14mm;width:auto;height:auto;object-fit:contain}
-    .pdf-section{margin:0 0 6px}
-    table{width:100%;border-collapse:collapse;table-layout:fixed}
-    th,td{border-bottom:1px solid ${esc(pdfBorder)};padding:2.5px 4px;text-align:left;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    th{font-size:7.5pt;font-weight:700;background:#f3f3f3;border-top:1px solid ${esc(pdfBorder)}}
-    td{font-size:8pt}
-    th:nth-child(1),td:nth-child(1){width:6%}
-    th:nth-child(2),td:nth-child(2){width:36%}
-    th:nth-child(3),td:nth-child(3){width:12%}
-    th:nth-child(4),td:nth-child(4){width:26%}
-    th:nth-child(5),td:nth-child(5){width:20%}
-    .pdf-section:first-of-type th:nth-child(1),.pdf-section:first-of-type td:nth-child(1){width:40%}
-    .pdf-section:first-of-type th:nth-child(2),.pdf-section:first-of-type td:nth-child(2){width:31%}
-    .pdf-section:first-of-type th:nth-child(3),.pdf-section:first-of-type td:nth-child(3){width:14%}
-    .pdf-section:first-of-type th:nth-child(4),.pdf-section:first-of-type td:nth-child(4){width:15%}
-    .footer{margin-top:6px;padding-top:3px;border-top:1px solid ${esc(pdfBorder)};text-align:right;font-size:6.5pt;color:${esc(pdfMuted)}}
-    tr{page-break-inside:avoid}
-    @media print{body{padding:0!important}h1,h2{break-after:avoid}.pdf-section{break-inside:avoid}}
-  </style></head><body><main>
-    <div class="pdf-header">${logoHtml}<h1>${esc(title)}</h1></div>
-    ${combinationHtml}
-    ${topHtml}
-    <div class="footer">${esc(pdfFooter)}</div>
-  </main></body></html>`);
-  win.document.close();
-  setTimeout(()=>{win.focus();win.print();},350);
-}
-const pdfButton=app.querySelector(".tbpa-pdf-export");
-if(pdfButton) pdfButton.addEventListener("click",tbpaExportPdf);
-
-function tbpaApplyWhiteLabel(){
-  const b=(window.TBPA_DATA&&TBPA_DATA.branding)||{};
-  if(!b || !Object.keys(b).length) return;
-  const first=app.querySelector('.tbpa-step[data-step="1"]');
-  if(first && String(b.selector_title||'').trim()){ const h=first.querySelector('h2'); if(h) h.textContent=String(b.selector_title).trim(); }
-  if(first && String(b.intro_text||'').trim()){ const p=first.querySelector('.tbpa-intro'); if(p) p.textContent=String(b.intro_text).trim(); }
-}
-setTimeout(tbpaApplyWhiteLabel,0);
-
-
-function exact(a,b,pts){
-  const av=Number(a), bv=Number(b);
-  return av===bv ? pts : (Math.abs(av-bv)===1 ? Math.round(pts*0.6) : Math.round(pts*0.2));
-}
 function directionSunValue(direction){
   const values={north:1.0,northeast:1.3,east:1.7,southeast:2.35,south:3.0,southwest:2.7,west:2.3,northwest:1.45};
   return values[direction]||2;
@@ -500,7 +340,7 @@ function tbpaSafetyJoinAudience(labels){
   if(!labels.length) return "";
   if(labels.length===1) return labels[0];
   const lang=(window.TBPA_DATA&&TBPA_DATA.language)||"en";
-  const conjunction=lang==="fr"?" et ":lang==="de"?" und ":lang==="nl"?" en ":" and ";
+  const conjunction=({nl:" en ",en:" and ",fr:" et ",de:" und ",sv:" och ",nb:" og ",da:" og ",es:" y "})[lang]||" and ";
   return labels.slice(0,-1).join(", ")+conjunction+labels[labels.length-1];
 }
 
@@ -588,8 +428,8 @@ function score(p,f){
   const windTarget=f.wind_pref==="3"?3:f.wind_pref==="1"?1:2;
   baseScore -= (1-suitability(p.wind,windTarget))*9;
   if(f.ground==="pot"){
-    if(p.pot!==tbpaI18n('yes', 'Yes')) baseScore-=12;
-  }else if(p.pot===tbpaI18n('yes', 'Yes')){
+    if(tbpaCanonicalYesNo(p.pot)!=='Ja') baseScore-=12;
+  }else if(tbpaCanonicalYesNo(p.pot)==='Ja'){
     baseScore-=4;
   }
 
@@ -613,15 +453,18 @@ function score(p,f){
 
   baseScore=Math.max(1,Math.min(100,baseScore));
 
-  // Climate is now part of the final score. 80% existing suitability +
-  // 20% climate suitability. If no climate has been determined, behavior
+  // Climate is now part of the final score. 65% existing suitability +
+  // 35% climate suitability, after a non-compensable winter-hardiness gate. If no climate has been determined, behavior
   // remains exactly as before.
   const climate=app._tbpaClimate;
   const climateScore=climate ? tbpaClimateTestScore(p,climate) : null;
+  const climateGate=climate ? tbpaClimateHardinessGate(p,climate) : {status:"ok",exclude:false,cap:null};
   let finalScore=baseScore;
   if(Number.isFinite(climateScore)){
-    finalScore=(baseScore*0.80)+(climateScore*0.20);
+    finalScore=(baseScore*0.65)+(climateScore*0.35);
   }
+  // Winter survival is not compensable by sun, soil or other preferences.
+  if(Number.isFinite(climateGate.cap)) finalScore=Math.min(finalScore,climateGate.cap);
 
   const area=Number(f.length)*Number(f.width);
   const density=f.density==="1"?0.75:f.density==="3"?1.25:1;
@@ -632,6 +475,9 @@ function score(p,f){
     score:Math.max(1,Math.min(100,Math.round(finalScore))),
     baseScore:Math.round(baseScore),
     climateScore:Number.isFinite(climateScore)?Math.round(climateScore):null,
+    climateStatus:climateGate.status,
+    climateExcluded:!!climateGate.exclude,
+    climateCap:Number.isFinite(climateGate.cap)?climateGate.cap:null,
     count,
     safetyStatus:safety.status,
     safetyExcluded:safety.exclude
@@ -646,13 +492,62 @@ function shopUrl(template,name){
 // plant information links but must never appear as selectable plant advice.
 
 
+/* CLIMATE HARDINESS GATE START */
+function tbpaClimateHardinessGate(plant, climate){
+  if(!plant || !climate || (!Number.isFinite(Number(climate.hardiness_min_c)) && !Number.isFinite(Number(climate.temperature_min)))){
+    return {status:"unknown",exclude:false,cap:null};
+  }
+  const minT=Number.isFinite(Number(climate.hardiness_min_c)) ? Number(climate.hardiness_min_c) : Number(climate.temperature_min);
+  const wp=String(plant.winter_profile||"").trim().toLowerCase();
+  const hardiness=String(plant.hardiness||"").trim().toLowerCase();
+  const type=String(plant.type||plant.plant_category||"").trim().toLowerCase();
+  if(!wp) return {status:"unknown",exclude:false,cap:null};
+
+  // Conservative tolerance thresholds based on FloraSelector's existing
+  // botanical winter-profile classes. These are screening limits, not a
+  // claim that every cultivar has the same absolute minimum temperature.
+  let limit=-15;
+  if(wp.includes("zeer hoog")) limit=-37;
+  else if(wp==="hoog" || wp.includes("hoog")) limit=-32;
+  else if(wp.includes("streng")) limit=-29;
+  else if(wp.includes("gematigd")) limit=-20;
+  else if(wp.includes("laag")) limit=-15;
+  else if(wp.includes("warm")) limit=-7;
+
+  // Plants explicitly marked as requiring extra shelter are treated more
+  // conservatively, irrespective of other positive climate factors.
+  if(hardiness.includes("extra beschut")) limit=Math.max(limit,-7);
+
+  const seasonal = type.includes("eenjarig") || type.includes("een-/tweejarig") ||
+    type.includes("groente") ||
+    ((type.includes("bol") || type.includes("kruid")) && wp.includes("warm") && hardiness.includes("extra beschut"));
+
+  const deficit=limit-minT; // positive = local winter is colder than tolerance
+  if(deficit<=0) return {status:"ok",exclude:false,cap:null,limit,minT};
+
+  // Tender annual/seasonal plants can still be useful during the growing
+  // season, but must never be presented as fully climate-hardy.
+  if(seasonal){
+    return {status:"seasonal",exclude:false,cap:deficit>6?68:74,limit,minT};
+  }
+  if(deficit<=3) return {status:"borderline",exclude:false,cap:72,limit,minT};
+  if(deficit<=6) return {status:"winter_protection",exclude:false,cap:58,limit,minT};
+  return {status:"unsuitable",exclude:true,cap:35,limit,minT};
+}
+
+function tbpaClimateStatusText(status){
+  const keys={seasonal:'climateSeasonal',borderline:'climateBorderline',winter_protection:'climateWinterProtection',unsuitable:'climateUnsuitable'};
+  return keys[status]?tbpaR(keys[status],''):'';
+}
+/* CLIMATE HARDINESS GATE END */
+
 /* CLIMATE TEST SCORE START */
 function tbpaClimateTestScore(plant, climate) {
   if (!climate || !plant) return null;
 
   // CLIMATE V3 — production scoring layer.
   // Climate suitability is calculated separately and then blended into the
-  // existing plant suitability score at 20% weight. This keeps the existing
+  // existing plant suitability score at 35% weight after the hardiness gate. This keeps the existing
   // standplaats/preferences model dominant while allowing local climate to
   // change ranking between regions.
   const level = v => {
@@ -843,6 +738,7 @@ function render(){
     // Hard safety gate: toxic plants are excluded; unknown/caution remain visible.
     .filter(x=>x.p && x.p.name)
     .filter(x=>!x.safetyExcluded)
+    .filter(x=>!x.climateExcluded)
     .filter(x=>{
       const safety=tbpaSafetyStatus(x.p,f);
       return !safety.exclude;
@@ -866,13 +762,21 @@ function render(){
     }
   }
   if(summaryEl) summaryEl.textContent=summaryText;
-  const list=app.querySelector(".tbpa-results-list"); list.innerHTML="";
+  let list=app.querySelector(".tbpa-results-list");
+  if(!list){
+    const screen=app.querySelector(".tbpa-results-screen");
+    if(!screen) throw new Error('FloraSelector results screen is missing');
+    list=document.createElement('div');list.className='tbpa-results-list';screen.appendChild(list);
+  }
+  list.innerHTML="";
+  app.querySelectorAll('.tbpa-safety-note').forEach(note=>note.remove());
   const safetyRequested=String(f.pets||"")!=="" || String(f.children||"")!=="";
   if(safetyRequested){
     const unknownCount=plants.filter(p=>tbpaSafetyStatus(p,f).status==="unknown").length;
     const cautionCount=plants.filter(p=>tbpaSafetyStatus(p,f).status==="caution").length;
     const notice=document.createElement("div");
     notice.className="tbpa-safety-note";
+    notice.setAttribute("data-tbpa-localized","1");
     notice.textContent = (unknownCount>0)
       ? "⚠️ "+tbpaR("safetyNoticeIncomplete","Safety information for pets/children is not yet available for all plants. Plants with unknown safety data are therefore not automatically considered safe.")
       : (cautionCount>0 ? "⚠️ "+tbpaR("safetyNoticeCaution","Some plants require extra caution around pets or young children.") : "✓ "+tbpaR("safetyNoticeApplied","The safety preferences have been taken into account."));
@@ -900,7 +804,7 @@ function render(){
       label.dataset.area=String(x.p.area||1);
       const imageUrl=tbpaPlantImageUrl(x.p);
       const imageButton=imageUrl?`<button type="button" class="tbpa-top20-thumb" data-image-url="${esc(imageUrl)}" data-image-alt="${esc(x.p.name)}" aria-label="${esc(x.p.name)}"><img src="${esc(imageUrl)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.tbpa-top20-thumb').style.display='none';"></button>`:"";
-      label.innerHTML=`<input type="checkbox" class="tbpa-combination-choice" value="${esc(x.p.name)}" data-name="${esc(x.p.name)}" aria-label="${esc(tbpaR("choosePlantAria","Choose %s for the planting combination").replace("%s",x.p.name))}">${imageButton}<span><strong>${esc(x.p.name)}</strong><small>${x.score}%</small><small class="tbpa-picker-quantity">± ${x.count} ${tbpaR(x.count===1?"plant":"plants","plants")} ${tbpaR("atFullPlantingDensity","at full planting density")}</small></span>`;
+      label.innerHTML=`<input type="checkbox" class="tbpa-combination-choice" value="${esc(x.p.name)}" data-name="${esc(x.p.name)}" data-source-name="${esc(x.p._tbpaSourceName||x.p.name)}" aria-label="${esc(tbpaR("choosePlantAria","Choose %s for the planting combination").replace("%s",x.p.name))}">${imageButton}<span><strong>${esc(x.p.name)}</strong><small>${x.score}%</small><small class="tbpa-picker-quantity">± ${x.count} ${tbpaR(x.count===1?"plant":"plants","plants")} ${tbpaR("atFullPlantingDensity","at full planting density")}</small></span>`;
       picker.appendChild(label);
     });
     picker.querySelectorAll(".tbpa-top20-thumb").forEach(button=>{
@@ -914,7 +818,7 @@ function render(){
           lightbox=document.createElement("div");
           lightbox.className="tbpa-image-lightbox";
           lightbox.hidden=true;
-          lightbox.innerHTML='<button type="button" class="tbpa-image-lightbox-close" aria-label="Close">×</button><img src="" alt="">';
+          lightbox.innerHTML='<button type="button" class="tbpa-image-lightbox-close" aria-label="'+esc(tbpaR('close','Close'))+'">×</button><img src="" alt="">';
           document.body.appendChild(lightbox);
           const close=()=>{lightbox.hidden=true;document.body.classList.remove("tbpa-image-lightbox-open");};
           lightbox.addEventListener("click",e=>{if(e.target===lightbox||e.target.closest(".tbpa-image-lightbox-close"))close();});
@@ -960,30 +864,40 @@ function render(){
   }
   const oldAffiliateNote=app.querySelector(".tbpa-affiliate-note"); if(oldAffiliateNote) oldAffiliateNote.remove();
   const configuredGlobalShopLinks=Array.isArray(TBPA_DATA.shopLinks)?TBPA_DATA.shopLinks:[];
-  if(configuredGlobalShopLinks.length){ const note=document.createElement("p"); note.className="tbpa-affiliate-note"; note.textContent=(TBPA_DATA.shopSettings&&TBPA_DATA.shopSettings.disclosure)||"Links to webshops may be affiliate links."; list.parentNode.insertBefore(note,list); }
+  if(configuredGlobalShopLinks.length){ const note=document.createElement("p"); note.className="tbpa-affiliate-note"; note.setAttribute("data-tbpa-localized","1"); note.textContent=(TBPA_DATA.shopSettings&&TBPA_DATA.shopSettings.disclosure)||tbpaR("affiliateDisclosureShort","Links to webshops may be affiliate links."); list.parentNode.insertBefore(note,list); }
   rows.forEach(x=>{
     const p=x.p, card=document.createElement("article"); card.className="tbpa-card";
     const configuredShopLinks=Array.isArray(TBPA_DATA.shopLinks)?TBPA_DATA.shopLinks:[]; const shopLinks=[];
     configuredShopLinks.forEach(link=>{const url=shopUrl((link&&link.url)||"",p.name);if(url)shopLinks.push(`<a class="tbpa-link shop" data-tbpa-plant="${esc(p.name)}" target="_blank" rel="noopener" href="${url}">${tbpaR("whereToBuy","Where to buy")}</a>`);});
-    card.innerHTML=`${tbpaPlantImageHtml(p)}<div class="tbpa-card-head"><div><h3>${esc(p.name)}</h3><div class="tbpa-meta"><span class="tbpa-pill">${esc(sunLabel(p.sun))}</span><span class="tbpa-pill">📍 ${esc(tbpaTranslateControlledValue(p.best_place||"—"))}</span><span class="tbpa-pill">🌱 ± ${x.count} ${tbpaR(x.count===1?"plant":"plants","plants")}</span><span class="tbpa-pill">✂️ ${tbpaR("maintenance","maintenance")} ${p.maintenance}/3</span><span class="tbpa-pill">🌸 ${esc(tbpaTranslateControlledValue(p.flowering||tbpaR("unknown","Unknown")))}</span></div></div><div class="tbpa-score">${x.score}%</div></div><p class="tbpa-quantity"><strong>🌱 ± ${x.count} ${tbpaR(x.count===1?"plant":"plants","plants")}</strong><br><span>${esc(tbpaR("mainPlantingHelp","When you use this plant as the main planting."))}</span></p><p>${esc(p.note||"")}</p>${shopLinks.length?`<div class="tbpa-card-actions">${shopLinks.join('')}</div>`:''}`;
+    card.innerHTML=`${tbpaPlantImageHtml(p)}<div class="tbpa-card-head"><div><h3>${esc(p.name)}</h3><div class="tbpa-meta"><span class="tbpa-pill">${esc(sunLabel(p.sun))}</span><span class="tbpa-pill">📍 ${esc(tbpaTranslateControlledValue(p.best_place||"—"))}</span><span class="tbpa-pill">🌱 ± ${x.count} ${tbpaR(x.count===1?"plant":"plants","plants")}</span><span class="tbpa-pill">✂️ ${tbpaR("maintenance","maintenance")} ${p.maintenance}/3</span><span class="tbpa-pill">🌸 ${esc(tbpaFloweringLabel(p))}</span></div></div><div class="tbpa-score">${x.score}%</div></div><p class="tbpa-quantity"><strong>🌱 ± ${x.count} ${tbpaR(x.count===1?"plant":"plants","plants")}</strong><br><span>${esc(tbpaR("mainPlantingHelp","When you use this plant as the main planting."))}</span></p><p>${esc(p.note||"")}</p>${shopLinks.length?`<div class="tbpa-card-actions">${shopLinks.join('')}</div>`:''}`;
     
     if(safetyRequested && x.safetyStatus!=="safe"){
       const safetyEl=document.createElement("div");
       safetyEl.className="tbpa-safety-card-note";
+      safetyEl.setAttribute("data-tbpa-localized","1");
       safetyEl.textContent=x.safetyStatus==="caution"
         ? tbpaSafetyCautionText(f)
         : tbpaSafetyUnknownText(f);
       card.appendChild(safetyEl);
     }
     const climate = app._tbpaClimate;
-    const climateScore = climate ? tbpaClimateTestScore(p, climate) : null;
+    const climateScore = x.climateScore;
     if (climate) {
       const climateEl=document.createElement("div");
       climateEl.className="tbpa-climate-test-score";
+      climateEl.setAttribute("data-tbpa-localized","1");
       climateEl.textContent = climateScore !== null
-        ? tbpaR('climateTest','Klimaat-test') + ": " + climateScore + "% · " + tbpaR('climateWeighted20','weegt 20% mee')
+        ? tbpaR('climateTest','Klimaat-test') + ": " + climateScore + "% · 35% " + tbpaClimateTerm(14,'van eindscore')
         : tbpaTranslateTextValue("Klimaat-test: gegevens onvolledig · nog niet meegerekend");
       card.appendChild(climateEl);
+      const statusText=tbpaClimateStatusText(x.climateStatus);
+      if(statusText){
+        const statusEl=document.createElement("div");
+        statusEl.className="tbpa-climate-status tbpa-climate-status-"+x.climateStatus;
+        statusEl.setAttribute("data-tbpa-localized","1");
+        statusEl.textContent=statusText;
+        card.appendChild(statusEl);
+      }
     }
 
 list.appendChild(card);
@@ -1004,7 +918,7 @@ function renderCombination(){
       return {p,score:1,count:1,safetyStatus:"unknown",safetyExcluded:false};
     }
   })
-    .filter(x=>x.p && x.p.name && (Number(String(x.p.area??"").replace(",","."))||1)>0 && !x.safetyExcluded)
+    .filter(x=>x.p && x.p.name && (Number(String(x.p.area??"").replace(",","."))||1)>0 && !x.safetyExcluded && !x.climateExcluded)
     .filter(x=>!tbpaSafetyStatus(x.p,f).exclude)
     .sort((a,b)=>b.score-a.score);
 
@@ -1106,53 +1020,8 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 (function(){
   
 function tbpaClimateRegionLabel(profileId, fallback){
-  const lang=(window.TBPA_DATA && TBPA_DATA.language) ? TBPA_DATA.language : 'nl';
-  if(lang==='nl') return fallback;
-  const labels={
-    en:{
-      NL_WEST:'Western Netherlands',NL_NORTH:'Northern Netherlands',NL_EAST:'Eastern Netherlands',NL_SOUTH:'Southern Netherlands',
-      BE_COAST:'Belgian Coast',BE_CENTER:'Central Belgium',BE_ARDENNES:'Belgian Ardennes',
-      DE_NORTHWEST:'Northwestern Germany',DE_NORTH:'Northern Germany',DE_EAST:'Eastern Germany',DE_WEST:'Western Germany',DE_CENTER:'Central Germany',DE_SOUTHWEST:'Southwestern Germany',DE_SOUTHEAST:'Southeastern Germany',DE_ALPINE:'German Alpine region',
-      FR_NORTHWEST:'Northwestern France',FR_NORTH:'Northern France',FR_NORTHEAST:'Northeastern France',FR_WEST:'Western France',FR_CENTER:'Central France',FR_SOUTHWEST:'Southwestern France',FR_SOUTHEAST:'Southeastern France',FR_MEDITERRANEAN:'Mediterranean France',FR_ALPINE:'French Alps',FR_CORSICA:'Corsica',
-      LU_CENTER:'Luxembourg',AT_EAST:'Eastern Austria',AT_NORTH:'Northern Austria',AT_ALPINE:'Austrian Alps',AT_SOUTH:'Southern Austria',
-      CH_WEST:'Western Switzerland',CH_CENTRAL:'Central Switzerland',CH_ALPINE:'Swiss Alps',CH_EAST:'Eastern Switzerland',
-      ES_ATLANTIC:'Atlantic Spain',ES_INTERIOR:'Inland Spain',ES_MEDITERRANEAN:'Mediterranean Spain',ES_SOUTH:'Southern Spain',ES_ISLANDS:'Spanish Islands',
-      PT_NORTH:'Northern Portugal',PT_CENTER:'Central Portugal',PT_SOUTH:'Southern Portugal',PT_ISLANDS:'Portuguese Islands',
-      IT_NORTH:'Northern Italy',IT_CENTER:'Central Italy',IT_SOUTH:'Southern Italy',IT_ISLANDS:'Italian Islands',IT_ALPINE:'Italian Alps',
-      GB_GENERIC:'United Kingdom',IE_GENERIC:'Ireland',DK_EAST:'Eastern Denmark',DK_WEST:'Western Denmark',
-      NO_SOUTH:'Southern/Eastern Norway',NO_WEST:'Western Norway',NO_CENTRAL:'Central Norway',NO_NORTH:'Northern Norway',
-      SE_SOUTH:'Southern Sweden',SE_CENTRAL:'Central Sweden',SE_NORTH:'Northern Sweden',FI_SOUTH:'Southern Finland',FI_CENTRAL:'Central Finland',FI_NORTH:'Northern Finland'
-    },
-    fr:{
-      NL_WEST:'Ouest des Pays-Bas',NL_NORTH:'Nord des Pays-Bas',NL_EAST:'Est des Pays-Bas',NL_SOUTH:'Sud des Pays-Bas',
-      BE_COAST:'Côte belge',BE_CENTER:'Belgique centrale',BE_ARDENNES:'Ardennes belges',
-      DE_NORTHWEST:'Nord-ouest de l’Allemagne',DE_NORTH:'Nord de l’Allemagne',DE_EAST:'Est de l’Allemagne',DE_WEST:'Ouest de l’Allemagne',DE_CENTER:'Allemagne centrale',DE_SOUTHWEST:'Sud-ouest de l’Allemagne',DE_SOUTHEAST:'Sud-est de l’Allemagne',DE_ALPINE:'Région alpine allemande',
-      FR_NORTHWEST:'Nord-ouest de la France',FR_NORTH:'Nord de la France',FR_NORTHEAST:'Nord-est de la France',FR_WEST:'Ouest de la France',FR_CENTER:'Centre de la France',FR_SOUTHWEST:'Sud-ouest de la France',FR_SOUTHEAST:'Sud-est de la France',FR_MEDITERRANEAN:'France méditerranéenne',FR_ALPINE:'Alpes françaises',FR_CORSICA:'Corse',
-      LU_CENTER:'Luxembourg',AT_EAST:'Est de l’Autriche',AT_NORTH:'Nord de l’Autriche',AT_ALPINE:'Alpes autrichiennes',AT_SOUTH:'Sud de l’Autriche',
-      CH_WEST:'Ouest de la Suisse',CH_CENTRAL:'Suisse centrale',CH_ALPINE:'Alpes suisses',CH_EAST:'Est de la Suisse',
-      ES_ATLANTIC:'Espagne atlantique',ES_INTERIOR:'Intérieur de l’Espagne',ES_MEDITERRANEAN:'Espagne méditerranéenne',ES_SOUTH:'Sud de l’Espagne',ES_ISLANDS:'Îles espagnoles',
-      PT_NORTH:'Nord du Portugal',PT_CENTER:'Centre du Portugal',PT_SOUTH:'Sud du Portugal',PT_ISLANDS:'Îles portugaises',
-      IT_NORTH:'Nord de l’Italie',IT_CENTER:'Centre de l’Italie',IT_SOUTH:'Sud de l’Italie',IT_ISLANDS:'Îles italiennes',IT_ALPINE:'Alpes italiennes',
-      GB_GENERIC:'Royaume-Uni',IE_GENERIC:'Irlande',DK_EAST:'Est du Danemark',DK_WEST:'Ouest du Danemark',
-      NO_SOUTH:'Sud/est de la Norvège',NO_WEST:'Ouest de la Norvège',NO_CENTRAL:'Norvège centrale',NO_NORTH:'Nord de la Norvège',
-      SE_SOUTH:'Sud de la Suède',SE_CENTRAL:'Suède centrale',SE_NORTH:'Nord de la Suède',FI_SOUTH:'Sud de la Finlande',FI_CENTRAL:'Finlande centrale',FI_NORTH:'Nord de la Finlande'
-    },
-    de:{
-      NL_WEST:'Westniederlande',NL_NORTH:'Nordniederlande',NL_EAST:'Ostniederlande',NL_SOUTH:'Südniederlande',
-      BE_COAST:'Belgische Küste',BE_CENTER:'Zentralbelgien',BE_ARDENNES:'Belgische Ardennen',
-      DE_NORTHWEST:'Nordwestdeutschland',DE_NORTH:'Norddeutschland',DE_EAST:'Ostdeutschland',DE_WEST:'Westdeutschland',DE_CENTER:'Mitteldeutschland',DE_SOUTHWEST:'Südwestdeutschland',DE_SOUTHEAST:'Südostdeutschland',DE_ALPINE:'Deutsche Alpenregion',
-      FR_NORTHWEST:'Nordwestfrankreich',FR_NORTH:'Nordfrankreich',FR_NORTHEAST:'Nordostfrankreich',FR_WEST:'Westfrankreich',FR_CENTER:'Zentralfrankreich',FR_SOUTHWEST:'Südwestfrankreich',FR_SOUTHEAST:'Südostfrankreich',FR_MEDITERRANEAN:'Mediterranes Frankreich',FR_ALPINE:'Französische Alpen',FR_CORSICA:'Korsika',
-      LU_CENTER:'Luxemburg',AT_EAST:'Ostösterreich',AT_NORTH:'Nordösterreich',AT_ALPINE:'Österreichische Alpen',AT_SOUTH:'Südösterreich',
-      CH_WEST:'Westschweiz',CH_CENTRAL:'Zentralschweiz',CH_ALPINE:'Schweizer Alpen',CH_EAST:'Ostschweiz',
-      ES_ATLANTIC:'Atlantisches Spanien',ES_INTERIOR:'Spanisches Binnenland',ES_MEDITERRANEAN:'Mediterranes Spanien',ES_SOUTH:'Südspanien',ES_ISLANDS:'Spanische Inseln',
-      PT_NORTH:'Nordportugal',PT_CENTER:'Zentralportugal',PT_SOUTH:'Südportugal',PT_ISLANDS:'Portugiesische Inseln',
-      IT_NORTH:'Norditalien',IT_CENTER:'Mittelitalien',IT_SOUTH:'Süditalien',IT_ISLANDS:'Italienische Inseln',IT_ALPINE:'Italienische Alpen',
-      GB_GENERIC:'Vereinigtes Königreich',IE_GENERIC:'Irland',DK_EAST:'Ostdänemark',DK_WEST:'Westdänemark',
-      NO_SOUTH:'Süd-/Ostnorwegen',NO_WEST:'Westnorwegen',NO_CENTRAL:'Mittelnorwegen',NO_NORTH:'Nordnorwegen',
-      SE_SOUTH:'Südschweden',SE_CENTRAL:'Mittelschweden',SE_NORTH:'Nordschweden',FI_SOUTH:'Südfinnland',FI_CENTRAL:'Mittelfinnland',FI_NORTH:'Nordfinnland'
-    }
-  };
-  return (labels[lang] && labels[lang][profileId]) ? labels[lang][profileId] : fallback;
+  const labels=(window.TBPA_DATA&&TBPA_DATA.regionLabels)||{};
+  return labels[profileId]||tbpaTranslateTextValue(fallback);
 }
 
 function tbpaClimateProfileLabel(label){
@@ -1163,13 +1032,21 @@ function tbpaClimateProfileLabel(label){
     fr:{'Koel klimaat':'Climat frais','Gematigd koel klimaat':'Climat tempéré frais','Gematigd en droger klimaat':'Climat tempéré et plus sec','Gematigd klimaat':'Climat tempéré','Warm en droog klimaat':'Climat chaud et sec','Warm klimaat':'Climat chaud','Warm en vochtig klimaat':'Climat chaud et humide'},
     de:{'Koel klimaat':'Kühles Klima','Gematigd koel klimaat':'Gemäßigt kühles Klima','Gematigd en droger klimaat':'Gemäßigtes und trockeneres Klima','Gematigd klimaat':'Gemäßigtes Klima','Warm en droog klimaat':'Warmes und trockenes Klima','Warm klimaat':'Warmes Klima','Warm en vochtig klimaat':'Warmes und feuchtes Klima'}
   };
+  const extra={
+    sv:['Svalt klimat','Svalt tempererat klimat','Tempererat och torrare klimat','Tempererat klimat','Varmt och torrt klimat','Varmt klimat','Varmt och fuktigt klimat'],
+    nb:['Kjølig klima','Kjølig temperert klima','Temperert og tørrere klima','Temperert klima','Varmt og tørt klima','Varmt klima','Varmt og fuktig klima'],
+    da:['Køligt klima','Køligt tempereret klima','Tempereret og tørrere klima','Tempereret klima','Varmt og tørt klima','Varmt klima','Varmt og fugtigt klima'],
+    es:['Clima fresco','Clima templado fresco','Clima templado y más seco','Clima templado','Clima cálido y seco','Clima cálido','Clima cálido y húmedo']
+  };
+  const keys=['Koel klimaat','Gematigd koel klimaat','Gematigd en droger klimaat','Gematigd klimaat','Warm en droog klimaat','Warm klimaat','Warm en vochtig klimaat'];
+  if(extra[lang] && keys.includes(label)) return extra[lang][keys.indexOf(label)];
   return (labels[lang] && labels[lang][label]) ? labels[lang][label] : label;
 }
 
 function tbpaClimateUnit(kind){
   const lang=(window.TBPA_DATA && TBPA_DATA.language) ? TBPA_DATA.language : 'nl';
-  if(kind==='precip') return lang==='en'?'mm/year':(lang==='fr'?'mm/an':(lang==='de'?'mm/Jahr':'mm/jaar'));
-  if(kind==='wind') return lang==='en'?'km/h':(lang==='fr'?'km/h':(lang==='de'?'km/h':'km/u'));
+  if(kind==='precip') return ({nl:'mm/jaar',en:'mm/year',fr:'mm/an',de:'mm/Jahr',sv:'mm/år',nb:'mm/år',da:'mm/år',es:'mm/año'}[lang]||'mm/year');
+  if(kind==='wind') return lang==='nl'?'km/u':'km/h';
   return '';
 }
 
@@ -1210,22 +1087,20 @@ function tbpaClimateLookup(){
       status.className='tbpa-climate-status';
       var regionLabel=tbpaClimateRegionLabel(c.profile_id, l.region || l.name || 'onbekend');
       var profileLabel=tbpaClimateProfileLabel(c.profile);
-      var lines='<strong>Klimaatprofiel bepaald</strong><br>'+
-        'Regio: '+escapeHtml(regionLabel)+elev+'<br>'+
-        'Profiel: '+escapeHtml(profileLabel);
-      if(c.temperature_mean !== null) lines+='<br>Gemiddelde temperatuur: '+escapeHtml(c.temperature_mean)+' °C';
-      if(c.temperature_min !== null) lines+='<br>Laagste gemeten daggemiddelde: '+escapeHtml(c.temperature_min)+' °C';
-      if(c.temperature_max !== null) lines+='<br>Hoogste gemeten daggemiddelde: '+escapeHtml(c.temperature_max)+' °C';
-      if(c.precipitation !== null) lines+='<br>Neerslag: '+escapeHtml(c.precipitation)+' '+tbpaClimateUnit('precip');
-      if(c.wind !== null) lines+='<br>Gemiddelde windsnelheid: '+escapeHtml(c.wind)+' '+tbpaClimateUnit('wind');
+      var lines='<strong>'+escapeHtml(tbpaClimateTerm(0,'Klimaatprofiel bepaald'))+'</strong><br>'+
+        escapeHtml(tbpaClimateTerm(1,'Regio'))+': '+escapeHtml(regionLabel)+elev+'<br>'+
+        escapeHtml(tbpaClimateTerm(2,'Profiel'))+': '+escapeHtml(profileLabel);
+      if(c.temperature_mean !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(3,'Gemiddelde temperatuur'))+': '+escapeHtml(c.temperature_mean)+' °C';
+      if(c.temperature_min !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(4,'Laagste gemeten daggemiddelde'))+': '+escapeHtml(c.temperature_min)+' °C';
+      if(c.temperature_max !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(5,'Hoogste gemeten daggemiddelde'))+': '+escapeHtml(c.temperature_max)+' °C';
+      if(c.precipitation !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(6,'Neerslag'))+': '+escapeHtml(c.precipitation)+' '+tbpaClimateUnit('precip');
+      if(c.wind !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(7,'Gemiddelde windsnelheid'))+': '+escapeHtml(c.wind)+' '+tbpaClimateUnit('wind');
       if(c.weather_error){
-        lines+='<br><small>Klimaatwaarden konden tijdelijk niet worden opgehaald. De locatie is wel bepaald.</small>';
-      } else { 
-        if(c.weather_error || (c.temperature_mean===null && c.precipitation===null && c.wind===null)){
-          lines+='<br><small>De klimaatwaarden zijn momenteel niet beschikbaar. De locatie is wel bepaald.</small>';
-        } else {
-          lines+='<br><small>Bron: '+escapeHtml(c.data_source||'klimaatdata')+' · Referentieperiode: 1991–2020. Volledig ingevulde plant-klimaatgegevens worden voor 20% meegenomen in de plantenscore.</small>';
-        }
+        lines+='<br><small>'+escapeHtml(tbpaClimateTerm(8,'Klimaatwaarden konden tijdelijk niet worden opgehaald. De locatie is wel bepaald.'))+'</small>';
+      } else if(c.temperature_mean===null && c.precipitation===null && c.wind===null){
+        lines+='<br><small>'+escapeHtml(tbpaClimateTerm(9,'De klimaatwaarden zijn momenteel niet beschikbaar. De locatie is wel bepaald.'))+'</small>';
+      } else {
+        lines+='<br><small>'+escapeHtml(tbpaClimateTerm(10,'Bron'))+': '+escapeHtml(c.data_source||tbpaClimateTerm(13,'klimaatdata'))+' · '+escapeHtml(tbpaClimateTerm(11,'Referentieperiode'))+': '+escapeHtml(c.data_period||tbpaI18n('regionalClimateProfile','Regional climate profile'))+'. '+escapeHtml(tbpaClimateTerm(12,'Volledig ingevulde plant-klimaatgegevens worden voor 35% meegenomen in de plantenscore.'))+'</small>';
       }
       status.innerHTML=lines; app._tbpaClimate = res.data.climate; app._tbpaClimate=res.data.climate;
     }).catch(function(){
@@ -1261,7 +1136,7 @@ document.addEventListener('DOMContentLoaded', function(){
     mutations.forEach(function(m){
       m.addedNodes.forEach(function(node){
         if(node.nodeType===1) tbpaTranslateFrontend(node);
-        else if(node.nodeType===3 && node.parentElement) {
+        else if(node.nodeType===3 && node.parentElement && !node.parentElement.closest('[data-tbpa-localized],.tbpa-card h3,.tbpa-card > p,.tbpa-top20-option,.tbpa-combination-row,textarea,script,style')) {
           const t=tbpaTranslateTextValue(node.nodeValue);
           if(t!==node.nodeValue) node.nodeValue=t;
         }
@@ -1273,22 +1148,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 function tbpaPlantDisplayTranslation(plant, index) {
-  if (!plant || !window.TBPA_DATA || !TBPA_DATA.plantI18n) return plant;
-  const id=String((plant.id!==undefined && plant.id!==null) ? plant.id : index);
-  let tr=TBPA_DATA.plantI18n[id];
-  if(!tr && plant.name) {
-    Object.keys(TBPA_DATA.plantI18n).some(function(k){
-      const c=TBPA_DATA.plantI18n[k];
-      if(c && c.sourceName===plant.name){ tr=c; return true; }
-      return false;
-    });
-  }
-  if(!tr) return plant;
-  const copy=Object.assign({},plant);
-  copy._tbpaSourceName = tr.sourceName || plant.name || '';
-  if(tr.name && Object.prototype.hasOwnProperty.call(copy,'name')) copy.name=tr.name;
-  if(tr.values) Object.keys(tr.values).forEach(function(k){ if(Object.prototype.hasOwnProperty.call(copy,k)) copy[k]=tr.values[k]; });
-  return copy;
+  // Server output is localized by core/add-on identity, never by matching names.
+  return plant;
 }
 
 
@@ -1332,9 +1193,9 @@ document.addEventListener('DOMContentLoaded', function(){
   if (!select) return;
   var match = document.cookie.match(/(?:^|;\s*)tbpa_frontend_lang=([^;]+)/);
   var saved = match ? decodeURIComponent(match[1]) : '';
-  select.value = /^(nl|en|fr|de)$/.test(saved) ? saved : '';
+  select.value = /^(nl|en|fr|de|sv|nb|da|es)$/.test(saved) ? saved : '';
   select.addEventListener('change', function(){
-    if (/^(nl|en|fr|de)$/.test(this.value)) {
+    if (/^(nl|en|fr|de|sv|nb|da|es)$/.test(this.value)) {
       document.cookie = 'tbpa_frontend_lang=' + encodeURIComponent(this.value) + '; Max-Age=31536000; Path=/; SameSite=Lax';
     } else {
       document.cookie = 'tbpa_frontend_lang=; Max-Age=0; Path=/; SameSite=Lax';
@@ -1359,6 +1220,11 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   // Sort actual countries alphabetically in the active frontend language.
+  // Use country codes, never the displayed name, as the translation identity.
+  Array.from(select.options).forEach(function(option){
+    const labels=(window.TBPA_DATA&&TBPA_DATA.countryLabels)||{};
+    if(labels[option.value]){option.textContent=labels[option.value];option.setAttribute('data-tbpa-localized','1');}
+  });
   var countryOptions = Array.prototype.slice.call(select.querySelectorAll('option')).filter(function(option){
     return option.value !== '';
   });
@@ -1389,34 +1255,3 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 
-/* FloraSelector Pro Projects - DEV16 native WordPress customer accounts, no PIN, in-page modal UI + logout */
-document.addEventListener('DOMContentLoaded',function(){
- const app=document.querySelector('[data-tbpa]'); if(!app||!window.TBPA_DATA||!TBPA_DATA.projects||!TBPA_DATA.projects.enabled)return;
- const cfg=TBPA_DATA.projects, t=cfg.i18n||{}, saveBtn=app.querySelector('.tbpa-project-save'), openBtns=Array.from(app.querySelectorAll('.tbpa-project-open')), registerBtns=Array.from(app.querySelectorAll('.tbpa-project-register')), loginBtns=Array.from(app.querySelectorAll('.tbpa-project-login')), status=app.querySelector('.tbpa-project-status'), accountState=app.querySelector('.tbpa-project-account-state');
- function post(action,data){const body=new URLSearchParams(Object.assign({action:action,nonce:cfg.nonce},data||{}));return fetch(TBPA_DATA.ajaxUrl,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},body:body.toString(),redirect:'follow'}).then(async r=>{const text=await r.text();let x;try{x=JSON.parse(text);}catch(e){throw new Error('FloraSelector received an invalid server response. Please reload the page and try again.');}if(x===-1)throw new Error(t.sessionExpired||'Your FloraSelector session could not be verified. Please log in again.');if(!x||typeof x.success==='undefined')throw new Error('FloraSelector received an invalid project response.');if(!x.success)throw new Error((x.data&&x.data.message)||'Project action failed.');return x.data;});}
- function snapshot(){const fields={};app.querySelectorAll('input[name],select[name],textarea[name]').forEach(el=>{if(el.closest('.tbpa-project-modal'))return;if(el.type==='checkbox'||el.type==='radio'){if(!fields[el.name])fields[el.name]=[];if(el.checked)fields[el.name].push(el.value);}else fields[el.name]=el.value;});return{version:4,fields:fields,summary:(app.querySelector('.tbpa-summary')||{}).textContent||'',results_html:(app.querySelector('.tbpa-results-list')||{}).innerHTML||'',combination_html:(app.querySelector('.tbpa-combination-result')||{}).innerHTML||'',saved_at:new Date().toISOString()};}
- function restore(d){if(!d||!d.fields)return;Object.keys(d.fields).forEach(n=>{app.querySelectorAll('[name="'+CSS.escape(n)+'"]').forEach(el=>{const v=d.fields[n];if(el.type==='checkbox'||el.type==='radio')el.checked=Array.isArray(v)&&v.indexOf(el.value)>=0;else el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));});});const s=app.querySelector('.tbpa-summary'),r=app.querySelector('.tbpa-results-list'),c=app.querySelector('.tbpa-combination-result');if(s)s.textContent=d.summary||'';if(r)r.innerHTML=d.results_html||'';if(c)c.innerHTML=d.combination_html||'';app.querySelectorAll('.tbpa-step').forEach(x=>x.classList.remove('is-active'));const step=app.querySelector('[data-step="4"]');if(step)step.classList.add('is-active');window.scrollTo({top:app.getBoundingClientRect().top+window.scrollY-20,behavior:'smooth'});}
- function setAccount(d){cfg.loggedIn=true;cfg.customerName=d.name||'';cfg.customerEmail=d.email||'';if(d.nonce)cfg.nonce=d.nonce;if(accountState)accountState.textContent=(cfg.customerName||cfg.customerEmail)?('✓ '+(cfg.customerName||cfg.customerEmail)):'';}
- function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
- let modal=app.querySelector('.tbpa-project-modal');
- if(!modal){modal=document.createElement('div');modal.className='tbpa-project-modal';modal.hidden=true;modal.innerHTML='<div class="tbpa-project-modal-backdrop" data-close="1"></div><div class="tbpa-project-dialog" role="dialog" aria-modal="true" aria-labelledby="tbpa-project-dialog-title"><button type="button" class="tbpa-project-dialog-x" data-close="1" aria-label="'+esc(t.close||'Close')+'">×</button><h2 id="tbpa-project-dialog-title"></h2><div class="tbpa-project-dialog-body"></div></div>';app.appendChild(modal);modal.addEventListener('click',e=>{if(e.target&&e.target.getAttribute('data-close')==='1')closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});}
- const title=modal.querySelector('#tbpa-project-dialog-title'), body=modal.querySelector('.tbpa-project-dialog-body');
- function closeModal(){modal.hidden=true;body.innerHTML='';document.body.classList.remove('tbpa-project-modal-open');}
- function showModal(head,html){title.textContent=head||'';body.innerHTML=html;modal.hidden=false;document.body.classList.add('tbpa-project-modal-open');const f=body.querySelector('input,button,select,textarea');if(f)setTimeout(()=>f.focus(),20);}
- function errorBox(msg){const e=body.querySelector('.tbpa-project-form-error');if(e){e.textContent=msg||'';e.hidden=!msg;}}
- function accountChoice(after){showModal(t.accountNeeded||'FloraSelector account','<p>'+esc(t.accountNeeded||'Create an account or log in to save your projects.')+'</p><div class="tbpa-project-choice"><button type="button" class="tbpa-project-register-choice">'+esc(t.register||'Create account')+'</button><button type="button" class="tbpa-project-login-choice">'+esc(t.login||'Log in')+'</button></div>');body.querySelector('.tbpa-project-register-choice').onclick=()=>showRegister(after);body.querySelector('.tbpa-project-login-choice').onclick=()=>showLogin(after);}
- function showRegister(after){showModal(t.registerTitle||t.register||'Create account','<p>'+esc(t.registerHelp||'Registration is required to save and reopen your projects.')+'</p><form class="tbpa-project-form"><label>'+esc(t.name||'Name')+'<input name="name" type="text" autocomplete="name" required></label><label>'+esc(t.email||'Email address')+'<input name="email" type="email" autocomplete="email" required></label><label>'+esc(t.password||'Password')+'<input name="password" type="password" autocomplete="new-password" minlength="8" required><small>Minimum 8 characters</small></label><div class="tbpa-project-form-error" hidden></div><div class="tbpa-project-form-actions"><button type="submit">'+esc(t.register||'Create account')+'</button><button type="button" class="tbpa-project-secondary" data-close="1">'+esc(t.cancel||'Cancel')+'</button></div></form>');const f=body.querySelector('form');f.onsubmit=e=>{e.preventDefault();errorBox('');const fd=new FormData(f);post('tbpa_project_register',{name:fd.get('name'),email:fd.get('email'),password:fd.get('password')}).then(d=>{setAccount(d);closeModal();if(status)status.textContent=t.registerSuccess||'';if(after)after();}).catch(err=>errorBox(err.message));};}
- function showForgotPassword(prefill){showModal(t.forgotTitle||'Reset password','<p>'+esc(t.forgotHelp||'Enter your email address to receive a password reset link.')+'</p><form class="tbpa-project-form"><label>'+esc(t.email||'Email address')+'<input name="email" type="email" autocomplete="email" required value="'+esc(prefill||'')+'"></label><div class="tbpa-project-form-error" hidden></div><div class="tbpa-project-form-success" hidden></div><div class="tbpa-project-form-actions"><button type="submit">'+esc(t.forgotSend||'Send reset link')+'</button><button type="button" class="tbpa-project-secondary tbpa-project-back-login">'+esc(t.login||'Log in')+'</button></div></form>');const f=body.querySelector('form');body.querySelector('.tbpa-project-back-login').onclick=()=>showLogin();f.onsubmit=e=>{e.preventDefault();errorBox('');const fd=new FormData(f),submit=f.querySelector('button[type="submit"]');submit.disabled=true;post('tbpa_project_forgot_password',{email:fd.get('email')}).then(d=>{const ok=body.querySelector('.tbpa-project-form-success');if(ok){ok.textContent=d.message||t.forgotSent||'If the account exists, a reset link has been sent.';ok.hidden=false;}submit.disabled=false;}).catch(err=>{submit.disabled=false;errorBox(err.message);});};}
- function showLogin(after){showModal(t.loginTitle||t.login||'Log in','<form class="tbpa-project-form"><label>'+esc(t.email||'Email address')+'<input name="email" type="email" autocomplete="email" required></label><label>'+esc(t.password||'Password')+'<input name="password" type="password" autocomplete="current-password" required></label><button type="button" class="tbpa-project-forgot-link">'+esc(t.forgotPassword||'Forgot password?')+'</button><div class="tbpa-project-form-error" hidden></div><div class="tbpa-project-form-actions"><button type="submit">'+esc(t.login||'Log in')+'</button><button type="button" class="tbpa-project-secondary" data-close="1">'+esc(t.cancel||'Cancel')+'</button></div></form>');const f=body.querySelector('form');body.querySelector('.tbpa-project-forgot-link').onclick=()=>showForgotPassword((f.querySelector('[name="email"]')||{}).value||'');f.onsubmit=e=>{e.preventDefault();errorBox('');const fd=new FormData(f);post('tbpa_project_login',{email:fd.get('email'),password:fd.get('password')}).then(d=>{setAccount(d);closeModal();if(status)status.textContent=t.loginSuccess||'';if(after)after();}).catch(err=>errorBox(err.message));};}
- function requireAccount(after){if(cfg.loggedIn){after();return;}accountChoice(after);}
- function showSave(){showModal(t.saveTitle||t.save||'Save project','<form class="tbpa-project-form"><label>'+esc(t.projectName||'Project name')+'<input name="project_name" type="text" required></label><div class="tbpa-project-form-error" hidden></div><div class="tbpa-project-form-actions"><button type="submit">'+esc(t.save||'Save project')+'</button><button type="button" class="tbpa-project-secondary" data-close="1">'+esc(t.cancel||'Cancel')+'</button></div></form>');const f=body.querySelector('form');f.onsubmit=e=>{e.preventDefault();errorBox('');const name=new FormData(f).get('project_name');const loc=[(app.querySelector('[name="country"]')||{}).value||'',(app.querySelector('[name="postcode"]')||{}).value||''].filter(Boolean).join(' ');post('tbpa_project_save',{project_name:name,project_location:loc,language:TBPA_DATA.language||'',project_data:JSON.stringify(snapshot())}).then(d=>{closeModal();if(status)status.textContent=d.message||t.saved||'Project saved.';}).catch(err=>errorBox(err.message));};}
- function bindLogout(){const b=body.querySelector('[data-project-logout]');if(!b)return;b.onclick=()=>{b.disabled=true;post('tbpa_project_logout').then(()=>{cfg.loggedIn=false;cfg.customerName='';cfg.customerEmail='';if(accountState)accountState.textContent='';closeModal();window.location.reload();}).catch(err=>{b.disabled=false;errorBox(err.message);});};}
- function projectFooter(){return '<div class="tbpa-project-form-actions tbpa-project-list-footer"><button type="button" class="tbpa-project-secondary" data-close="1">'+esc(t.close||'Close')+'</button><button type="button" class="tbpa-project-logout-button" data-project-logout="1">'+esc(t.logout||'Log out')+'</button></div>';}
- function showProjects(){showModal(t.openTitle||t.open||'My projects','<div class="tbpa-project-loading">…</div>');post('tbpa_project_list').then(d=>{const ps=d.projects||[];if(!ps.length){body.innerHTML='<p>'+esc(t.noProjects||'You do not have any saved projects yet.')+'</p>'+projectFooter();bindLogout();return;}body.innerHTML='<div class="tbpa-project-list">'+ps.map(p=>'<div class="tbpa-project-list-item" data-project-row="'+Number(p.id)+'"><div><strong>'+esc(p.project_name)+'</strong>'+(p.project_location?'<small>'+esc(p.project_location)+'</small>':'')+(p.updated_at?'<small>'+esc(p.updated_at)+'</small>':'')+'</div><div class="tbpa-project-list-actions"><button type="button" data-project-open="'+Number(p.id)+'">'+esc(t.openButton||'Open')+'</button><button type="button" class="tbpa-project-delete-button" data-project-delete="'+Number(p.id)+'">'+esc(t.deleteButton||'Delete')+'</button></div></div>').join('')+'</div>'+projectFooter();bindLogout();body.querySelectorAll('[data-project-open]').forEach(b=>b.onclick=()=>{b.disabled=true;post('tbpa_project_get',{id:b.getAttribute('data-project-open')}).then(d2=>{if(d2&&d2.project){restore(d2.project.project_data);closeModal();if(status)status.textContent=(t.open||'Opened')+': '+d2.project.project_name;}}).catch(err=>{b.disabled=false;errorBox(err.message);});});body.querySelectorAll('[data-project-delete]').forEach(b=>b.onclick=()=>{const id=b.getAttribute('data-project-delete');if(!window.confirm(t.deleteConfirm||'Are you sure you want to delete this project?'))return;b.disabled=true;post('tbpa_project_delete',{id:id}).then(d2=>{const row=body.querySelector('[data-project-row="'+CSS.escape(String(id))+'"]');if(row)row.remove();if(status)status.textContent=d2.message||t.deleted||'Project deleted.';if(!body.querySelector('[data-project-row]')){body.innerHTML='<p>'+esc(t.noProjects||'You do not have any saved projects yet.')+'</p>'+projectFooter();bindLogout();}}).catch(err=>{b.disabled=false;window.alert(err.message);});});}).catch(err=>{body.innerHTML='<div class="tbpa-project-form-error">'+esc(err.message)+'</div>';});}
- app.querySelectorAll('.tbpa-project-account-home,.tbpa-project-actions').forEach(el=>{el.hidden=false;el.style.display='';});
- registerBtns.forEach(b=>b.addEventListener('click',()=>showRegister()));
- loginBtns.forEach(b=>b.addEventListener('click',()=>showLogin()));
- if(cfg.loggedIn)setAccount({name:cfg.customerName,email:cfg.customerEmail,nonce:cfg.nonce});
- if(saveBtn)saveBtn.addEventListener('click',()=>requireAccount(showSave));
- openBtns.forEach(openBtn=>openBtn.addEventListener('click',()=>requireAccount(showProjects)));
-});
