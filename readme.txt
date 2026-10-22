@@ -4,7 +4,7 @@ Tags: plants, garden, plant advisor, climate, flora
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,10 @@ No. The commercial editions are distributed separately and their premium impleme
 FloraSelector Free supports Unlimited custom plants and custom images.
 
 == Changelog ==
+
+= 1.0.8 =
+* Security hardening: enforce size and ZIP-entry limits for admin CSV, postal code and backup imports.
+
 
 = 1.0.7 =
 * FloraSelector now supports eight languages: Dutch, English, German, French, Spanish, Norwegian (Bokmål), Swedish and Danish.
