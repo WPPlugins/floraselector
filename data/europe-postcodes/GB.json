@@ -1,0 +1,1 @@
+{"version":"1.0","country":"GB","country_name":"Verenigd Koninkrijk","source":"FloraSelector Europe Starter regional postcode climate mapping","mapping_level":"postcode prefix / regional","validation_regex":"^(GIR ?0AA|[A-Z]{1,2}[0-9][0-9A-Z]?(?: ?[0-9][A-Z]{2})?)$","default_profile":"GB_GENERIC","lat":54.0,"lon":-2.0,"records":{},"prefix_rules":[]}

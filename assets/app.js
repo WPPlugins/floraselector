@@ -1058,6 +1058,7 @@ function tbpaClimateLookup(){
     var status=app.querySelector('#tbpa-climate-status');
     if(!country || !postcode || !status) return;
 
+    app._tbpaClimate=null;
     var value=postcode.value.trim();
     if(!country.value){ status.innerHTML=''; status.className='tbpa-climate-status'; return; }
     if(value.length < 2){ status.innerHTML=''; status.className='tbpa-climate-status'; return; }
@@ -1086,23 +1087,9 @@ function tbpaClimateLookup(){
       var elev=l.elevation !== null ? ' · '+l.elevation+' m' : '';
       status.className='tbpa-climate-status';
       var regionLabel=tbpaClimateRegionLabel(c.profile_id, l.region || l.name || 'onbekend');
-      var profileLabel=tbpaClimateProfileLabel(c.profile);
-      var lines='<strong>'+escapeHtml(tbpaClimateTerm(0,'Klimaatprofiel bepaald'))+'</strong><br>'+
-        escapeHtml(tbpaClimateTerm(1,'Regio'))+': '+escapeHtml(regionLabel)+elev+'<br>'+
-        escapeHtml(tbpaClimateTerm(2,'Profiel'))+': '+escapeHtml(profileLabel);
-      if(c.temperature_mean !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(3,'Gemiddelde temperatuur'))+': '+escapeHtml(c.temperature_mean)+' °C';
-      if(c.temperature_min !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(4,'Laagste gemeten daggemiddelde'))+': '+escapeHtml(c.temperature_min)+' °C';
-      if(c.temperature_max !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(5,'Hoogste gemeten daggemiddelde'))+': '+escapeHtml(c.temperature_max)+' °C';
-      if(c.precipitation !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(6,'Neerslag'))+': '+escapeHtml(c.precipitation)+' '+tbpaClimateUnit('precip');
-      if(c.wind !== null) lines+='<br>'+escapeHtml(tbpaClimateTerm(7,'Gemiddelde windsnelheid'))+': '+escapeHtml(c.wind)+' '+tbpaClimateUnit('wind');
-      if(c.weather_error){
-        lines+='<br><small>'+escapeHtml(tbpaClimateTerm(8,'Klimaatwaarden konden tijdelijk niet worden opgehaald. De locatie is wel bepaald.'))+'</small>';
-      } else if(c.temperature_mean===null && c.precipitation===null && c.wind===null){
-        lines+='<br><small>'+escapeHtml(tbpaClimateTerm(9,'De klimaatwaarden zijn momenteel niet beschikbaar. De locatie is wel bepaald.'))+'</small>';
-      } else {
-        lines+='<br><small>'+escapeHtml(tbpaClimateTerm(10,'Bron'))+': '+escapeHtml(c.data_source||tbpaClimateTerm(13,'klimaatdata'))+' · '+escapeHtml(tbpaClimateTerm(11,'Referentieperiode'))+': '+escapeHtml(c.data_period||tbpaI18n('regionalClimateProfile','Regional climate profile'))+'. '+escapeHtml(tbpaClimateTerm(12,'Volledig ingevulde plant-klimaatgegevens worden voor 35% meegenomen in de plantenscore.'))+'</small>';
-      }
-      status.innerHTML=lines; app._tbpaClimate = res.data.climate; app._tbpaClimate=res.data.climate;
+      var label=({nl:'Regio',en:'Region',de:'Region',fr:'Région',es:'Región',sv:'Region',nb:'Region',da:'Region'})[TBPA_DATA.language]||'Region';
+      var lines=escapeHtml(label)+': '+escapeHtml(regionLabel);
+      status.innerHTML=lines; app._tbpaClimate = res.data.climate;
     }).catch(function(){
       status.className='tbpa-climate-status is-error';
       status.textContent=tbpaTranslateTextValue('De klimaatbepaling is tijdelijk niet beschikbaar. Je kunt de vragen verder invullen.');

@@ -14,7 +14,7 @@ function tbpa_translation_data($file) {
 }
 function tbpa_ui_dictionary($section, $lang) {
     $data = tbpa_translation_data('ui-i18n');
-    return isset($data[$section][$lang]) ? $data[$section][$lang] : array();
+    return isset($data[$section][$lang]) ? $data[$section][$lang] : ($data[$section]['en'] ?? array());
 }
 function tbpa_display_phrase_map($lang) {
     $rows = tbpa_translation_data('display-i18n');

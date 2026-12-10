@@ -1,0 +1,1 @@
+{"version":"1.0","country":"LU","country_name":"Luxemburg","source":"FloraSelector Europe Starter regional postcode climate mapping","mapping_level":"postcode prefix / regional","validation_regex":"^(L[- ]?)?[0-9]{4}$","default_profile":"LU_CENTER","lat":49.815,"lon":6.129,"records":{},"prefix_rules":[]}

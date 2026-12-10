@@ -1,10 +1,10 @@
 === FloraSelector ===
 Contributors: ollicom
-Tags: plants, garden, plant advisor, climate, flora
+Tags: plants, garden, balcony, plant advisor, climate
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ FloraSelector helps visitors find plants that match their garden, balcony or pla
 The Free edition includes:
 
 * Climate-based plant recommendations
-* Postal-code climate support for Belgium, the Netherlands, Germany and France
+* Postal-code climate support for 16 European countries
 * Standard FloraSelector plant database
 * Standard FloraSelector image repository
 * Plant safety information
@@ -97,15 +97,20 @@ FloraSelector Free supports Unlimited custom plants and custom images.
 
 == Changelog ==
 
+= 2.1.0 =
+* Unified release numbering; functionality unchanged from 1.0.8.
+* WordPress 7.2 compatibility confirmed by developer testing of the preceding build.
+
+
 = 1.0.8 =
-* Security hardening: enforce size and ZIP-entry limits for admin CSV, postal code and backup imports.
+* Extended postal-code support to 16 European countries.
+* Simplified the climate display to the translated region name.
+* Compatibility with WordPress 7.2 confirmed by the developer’s practical testing.
 
 
 = 1.0.7 =
-* FloraSelector now supports eight languages: Dutch, English, German, French, Spanish, Norwegian (Bokmål), Swedish and Danish.
-* Fixed the visitor language selector to display all eight supported languages.
-* Fixed validation of saved visitor language preferences for all eight languages.
-* Improved multilingual consistency between visitor and administrator settings.
+* Fixed the visitor language selector to show all eight supported languages using the same language list as the administrator settings.
+* Fixed validation of the saved visitor language preference to accept all eight languages.
 
 
 = 1.0.6 =

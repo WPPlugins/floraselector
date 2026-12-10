@@ -1,1 +1,2930 @@
-{"version":"1.0","source":"GeoNames postcode structure + regional climate calibration","source_license":"GeoNames CC BY 4.0; regional climate values are plugin calibration values, not official climate normals","profiles":{"NL_WEST":{"region":"Nederland West","temperature_mean":11.0,"temperature_min":-2.0,"temperature_max":28.0,"precipitation":850,"wind":16},"NL_NORTH":{"region":"Nederland Noord","temperature_mean":10.5,"temperature_min":-3.0,"temperature_max":27.0,"precipitation":850,"wind":18},"NL_EAST":{"region":"Nederland Oost","temperature_mean":10.8,"temperature_min":-4.0,"temperature_max":29.0,"precipitation":800,"wind":12},"NL_SOUTH":{"region":"Nederland Zuid","temperature_mean":11.2,"temperature_min":-3.0,"temperature_max":30.0,"precipitation":800,"wind":12},"BE_COAST":{"region":"België Kust","temperature_mean":11.5,"temperature_min":-1.0,"temperature_max":27.0,"precipitation":800,"wind":19},"BE_CENTER":{"region":"België Centraal","temperature_mean":10.8,"temperature_min":-3.0,"temperature_max":29.0,"precipitation":850,"wind":12},"BE_ARDENNES":{"region":"België Ardennen","temperature_mean":9.5,"temperature_min":-7.0,"temperature_max":27.0,"precipitation":1100,"wind":10},"DE_NORTHWEST":{"region":"Duitsland Noordwest","temperature_mean":10.5,"temperature_min":-3.0,"temperature_max":28.0,"precipitation":800,"wind":15},"DE_NORTH":{"region":"Duitsland Noord","temperature_mean":9.8,"temperature_min":-4.0,"temperature_max":27.0,"precipitation":700,"wind":15},"DE_EAST":{"region":"Duitsland Oost","temperature_mean":10.0,"temperature_min":-6.0,"temperature_max":30.0,"precipitation":600,"wind":11},"DE_WEST":{"region":"Duitsland West","temperature_mean":10.8,"temperature_min":-3.0,"temperature_max":30.0,"precipitation":800,"wind":9},"DE_CENTER":{"region":"Duitsland Centraal","temperature_mean":10.2,"temperature_min":-6.0,"temperature_max":30.0,"precipitation":700,"wind":9},"DE_SOUTHWEST":{"region":"Duitsland Zuidwest","temperature_mean":11.0,"temperature_min":-5.0,"temperature_max":31.0,"precipitation":850,"wind":8},"DE_SOUTHEAST":{"region":"Duitsland Zuidoost","temperature_mean":9.8,"temperature_min":-8.0,"temperature_max":30.0,"precipitation":750,"wind":8},"DE_ALPINE":{"region":"Duitsland Alpenregio","temperature_mean":7.5,"temperature_min":-12.0,"temperature_max":27.0,"precipitation":1200,"wind":7},"FR_NORTHWEST":{"region":"Frankrijk Noordwest","temperature_mean":11.5,"temperature_min":-1.0,"temperature_max":28.0,"precipitation":850,"wind":14},"FR_NORTH":{"region":"Frankrijk Noord","temperature_mean":11.5,"temperature_min":-3.0,"temperature_max":29.0,"precipitation":700,"wind":12},"FR_NORTHEAST":{"region":"Frankrijk Noordoost","temperature_mean":11.0,"temperature_min":-5.0,"temperature_max":31.0,"precipitation":750,"wind":10},"FR_WEST":{"region":"Frankrijk West","temperature_mean":12.5,"temperature_min":0.0,"temperature_max":30.0,"precipitation":950,"wind":15},"FR_CENTER":{"region":"Frankrijk Centraal","temperature_mean":12.0,"temperature_min":-3.0,"temperature_max":32.0,"precipitation":750,"wind":8},"FR_SOUTHWEST":{"region":"Frankrijk Zuidwest","temperature_mean":14.0,"temperature_min":1.0,"temperature_max":34.0,"precipitation":850,"wind":10},"FR_SOUTHEAST":{"region":"Frankrijk Zuidoost","temperature_mean":14.5,"temperature_min":0.0,"temperature_max":35.0,"precipitation":750,"wind":9},"FR_MEDITERRANEAN":{"region":"Frankrijk Middellandse Zee","temperature_mean":16.0,"temperature_min":2.0,"temperature_max":36.0,"precipitation":550,"wind":15},"FR_ALPINE":{"region":"Frankrijk Alpen","temperature_mean":9.0,"temperature_min":-10.0,"temperature_max":30.0,"precipitation":1100,"wind":8},"FR_CORSICA":{"region":"Corsica","temperature_mean":16.0,"temperature_min":3.0,"temperature_max":34.0,"precipitation":700,"wind":11}},"rules":[{"country":"NL","prefix":"10","profile_id":"NL_WEST"},{"country":"NL","prefix":"11","profile_id":"NL_WEST"},{"country":"NL","prefix":"12","profile_id":"NL_WEST"},{"country":"NL","prefix":"13","profile_id":"NL_WEST"},{"country":"NL","prefix":"14","profile_id":"NL_WEST"},{"country":"NL","prefix":"15","profile_id":"NL_WEST"},{"country":"NL","prefix":"16","profile_id":"NL_WEST"},{"country":"NL","prefix":"17","profile_id":"NL_WEST"},{"country":"NL","prefix":"18","profile_id":"NL_WEST"},{"country":"NL","prefix":"19","profile_id":"NL_WEST"},{"country":"NL","prefix":"20","profile_id":"NL_WEST"},{"country":"NL","prefix":"21","profile_id":"NL_WEST"},{"country":"NL","prefix":"22","profile_id":"NL_WEST"},{"country":"NL","prefix":"23","profile_id":"NL_WEST"},{"country":"NL","prefix":"24","profile_id":"NL_WEST"},{"country":"NL","prefix":"25","profile_id":"NL_WEST"},{"country":"NL","prefix":"26","profile_id":"NL_WEST"},{"country":"NL","prefix":"27","profile_id":"NL_WEST"},{"country":"NL","prefix":"28","profile_id":"NL_WEST"},{"country":"NL","prefix":"29","profile_id":"NL_WEST"},{"country":"NL","prefix":"30","profile_id":"NL_WEST"},{"country":"NL","prefix":"31","profile_id":"NL_WEST"},{"country":"NL","prefix":"32","profile_id":"NL_WEST"},{"country":"NL","prefix":"33","profile_id":"NL_WEST"},{"country":"NL","prefix":"34","profile_id":"NL_WEST"},{"country":"NL","prefix":"35","profile_id":"NL_WEST"},{"country":"NL","prefix":"36","profile_id":"NL_WEST"},{"country":"NL","prefix":"37","profile_id":"NL_WEST"},{"country":"NL","prefix":"38","profile_id":"NL_WEST"},{"country":"NL","prefix":"39","profile_id":"NL_WEST"},{"country":"NL","prefix":"40","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"41","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"42","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"43","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"44","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"45","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"46","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"47","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"48","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"49","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"50","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"51","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"52","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"53","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"54","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"55","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"56","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"57","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"58","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"59","profile_id":"NL_SOUTH"},{"country":"NL","prefix":"60","profile_id":"NL_EAST"},{"country":"NL","prefix":"61","profile_id":"NL_EAST"},{"country":"NL","prefix":"62","profile_id":"NL_EAST"},{"country":"NL","prefix":"63","profile_id":"NL_EAST"},{"country":"NL","prefix":"64","profile_id":"NL_EAST"},{"country":"NL","prefix":"65","profile_id":"NL_EAST"},{"country":"NL","prefix":"66","profile_id":"NL_EAST"},{"country":"NL","prefix":"67","profile_id":"NL_EAST"},{"country":"NL","prefix":"68","profile_id":"NL_EAST"},{"country":"NL","prefix":"69","profile_id":"NL_EAST"},{"country":"NL","prefix":"70","profile_id":"NL_EAST"},{"country":"NL","prefix":"71","profile_id":"NL_EAST"},{"country":"NL","prefix":"72","profile_id":"NL_EAST"},{"country":"NL","prefix":"73","profile_id":"NL_EAST"},{"country":"NL","prefix":"74","profile_id":"NL_EAST"},{"country":"NL","prefix":"75","profile_id":"NL_EAST"},{"country":"NL","prefix":"76","profile_id":"NL_EAST"},{"country":"NL","prefix":"77","profile_id":"NL_EAST"},{"country":"NL","prefix":"78","profile_id":"NL_EAST"},{"country":"NL","prefix":"79","profile_id":"NL_EAST"},{"country":"NL","prefix":"80","profile_id":"NL_NORTH"},{"country":"NL","prefix":"81","profile_id":"NL_NORTH"},{"country":"NL","prefix":"82","profile_id":"NL_NORTH"},{"country":"NL","prefix":"83","profile_id":"NL_NORTH"},{"country":"NL","prefix":"84","profile_id":"NL_NORTH"},{"country":"NL","prefix":"85","profile_id":"NL_NORTH"},{"country":"NL","prefix":"86","profile_id":"NL_NORTH"},{"country":"NL","prefix":"87","profile_id":"NL_NORTH"},{"country":"NL","prefix":"88","profile_id":"NL_NORTH"},{"country":"NL","prefix":"89","profile_id":"NL_NORTH"},{"country":"NL","prefix":"90","profile_id":"NL_NORTH"},{"country":"NL","prefix":"91","profile_id":"NL_NORTH"},{"country":"NL","prefix":"92","profile_id":"NL_NORTH"},{"country":"NL","prefix":"93","profile_id":"NL_NORTH"},{"country":"NL","prefix":"94","profile_id":"NL_NORTH"},{"country":"NL","prefix":"95","profile_id":"NL_NORTH"},{"country":"NL","prefix":"96","profile_id":"NL_NORTH"},{"country":"NL","prefix":"97","profile_id":"NL_NORTH"},{"country":"NL","prefix":"98","profile_id":"NL_NORTH"},{"country":"NL","prefix":"99","profile_id":"NL_NORTH"},{"country":"BE","prefix":"10","profile_id":"BE_CENTER"},{"country":"BE","prefix":"11","profile_id":"BE_CENTER"},{"country":"BE","prefix":"12","profile_id":"BE_CENTER"},{"country":"BE","prefix":"13","profile_id":"BE_CENTER"},{"country":"BE","prefix":"14","profile_id":"BE_CENTER"},{"country":"BE","prefix":"15","profile_id":"BE_CENTER"},{"country":"BE","prefix":"16","profile_id":"BE_CENTER"},{"country":"BE","prefix":"17","profile_id":"BE_CENTER"},{"country":"BE","prefix":"18","profile_id":"BE_CENTER"},{"country":"BE","prefix":"19","profile_id":"BE_CENTER"},{"country":"BE","prefix":"20","profile_id":"BE_CENTER"},{"country":"BE","prefix":"21","profile_id":"BE_CENTER"},{"country":"BE","prefix":"22","profile_id":"BE_CENTER"},{"country":"BE","prefix":"23","profile_id":"BE_CENTER"},{"country":"BE","prefix":"24","profile_id":"BE_CENTER"},{"country":"BE","prefix":"25","profile_id":"BE_CENTER"},{"country":"BE","prefix":"26","profile_id":"BE_CENTER"},{"country":"BE","prefix":"27","profile_id":"BE_CENTER"},{"country":"BE","prefix":"28","profile_id":"BE_CENTER"},{"country":"BE","prefix":"29","profile_id":"BE_CENTER"},{"country":"BE","prefix":"30","profile_id":"BE_CENTER"},{"country":"BE","prefix":"31","profile_id":"BE_CENTER"},{"country":"BE","prefix":"32","profile_id":"BE_CENTER"},{"country":"BE","prefix":"33","profile_id":"BE_CENTER"},{"country":"BE","prefix":"34","profile_id":"BE_CENTER"},{"country":"BE","prefix":"35","profile_id":"BE_CENTER"},{"country":"BE","prefix":"36","profile_id":"BE_CENTER"},{"country":"BE","prefix":"37","profile_id":"BE_CENTER"},{"country":"BE","prefix":"38","profile_id":"BE_CENTER"},{"country":"BE","prefix":"39","profile_id":"BE_CENTER"},{"country":"BE","prefix":"40","profile_id":"BE_CENTER"},{"country":"BE","prefix":"41","profile_id":"BE_CENTER"},{"country":"BE","prefix":"42","profile_id":"BE_CENTER"},{"country":"BE","prefix":"43","profile_id":"BE_CENTER"},{"country":"BE","prefix":"44","profile_id":"BE_CENTER"},{"country":"BE","prefix":"45","profile_id":"BE_CENTER"},{"country":"BE","prefix":"46","profile_id":"BE_CENTER"},{"country":"BE","prefix":"47","profile_id":"BE_CENTER"},{"country":"BE","prefix":"48","profile_id":"BE_CENTER"},{"country":"BE","prefix":"49","profile_id":"BE_CENTER"},{"country":"BE","prefix":"50","profile_id":"BE_CENTER"},{"country":"BE","prefix":"51","profile_id":"BE_CENTER"},{"country":"BE","prefix":"52","profile_id":"BE_CENTER"},{"country":"BE","prefix":"53","profile_id":"BE_CENTER"},{"country":"BE","prefix":"54","profile_id":"BE_CENTER"},{"country":"BE","prefix":"55","profile_id":"BE_CENTER"},{"country":"BE","prefix":"56","profile_id":"BE_CENTER"},{"country":"BE","prefix":"57","profile_id":"BE_CENTER"},{"country":"BE","prefix":"58","profile_id":"BE_CENTER"},{"country":"BE","prefix":"59","profile_id":"BE_CENTER"},{"country":"BE","prefix":"60","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"61","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"62","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"63","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"64","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"65","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"66","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"67","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"68","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"69","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"70","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"71","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"72","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"73","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"74","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"75","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"76","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"77","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"78","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"79","profile_id":"BE_ARDENNES"},{"country":"BE","prefix":"80","profile_id":"BE_COAST"},{"country":"BE","prefix":"81","profile_id":"BE_COAST"},{"country":"BE","prefix":"82","profile_id":"BE_COAST"},{"country":"BE","prefix":"83","profile_id":"BE_COAST"},{"country":"BE","prefix":"84","profile_id":"BE_COAST"},{"country":"BE","prefix":"85","profile_id":"BE_COAST"},{"country":"BE","prefix":"86","profile_id":"BE_COAST"},{"country":"BE","prefix":"87","profile_id":"BE_COAST"},{"country":"BE","prefix":"88","profile_id":"BE_COAST"},{"country":"BE","prefix":"89","profile_id":"BE_COAST"},{"country":"BE","prefix":"90","profile_id":"BE_CENTER"},{"country":"BE","prefix":"91","profile_id":"BE_CENTER"},{"country":"BE","prefix":"92","profile_id":"BE_CENTER"},{"country":"BE","prefix":"93","profile_id":"BE_CENTER"},{"country":"BE","prefix":"94","profile_id":"BE_CENTER"},{"country":"BE","prefix":"95","profile_id":"BE_CENTER"},{"country":"BE","prefix":"96","profile_id":"BE_CENTER"},{"country":"BE","prefix":"97","profile_id":"BE_CENTER"},{"country":"BE","prefix":"98","profile_id":"BE_CENTER"},{"country":"BE","prefix":"99","profile_id":"BE_CENTER"},{"country":"DE","prefix":"01","profile_id":"DE_CENTER"},{"country":"DE","prefix":"02","profile_id":"DE_CENTER"},{"country":"DE","prefix":"03","profile_id":"DE_CENTER"},{"country":"DE","prefix":"04","profile_id":"DE_CENTER"},{"country":"DE","prefix":"05","profile_id":"DE_CENTER"},{"country":"DE","prefix":"06","profile_id":"DE_CENTER"},{"country":"DE","prefix":"07","profile_id":"DE_CENTER"},{"country":"DE","prefix":"08","profile_id":"DE_CENTER"},{"country":"DE","prefix":"09","profile_id":"DE_CENTER"},{"country":"DE","prefix":"10","profile_id":"DE_EAST"},{"country":"DE","prefix":"11","profile_id":"DE_EAST"},{"country":"DE","prefix":"12","profile_id":"DE_EAST"},{"country":"DE","prefix":"13","profile_id":"DE_EAST"},{"country":"DE","prefix":"14","profile_id":"DE_EAST"},{"country":"DE","prefix":"15","profile_id":"DE_EAST"},{"country":"DE","prefix":"16","profile_id":"DE_EAST"},{"country":"DE","prefix":"17","profile_id":"DE_EAST"},{"country":"DE","prefix":"18","profile_id":"DE_EAST"},{"country":"DE","prefix":"19","profile_id":"DE_EAST"},{"country":"DE","prefix":"20","profile_id":"DE_NORTH"},{"country":"DE","prefix":"21","profile_id":"DE_NORTH"},{"country":"DE","prefix":"22","profile_id":"DE_NORTH"},{"country":"DE","prefix":"23","profile_id":"DE_NORTH"},{"country":"DE","prefix":"24","profile_id":"DE_NORTH"},{"country":"DE","prefix":"25","profile_id":"DE_NORTH"},{"country":"DE","prefix":"26","profile_id":"DE_NORTH"},{"country":"DE","prefix":"27","profile_id":"DE_NORTH"},{"country":"DE","prefix":"28","profile_id":"DE_NORTH"},{"country":"DE","prefix":"29","profile_id":"DE_NORTH"},{"country":"DE","prefix":"30","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"31","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"32","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"33","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"34","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"35","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"36","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"37","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"38","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"39","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"40","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"41","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"42","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"43","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"44","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"45","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"46","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"47","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"48","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"49","profile_id":"DE_NORTHWEST"},{"country":"DE","prefix":"50","profile_id":"DE_WEST"},{"country":"DE","prefix":"51","profile_id":"DE_WEST"},{"country":"DE","prefix":"52","profile_id":"DE_WEST"},{"country":"DE","prefix":"53","profile_id":"DE_WEST"},{"country":"DE","prefix":"54","profile_id":"DE_WEST"},{"country":"DE","prefix":"55","profile_id":"DE_WEST"},{"country":"DE","prefix":"56","profile_id":"DE_WEST"},{"country":"DE","prefix":"57","profile_id":"DE_WEST"},{"country":"DE","prefix":"58","profile_id":"DE_WEST"},{"country":"DE","prefix":"59","profile_id":"DE_WEST"},{"country":"DE","prefix":"60","profile_id":"DE_WEST"},{"country":"DE","prefix":"61","profile_id":"DE_WEST"},{"country":"DE","prefix":"62","profile_id":"DE_WEST"},{"country":"DE","prefix":"63","profile_id":"DE_WEST"},{"country":"DE","prefix":"64","profile_id":"DE_WEST"},{"country":"DE","prefix":"65","profile_id":"DE_WEST"},{"country":"DE","prefix":"66","profile_id":"DE_WEST"},{"country":"DE","prefix":"67","profile_id":"DE_WEST"},{"country":"DE","prefix":"68","profile_id":"DE_WEST"},{"country":"DE","prefix":"69","profile_id":"DE_WEST"},{"country":"DE","prefix":"70","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"71","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"72","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"73","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"74","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"75","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"76","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"77","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"78","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"79","profile_id":"DE_SOUTHWEST"},{"country":"DE","prefix":"80","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"81","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"82","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"83","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"84","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"85","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"86","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"87","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"88","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"89","profile_id":"DE_ALPINE"},{"country":"DE","prefix":"90","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"91","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"92","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"93","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"94","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"95","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"96","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"97","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"98","profile_id":"DE_SOUTHEAST"},{"country":"DE","prefix":"99","profile_id":"DE_SOUTHEAST"},{"country":"FR","prefix":"01","profile_id":"FR_SOUTHEAST"},{"country":"FR","prefix":"02","profile_id":"FR_NORTH"},{"country":"FR","prefix":"03","profile_id":"FR_SOUTHEAST"},{"country":"FR","prefix":"04","profile_id":"FR_SOUTHEAST"},{"country":"FR","prefix":"05","profile_id":"FR_SOUTHEAST"},{"country":"FR","prefix":"06","profile_id":"FR_MEDITERRANEAN"},{"country":"FR","prefix":"07","profile_id":"FR_SOUTHEAST"},{"country":"FR","prefix":"08","profile_id":"FR_NORTHEAST"},{"country":"FR","prefix":"09","profile_id":"FR_NORTH"},{"country":"FR","prefix":"10","profile_id":"FR_NORTHEAST"},{"country":"FR","prefix":"11","profile_id":"FR_NORTH"},{"country":"FR","prefix":"12","profile_id":"FR_NORTH"},{"country":"FR","prefix":"13","profile_id":"FR_MEDITERRANEAN"},{"country":"FR","prefix":"14","profile_id":"FR_NORTH"},{"country":"FR","prefix":"15","profile_id":"FR_NORTH"},{"country":"FR","prefix":"16","profile_id":"FR_NORTH"},{"country":"FR","prefix":"17","profile_id":"FR_NORTH"},{"country":"FR","prefix":"18","profile_id":"FR_NORTH"},{"country":"FR","prefix":"19","profile_id":"FR_NORTH"},{"country":"FR","prefix":"20","profile_id":"FR_CORSICA"},{"country":"FR","prefix":"21","profile_id":"FR_CENTER"},{"country":"FR","prefix":"22","profile_id":"FR_CENTER"},{"country":"FR","prefix":"23","profile_id":"FR_CENTER"},{"country":"FR","prefix":"24","profile_id":"FR_CENTER"},{"country":"FR","prefix":"25","profile_id":"FR_CENTER"},{"country":"FR","prefix":"26","profile_id":"FR_SOUTHEAST"},{"country":"FR","prefix":"27","profile_id":"FR_CENTER"},{"country":"FR","prefix":"28","profile_id":"FR_CENTER"},{"country":"FR","prefix":"29","profile_id":"FR_CENTER"},{"country":"FR","prefix":"30","profile_id":"FR_MEDITERRANEAN"},{"country":"FR","prefix":"31","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"32","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"33","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"34","profile_id":"FR_MEDITERRANEAN"},{"country":"FR","prefix":"35","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"36","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"37","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"38","profile_id":"FR_ALPINE"},{"country":"FR","prefix":"39","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"40","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"41","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"42","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"43","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"44","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"45","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"46","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"47","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"48","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"49","profile_id":"FR_SOUTHWEST"},{"country":"FR","prefix":"50","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"51","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"52","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"53","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"54","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"55","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"56","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"57","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"58","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"59","profile_id":"FR_NORTHWEST"},{"country":"FR","prefix":"60","profile_id":"FR_NORTH"},{"country":"FR","prefix":"61","profile_id":"FR_NORTH"},{"country":"FR","prefix":"62","profile_id":"FR_NORTH"},{"country":"FR","prefix":"63","profile_id":"FR_NORTH"},{"country":"FR","prefix":"64","profile_id":"FR_NORTH"},{"country":"FR","prefix":"65","profile_id":"FR_NORTH"},{"country":"FR","prefix":"66","profile_id":"FR_NORTH"},{"country":"FR","prefix":"67","profile_id":"FR_NORTH"},{"country":"FR","prefix":"68","profile_id":"FR_NORTH"},{"country":"FR","prefix":"69","profile_id":"FR_NORTH"},{"country":"FR","prefix":"70","profile_id":"FR_CENTER"},{"country":"FR","prefix":"71","profile_id":"FR_CENTER"},{"country":"FR","prefix":"72","profile_id":"FR_CENTER"},{"country":"FR","prefix":"73","profile_id":"FR_ALPINE"},{"country":"FR","prefix":"74","profile_id":"FR_ALPINE"},{"country":"FR","prefix":"75","profile_id":"FR_CENTER"},{"country":"FR","prefix":"76","profile_id":"FR_CENTER"},{"country":"FR","prefix":"77","profile_id":"FR_CENTER"},{"country":"FR","prefix":"78","profile_id":"FR_CENTER"},{"country":"FR","prefix":"79","profile_id":"FR_CENTER"},{"country":"FR","prefix":"80","profile_id":"FR_NORTH"},{"country":"FR","prefix":"81","profile_id":"FR_NORTH"},{"country":"FR","prefix":"82","profile_id":"FR_NORTH"},{"country":"FR","prefix":"83","profile_id":"FR_MEDITERRANEAN"},{"country":"FR","prefix":"84","profile_id":"FR_MEDITERRANEAN"},{"country":"FR","prefix":"85","profile_id":"FR_NORTH"},{"country":"FR","prefix":"86","profile_id":"FR_NORTH"},{"country":"FR","prefix":"87","profile_id":"FR_NORTH"},{"country":"FR","prefix":"88","profile_id":"FR_NORTH"},{"country":"FR","prefix":"89","profile_id":"FR_NORTH"},{"country":"FR","prefix":"90","profile_id":"FR_CENTER"},{"country":"FR","prefix":"91","profile_id":"FR_CENTER"},{"country":"FR","prefix":"92","profile_id":"FR_CENTER"},{"country":"FR","prefix":"93","profile_id":"FR_CENTER"},{"country":"FR","prefix":"94","profile_id":"FR_CENTER"},{"country":"FR","prefix":"95","profile_id":"FR_CENTER"}]}
+{
+  "version": "1.0",
+  "source": "GeoNames postcode structure + regional climate calibration",
+  "source_license": "GeoNames CC BY 4.0; regional climate values are plugin calibration values, not official climate normals",
+  "profiles": {
+    "NL_WEST": {
+      "region": "Nederland West",
+      "temperature_mean": 11.0,
+      "temperature_min": -2.0,
+      "temperature_max": 28.0,
+      "precipitation": 850,
+      "wind": 16
+    },
+    "NL_NORTH": {
+      "region": "Nederland Noord",
+      "temperature_mean": 10.5,
+      "temperature_min": -3.0,
+      "temperature_max": 27.0,
+      "precipitation": 850,
+      "wind": 18
+    },
+    "NL_EAST": {
+      "region": "Nederland Oost",
+      "temperature_mean": 10.8,
+      "temperature_min": -4.0,
+      "temperature_max": 29.0,
+      "precipitation": 800,
+      "wind": 12
+    },
+    "NL_SOUTH": {
+      "region": "Nederland Zuid",
+      "temperature_mean": 11.2,
+      "temperature_min": -3.0,
+      "temperature_max": 30.0,
+      "precipitation": 800,
+      "wind": 12
+    },
+    "BE_COAST": {
+      "region": "België Kust",
+      "temperature_mean": 11.5,
+      "temperature_min": -1.0,
+      "temperature_max": 27.0,
+      "precipitation": 800,
+      "wind": 19
+    },
+    "BE_CENTER": {
+      "region": "België Centraal",
+      "temperature_mean": 10.8,
+      "temperature_min": -3.0,
+      "temperature_max": 29.0,
+      "precipitation": 850,
+      "wind": 12
+    },
+    "BE_ARDENNES": {
+      "region": "België Ardennen",
+      "temperature_mean": 9.5,
+      "temperature_min": -7.0,
+      "temperature_max": 27.0,
+      "precipitation": 1100,
+      "wind": 10
+    },
+    "DE_NORTHWEST": {
+      "region": "Duitsland Noordwest",
+      "temperature_mean": 10.5,
+      "temperature_min": -3.0,
+      "temperature_max": 28.0,
+      "precipitation": 800,
+      "wind": 15
+    },
+    "DE_NORTH": {
+      "region": "Duitsland Noord",
+      "temperature_mean": 9.8,
+      "temperature_min": -4.0,
+      "temperature_max": 27.0,
+      "precipitation": 700,
+      "wind": 15
+    },
+    "DE_EAST": {
+      "region": "Duitsland Oost",
+      "temperature_mean": 10.0,
+      "temperature_min": -6.0,
+      "temperature_max": 30.0,
+      "precipitation": 600,
+      "wind": 11
+    },
+    "DE_WEST": {
+      "region": "Duitsland West",
+      "temperature_mean": 10.8,
+      "temperature_min": -3.0,
+      "temperature_max": 30.0,
+      "precipitation": 800,
+      "wind": 9
+    },
+    "DE_CENTER": {
+      "region": "Duitsland Centraal",
+      "temperature_mean": 10.2,
+      "temperature_min": -6.0,
+      "temperature_max": 30.0,
+      "precipitation": 700,
+      "wind": 9
+    },
+    "DE_SOUTHWEST": {
+      "region": "Duitsland Zuidwest",
+      "temperature_mean": 11.0,
+      "temperature_min": -5.0,
+      "temperature_max": 31.0,
+      "precipitation": 850,
+      "wind": 8
+    },
+    "DE_SOUTHEAST": {
+      "region": "Duitsland Zuidoost",
+      "temperature_mean": 9.8,
+      "temperature_min": -8.0,
+      "temperature_max": 30.0,
+      "precipitation": 750,
+      "wind": 8
+    },
+    "DE_ALPINE": {
+      "region": "Duitsland Alpenregio",
+      "temperature_mean": 7.5,
+      "temperature_min": -12.0,
+      "temperature_max": 27.0,
+      "precipitation": 1200,
+      "wind": 7
+    },
+    "FR_NORTHWEST": {
+      "region": "Frankrijk Noordwest",
+      "temperature_mean": 11.5,
+      "temperature_min": -1.0,
+      "temperature_max": 28.0,
+      "precipitation": 850,
+      "wind": 14
+    },
+    "FR_NORTH": {
+      "region": "Frankrijk Noord",
+      "temperature_mean": 11.5,
+      "temperature_min": -3.0,
+      "temperature_max": 29.0,
+      "precipitation": 700,
+      "wind": 12
+    },
+    "FR_NORTHEAST": {
+      "region": "Frankrijk Noordoost",
+      "temperature_mean": 11.0,
+      "temperature_min": -5.0,
+      "temperature_max": 31.0,
+      "precipitation": 750,
+      "wind": 10
+    },
+    "FR_WEST": {
+      "region": "Frankrijk West",
+      "temperature_mean": 12.5,
+      "temperature_min": 0.0,
+      "temperature_max": 30.0,
+      "precipitation": 950,
+      "wind": 15
+    },
+    "FR_CENTER": {
+      "region": "Frankrijk Centraal",
+      "temperature_mean": 12.0,
+      "temperature_min": -3.0,
+      "temperature_max": 32.0,
+      "precipitation": 750,
+      "wind": 8
+    },
+    "FR_SOUTHWEST": {
+      "region": "Frankrijk Zuidwest",
+      "temperature_mean": 14.0,
+      "temperature_min": 1.0,
+      "temperature_max": 34.0,
+      "precipitation": 850,
+      "wind": 10
+    },
+    "FR_SOUTHEAST": {
+      "region": "Frankrijk Zuidoost",
+      "temperature_mean": 14.5,
+      "temperature_min": 0.0,
+      "temperature_max": 35.0,
+      "precipitation": 750,
+      "wind": 9
+    },
+    "FR_MEDITERRANEAN": {
+      "region": "Frankrijk Middellandse Zee",
+      "temperature_mean": 16.0,
+      "temperature_min": 2.0,
+      "temperature_max": 36.0,
+      "precipitation": 550,
+      "wind": 15
+    },
+    "FR_ALPINE": {
+      "region": "Frankrijk Alpen",
+      "temperature_mean": 9.0,
+      "temperature_min": -10.0,
+      "temperature_max": 30.0,
+      "precipitation": 1100,
+      "wind": 8
+    },
+    "FR_CORSICA": {
+      "region": "Corsica",
+      "temperature_mean": 16.0,
+      "temperature_min": 3.0,
+      "temperature_max": 34.0,
+      "precipitation": 700,
+      "wind": 11
+    },
+    "LU_CENTER": {
+      "region": "Luxemburg",
+      "temperature_mean": 10.5,
+      "temperature_min": -4,
+      "temperature_max": 29,
+      "precipitation": 850,
+      "wind": 13,
+      "country": "LU",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -10.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Luxemburg",
+        "en": "Luxembourg – Central",
+        "fr": "Luxembourg – Centre",
+        "de": "Luxemburg – Zentral",
+        "sv": "Luxemburg – Centrala delen",
+        "nb": "Luxembourg – Sentrale områder",
+        "da": "Luxembourg – Centrale områder",
+        "es": "Luxemburgo – Centro"
+      }
+    },
+    "AT_EAST": {
+      "region": "Oostenrijk Oost",
+      "temperature_mean": 10.8,
+      "temperature_min": -7,
+      "temperature_max": 31,
+      "precipitation": 650,
+      "wind": 11,
+      "country": "AT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -14.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Oostenrijk Oost",
+        "en": "Austria – East",
+        "fr": "Autriche – Est",
+        "de": "Österreich – Ost",
+        "sv": "Österrike – Öst",
+        "nb": "Østerrike – Øst",
+        "da": "Østrig – Øst",
+        "es": "Austria – Este"
+      }
+    },
+    "AT_NORTH": {
+      "region": "Oostenrijk Noord",
+      "temperature_mean": 9.5,
+      "temperature_min": -8,
+      "temperature_max": 29,
+      "precipitation": 850,
+      "wind": 10,
+      "country": "AT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -15.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Oostenrijk Noord",
+        "en": "Austria – North",
+        "fr": "Autriche – Nord",
+        "de": "Österreich – Nord",
+        "sv": "Österrike – Nord",
+        "nb": "Østerrike – Nord",
+        "da": "Østrig – Nord",
+        "es": "Austria – Norte"
+      }
+    },
+    "AT_ALPINE": {
+      "region": "Oostenrijk Alpen",
+      "temperature_mean": 6.5,
+      "temperature_min": -15,
+      "temperature_max": 25,
+      "precipitation": 1200,
+      "wind": 10,
+      "country": "AT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -22.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Oostenrijk Alpen",
+        "en": "Austria – Alps",
+        "fr": "Autriche – Alpes",
+        "de": "Österreich – Alpen",
+        "sv": "Österrike – Alperna",
+        "nb": "Østerrike – Alpene",
+        "da": "Østrig – Alperne",
+        "es": "Austria – Alpes"
+      }
+    },
+    "AT_SOUTH": {
+      "region": "Oostenrijk Zuid",
+      "temperature_mean": 9.5,
+      "temperature_min": -9,
+      "temperature_max": 30,
+      "precipitation": 950,
+      "wind": 9,
+      "country": "AT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -16.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Oostenrijk Zuid",
+        "en": "Austria – South",
+        "fr": "Autriche – Sud",
+        "de": "Österreich – Süd",
+        "sv": "Österrike – Syd",
+        "nb": "Østerrike – Sør",
+        "da": "Østrig – Syd",
+        "es": "Austria – Sur"
+      }
+    },
+    "CH_WEST": {
+      "region": "Zwitserland West",
+      "temperature_mean": 10.5,
+      "temperature_min": -6,
+      "temperature_max": 29,
+      "precipitation": 950,
+      "wind": 10,
+      "country": "CH",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -12.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Zwitserland West",
+        "en": "Switzerland – West",
+        "fr": "Suisse – Ouest",
+        "de": "Schweiz – West",
+        "sv": "Schweiz – Väst",
+        "nb": "Sveits – Vest",
+        "da": "Schweiz – Vest",
+        "es": "Suiza – Oeste"
+      }
+    },
+    "CH_CENTRAL": {
+      "region": "Zwitserland Centraal",
+      "temperature_mean": 9.0,
+      "temperature_min": -9,
+      "temperature_max": 28,
+      "precipitation": 1200,
+      "wind": 9,
+      "country": "CH",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -16.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Zwitserland Centraal",
+        "en": "Switzerland – Central",
+        "fr": "Suisse – Centre",
+        "de": "Schweiz – Zentral",
+        "sv": "Schweiz – Centrala delen",
+        "nb": "Sveits – Sentrale områder",
+        "da": "Schweiz – Centrale områder",
+        "es": "Suiza – Centro"
+      }
+    },
+    "CH_ALPINE": {
+      "region": "Zwitserland Alpen",
+      "temperature_mean": 6.0,
+      "temperature_min": -16,
+      "temperature_max": 24,
+      "precipitation": 1300,
+      "wind": 10,
+      "country": "CH",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -23.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Zwitserland Alpen",
+        "en": "Switzerland – Alps",
+        "fr": "Suisse – Alpes",
+        "de": "Schweiz – Alpen",
+        "sv": "Schweiz – Alperna",
+        "nb": "Sveits – Alpene",
+        "da": "Schweiz – Alperne",
+        "es": "Suiza – Alpes"
+      }
+    },
+    "CH_EAST": {
+      "region": "Zwitserland Oost",
+      "temperature_mean": 8.5,
+      "temperature_min": -10,
+      "temperature_max": 27,
+      "precipitation": 1100,
+      "wind": 9,
+      "country": "CH",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -17.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Zwitserland Oost",
+        "en": "Switzerland – East",
+        "fr": "Suisse – Est",
+        "de": "Schweiz – Ost",
+        "sv": "Schweiz – Öst",
+        "nb": "Sveits – Øst",
+        "da": "Schweiz – Øst",
+        "es": "Suiza – Este"
+      }
+    },
+    "ES_ATLANTIC": {
+      "region": "Spanje Atlantisch",
+      "temperature_mean": 13.5,
+      "temperature_min": 1,
+      "temperature_max": 27,
+      "precipitation": 1100,
+      "wind": 12,
+      "country": "ES",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -5.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Spanje Atlantisch",
+        "en": "Spain – Atlantic region",
+        "fr": "Espagne – Région atlantique",
+        "de": "Spanien – Atlantikregion",
+        "sv": "Spanien – Atlantområdet",
+        "nb": "Spania – Atlanterhavsområdet",
+        "da": "Spanien – Atlanterhavsområdet",
+        "es": "España – Región atlántica"
+      }
+    },
+    "ES_INTERIOR": {
+      "region": "Spanje Binnenland",
+      "temperature_mean": 13.0,
+      "temperature_min": -6,
+      "temperature_max": 36,
+      "precipitation": 450,
+      "wind": 11,
+      "country": "ES",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -12.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Spanje Binnenland",
+        "en": "Spain – Interior",
+        "fr": "Espagne – Intérieur",
+        "de": "Spanien – Binnenland",
+        "sv": "Spanien – Inlandet",
+        "nb": "Spania – Innlandet",
+        "da": "Spanien – Indlandet",
+        "es": "España – Interior"
+      }
+    },
+    "ES_MEDITERRANEAN": {
+      "region": "Spanje Middellandse Zee",
+      "temperature_mean": 16.5,
+      "temperature_min": 2,
+      "temperature_max": 34,
+      "precipitation": 500,
+      "wind": 10,
+      "country": "ES",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -2.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Spanje Middellandse Zee",
+        "en": "Spain – Mediterranean region",
+        "fr": "Espagne – Région méditerranéenne",
+        "de": "Spanien – Mittelmeerregion",
+        "sv": "Spanien – Medelhavsområdet",
+        "nb": "Spania – Middelhavsområdet",
+        "da": "Spanien – Middelhavsområdet",
+        "es": "España – Región mediterránea"
+      }
+    },
+    "ES_SOUTH": {
+      "region": "Spanje Zuid",
+      "temperature_mean": 18.0,
+      "temperature_min": 3,
+      "temperature_max": 39,
+      "precipitation": 450,
+      "wind": 10,
+      "country": "ES",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -1.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Spanje Zuid",
+        "en": "Spain – South",
+        "fr": "Espagne – Sud",
+        "de": "Spanien – Süd",
+        "sv": "Spanien – Syd",
+        "nb": "Spania – Sør",
+        "da": "Spanien – Syd",
+        "es": "España – Sur"
+      }
+    },
+    "ES_ISLANDS": {
+      "region": "Spanje Eilanden",
+      "temperature_mean": 19.0,
+      "temperature_min": 8,
+      "temperature_max": 32,
+      "precipitation": 350,
+      "wind": 14,
+      "country": "ES",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": 6.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Spanje Eilanden",
+        "en": "Spain – Islands",
+        "fr": "Espagne – Îles",
+        "de": "Spanien – Inseln",
+        "sv": "Spanien – Öar",
+        "nb": "Spania – Øyer",
+        "da": "Spanien – Øer",
+        "es": "España – Islas"
+      }
+    },
+    "PT_NORTH": {
+      "region": "Portugal Noord",
+      "temperature_mean": 14.5,
+      "temperature_min": 1,
+      "temperature_max": 30,
+      "precipitation": 1100,
+      "wind": 10,
+      "country": "PT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -5.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Portugal Noord",
+        "en": "Portugal – North",
+        "fr": "Portugal – Nord",
+        "de": "Portugal – Nord",
+        "sv": "Portugal – Nord",
+        "nb": "Portugal – Nord",
+        "da": "Portugal – Nord",
+        "es": "Portugal – Norte"
+      }
+    },
+    "PT_CENTER": {
+      "region": "Portugal Centraal",
+      "temperature_mean": 15.5,
+      "temperature_min": 1,
+      "temperature_max": 33,
+      "precipitation": 800,
+      "wind": 10,
+      "country": "PT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -5.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Portugal Centraal",
+        "en": "Portugal – Central",
+        "fr": "Portugal – Centre",
+        "de": "Portugal – Zentral",
+        "sv": "Portugal – Centrala delen",
+        "nb": "Portugal – Sentrale områder",
+        "da": "Portugal – Centrale områder",
+        "es": "Portugal – Centro"
+      }
+    },
+    "PT_SOUTH": {
+      "region": "Portugal Zuid",
+      "temperature_mean": 17.5,
+      "temperature_min": 4,
+      "temperature_max": 36,
+      "precipitation": 500,
+      "wind": 11,
+      "country": "PT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": 0.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Portugal Zuid",
+        "en": "Portugal – South",
+        "fr": "Portugal – Sud",
+        "de": "Portugal – Süd",
+        "sv": "Portugal – Syd",
+        "nb": "Portugal – Sør",
+        "da": "Portugal – Syd",
+        "es": "Portugal – Sur"
+      }
+    },
+    "PT_ISLANDS": {
+      "region": "Portugal Eilanden",
+      "temperature_mean": 18.0,
+      "temperature_min": 9,
+      "temperature_max": 29,
+      "precipitation": 900,
+      "wind": 16,
+      "country": "PT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": 7.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Portugal Eilanden",
+        "en": "Portugal – Islands",
+        "fr": "Portugal – Îles",
+        "de": "Portugal – Inseln",
+        "sv": "Portugal – Öar",
+        "nb": "Portugal – Øyer",
+        "da": "Portugal – Øer",
+        "es": "Portugal – Islas"
+      }
+    },
+    "IT_NORTH": {
+      "region": "Italië Noord",
+      "temperature_mean": 12.5,
+      "temperature_min": -5,
+      "temperature_max": 33,
+      "precipitation": 850,
+      "wind": 8,
+      "country": "IT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -11.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Italië Noord",
+        "en": "Italy – North",
+        "fr": "Italie – Nord",
+        "de": "Italien – Nord",
+        "sv": "Italien – Nord",
+        "nb": "Italia – Nord",
+        "da": "Italien – Nord",
+        "es": "Italia – Norte"
+      }
+    },
+    "IT_CENTER": {
+      "region": "Italië Centraal",
+      "temperature_mean": 15.0,
+      "temperature_min": -1,
+      "temperature_max": 35,
+      "precipitation": 750,
+      "wind": 9,
+      "country": "IT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -7.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Italië Centraal",
+        "en": "Italy – Central",
+        "fr": "Italie – Centre",
+        "de": "Italien – Zentral",
+        "sv": "Italien – Centrala delen",
+        "nb": "Italia – Sentrale områder",
+        "da": "Italien – Centrale områder",
+        "es": "Italia – Centro"
+      }
+    },
+    "IT_SOUTH": {
+      "region": "Italië Zuid",
+      "temperature_mean": 17.5,
+      "temperature_min": 3,
+      "temperature_max": 37,
+      "precipitation": 550,
+      "wind": 10,
+      "country": "IT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -1.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Italië Zuid",
+        "en": "Italy – South",
+        "fr": "Italie – Sud",
+        "de": "Italien – Süd",
+        "sv": "Italien – Syd",
+        "nb": "Italia – Sør",
+        "da": "Italien – Syd",
+        "es": "Italia – Sur"
+      }
+    },
+    "IT_ISLANDS": {
+      "region": "Italië Eilanden",
+      "temperature_mean": 18.0,
+      "temperature_min": 4,
+      "temperature_max": 38,
+      "precipitation": 500,
+      "wind": 12,
+      "country": "IT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": 0.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Italië Eilanden",
+        "en": "Italy – Islands",
+        "fr": "Italie – Îles",
+        "de": "Italien – Inseln",
+        "sv": "Italien – Öar",
+        "nb": "Italia – Øyer",
+        "da": "Italien – Øer",
+        "es": "Italia – Islas"
+      }
+    },
+    "IT_ALPINE": {
+      "region": "Italië Alpen",
+      "temperature_mean": 7.0,
+      "temperature_min": -14,
+      "temperature_max": 27,
+      "precipitation": 1100,
+      "wind": 9,
+      "country": "IT",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -21.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Italië Alpen",
+        "en": "Italy – Alps",
+        "fr": "Italie – Alpes",
+        "de": "Italien – Alpen",
+        "sv": "Italien – Alperna",
+        "nb": "Italia – Alpene",
+        "da": "Italien – Alperne",
+        "es": "Italia – Alpes"
+      }
+    },
+    "GB_GENERIC": {
+      "region": "Verenigd Koninkrijk",
+      "temperature_mean": 10.5,
+      "temperature_min": -3,
+      "temperature_max": 27,
+      "precipitation": 900,
+      "wind": 17,
+      "country": "GB",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -9.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Verenigd Koninkrijk",
+        "en": "United Kingdom",
+        "fr": "Royaume-Uni",
+        "de": "Vereinigtes Königreich",
+        "sv": "Storbritannien",
+        "nb": "Storbritannia",
+        "da": "Storbritannien",
+        "es": "Reino Unido"
+      }
+    },
+    "IE_GENERIC": {
+      "region": "Ierland",
+      "temperature_mean": 10.0,
+      "temperature_min": -2,
+      "temperature_max": 25,
+      "precipitation": 1100,
+      "wind": 18,
+      "country": "IE",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -8.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Ierland",
+        "en": "Ireland",
+        "fr": "Irlande",
+        "de": "Irland",
+        "sv": "Irland",
+        "nb": "Irland",
+        "da": "Irland",
+        "es": "Irlanda"
+      }
+    },
+    "DK_EAST": {
+      "region": "Denemarken Oost",
+      "temperature_mean": 9.5,
+      "temperature_min": -5,
+      "temperature_max": 26,
+      "precipitation": 650,
+      "wind": 17,
+      "country": "DK",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -11.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Denemarken Oost",
+        "en": "Denmark – East",
+        "fr": "Danemark – Est",
+        "de": "Dänemark – Ost",
+        "sv": "Danmark – Öst",
+        "nb": "Danmark – Øst",
+        "da": "Danmark – Øst",
+        "es": "Dinamarca – Este"
+      }
+    },
+    "DK_WEST": {
+      "region": "Denemarken West",
+      "temperature_mean": 9.0,
+      "temperature_min": -5,
+      "temperature_max": 25,
+      "precipitation": 800,
+      "wind": 19,
+      "country": "DK",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -11.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Denemarken West",
+        "en": "Denmark – West",
+        "fr": "Danemark – Ouest",
+        "de": "Dänemark – West",
+        "sv": "Danmark – Väst",
+        "nb": "Danmark – Vest",
+        "da": "Danmark – Vest",
+        "es": "Dinamarca – Oeste"
+      }
+    },
+    "NO_SOUTH": {
+      "region": "Noorwegen Zuid/Oost",
+      "temperature_mean": 7.5,
+      "temperature_min": -12,
+      "temperature_max": 25,
+      "precipitation": 800,
+      "wind": 12,
+      "country": "NO",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -19.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Noorwegen Zuid/Oost",
+        "en": "Norway – South/East",
+        "fr": "Norvège – Sud/Est",
+        "de": "Norwegen – Süd/Ost",
+        "sv": "Norge – Syd/Öst",
+        "nb": "Norge – Sør/Øst",
+        "da": "Norge – Syd/Øst",
+        "es": "Noruega – Sur/Este"
+      }
+    },
+    "NO_WEST": {
+      "region": "Noorwegen West",
+      "temperature_mean": 8.5,
+      "temperature_min": -5,
+      "temperature_max": 23,
+      "precipitation": 1800,
+      "wind": 16,
+      "country": "NO",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -11.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Noorwegen West",
+        "en": "Norway – West",
+        "fr": "Norvège – Ouest",
+        "de": "Norwegen – West",
+        "sv": "Norge – Väst",
+        "nb": "Norge – Vest",
+        "da": "Norge – Vest",
+        "es": "Noruega – Oeste"
+      }
+    },
+    "NO_CENTRAL": {
+      "region": "Noorwegen Centraal",
+      "temperature_mean": 6.0,
+      "temperature_min": -15,
+      "temperature_max": 23,
+      "precipitation": 1000,
+      "wind": 13,
+      "country": "NO",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -22.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Noorwegen Centraal",
+        "en": "Norway – Central",
+        "fr": "Norvège – Centre",
+        "de": "Norwegen – Zentral",
+        "sv": "Norge – Centrala delen",
+        "nb": "Norge – Sentrale områder",
+        "da": "Norge – Centrale områder",
+        "es": "Noruega – Centro"
+      }
+    },
+    "NO_NORTH": {
+      "region": "Noorwegen Noord",
+      "temperature_mean": 3.5,
+      "temperature_min": -18,
+      "temperature_max": 19,
+      "precipitation": 850,
+      "wind": 15,
+      "country": "NO",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -25.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Noorwegen Noord",
+        "en": "Norway – North",
+        "fr": "Norvège – Nord",
+        "de": "Norwegen – Nord",
+        "sv": "Norge – Nord",
+        "nb": "Norge – Nord",
+        "da": "Norge – Nord",
+        "es": "Noruega – Norte"
+      }
+    },
+    "SE_SOUTH": {
+      "region": "Zweden Zuid",
+      "temperature_mean": 8.5,
+      "temperature_min": -9,
+      "temperature_max": 25,
+      "precipitation": 700,
+      "wind": 12,
+      "country": "SE",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -16.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Zweden Zuid",
+        "en": "Sweden – South",
+        "fr": "Suède – Sud",
+        "de": "Schweden – Süd",
+        "sv": "Sverige – Syd",
+        "nb": "Sverige – Sør",
+        "da": "Sverige – Syd",
+        "es": "Suecia – Sur"
+      }
+    },
+    "SE_CENTRAL": {
+      "region": "Zweden Centraal",
+      "temperature_mean": 6.5,
+      "temperature_min": -14,
+      "temperature_max": 24,
+      "precipitation": 650,
+      "wind": 11,
+      "country": "SE",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -21.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Zweden Centraal",
+        "en": "Sweden – Central",
+        "fr": "Suède – Centre",
+        "de": "Schweden – Zentral",
+        "sv": "Sverige – Centrala delen",
+        "nb": "Sverige – Sentrale områder",
+        "da": "Sverige – Centrale områder",
+        "es": "Suecia – Centro"
+      }
+    },
+    "SE_NORTH": {
+      "region": "Zweden Noord",
+      "temperature_mean": 2.5,
+      "temperature_min": -24,
+      "temperature_max": 19,
+      "precipitation": 600,
+      "wind": 10,
+      "country": "SE",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -31.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Zweden Noord",
+        "en": "Sweden – North",
+        "fr": "Suède – Nord",
+        "de": "Schweden – Nord",
+        "sv": "Sverige – Nord",
+        "nb": "Sverige – Nord",
+        "da": "Sverige – Nord",
+        "es": "Suecia – Norte"
+      }
+    },
+    "FI_SOUTH": {
+      "region": "Finland Zuid",
+      "temperature_mean": 6.5,
+      "temperature_min": -15,
+      "temperature_max": 24,
+      "precipitation": 650,
+      "wind": 10,
+      "country": "FI",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -22.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Finland Zuid",
+        "en": "Finland – South",
+        "fr": "Finlande – Sud",
+        "de": "Finnland – Süd",
+        "sv": "Finland – Syd",
+        "nb": "Finland – Sør",
+        "da": "Finland – Syd",
+        "es": "Finlandia – Sur"
+      }
+    },
+    "FI_CENTRAL": {
+      "region": "Finland Centraal",
+      "temperature_mean": 4.0,
+      "temperature_min": -21,
+      "temperature_max": 23,
+      "precipitation": 650,
+      "wind": 9,
+      "country": "FI",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -28.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Finland Centraal",
+        "en": "Finland – Central",
+        "fr": "Finlande – Centre",
+        "de": "Finnland – Zentral",
+        "sv": "Finland – Centrala delen",
+        "nb": "Finland – Sentrale områder",
+        "da": "Finland – Centrale områder",
+        "es": "Finlandia – Centro"
+      }
+    },
+    "FI_NORTH": {
+      "region": "Finland Noord",
+      "temperature_mean": 0.5,
+      "temperature_min": -28,
+      "temperature_max": 19,
+      "precipitation": 550,
+      "wind": 9,
+      "country": "FI",
+      "data_source": "FloraSelector regional climate calibration",
+      "reference_period": "regional profile",
+      "hardiness_min_c": -35.0,
+      "hardiness_basis": "FloraSelector conservative regional screening calibration; verify local microclimate.",
+      "region_labels": {
+        "nl": "Finland Noord",
+        "en": "Finland – North",
+        "fr": "Finlande – Nord",
+        "de": "Finnland – Nord",
+        "sv": "Finland – Nord",
+        "nb": "Finland – Nord",
+        "da": "Finland – Nord",
+        "es": "Finlandia – Norte"
+      }
+    }
+  },
+  "rules": [
+    {
+      "country": "NL",
+      "prefix": "10",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "11",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "12",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "13",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "14",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "15",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "16",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "17",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "18",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "19",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "20",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "21",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "22",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "23",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "24",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "25",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "26",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "27",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "28",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "29",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "30",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "31",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "32",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "33",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "34",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "35",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "36",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "37",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "38",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "39",
+      "profile_id": "NL_WEST"
+    },
+    {
+      "country": "NL",
+      "prefix": "40",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "41",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "42",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "43",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "44",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "45",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "46",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "47",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "48",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "49",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "50",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "51",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "52",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "53",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "54",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "55",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "56",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "57",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "58",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "59",
+      "profile_id": "NL_SOUTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "60",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "61",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "62",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "63",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "64",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "65",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "66",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "67",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "68",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "69",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "70",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "71",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "72",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "73",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "74",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "75",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "76",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "77",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "78",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "79",
+      "profile_id": "NL_EAST"
+    },
+    {
+      "country": "NL",
+      "prefix": "80",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "81",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "82",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "83",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "84",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "85",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "86",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "87",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "88",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "89",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "90",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "91",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "92",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "93",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "94",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "95",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "96",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "97",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "98",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "NL",
+      "prefix": "99",
+      "profile_id": "NL_NORTH"
+    },
+    {
+      "country": "BE",
+      "prefix": "10",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "11",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "12",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "13",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "14",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "15",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "16",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "17",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "18",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "19",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "20",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "21",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "22",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "23",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "24",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "25",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "26",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "27",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "28",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "29",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "30",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "31",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "32",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "33",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "34",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "35",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "36",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "37",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "38",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "39",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "40",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "41",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "42",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "43",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "44",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "45",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "46",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "47",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "48",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "49",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "50",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "51",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "52",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "53",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "54",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "55",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "56",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "57",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "58",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "59",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "60",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "61",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "62",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "63",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "64",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "65",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "66",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "67",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "68",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "69",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "70",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "71",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "72",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "73",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "74",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "75",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "76",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "77",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "78",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "79",
+      "profile_id": "BE_ARDENNES"
+    },
+    {
+      "country": "BE",
+      "prefix": "80",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "81",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "82",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "83",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "84",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "85",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "86",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "87",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "88",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "89",
+      "profile_id": "BE_COAST"
+    },
+    {
+      "country": "BE",
+      "prefix": "90",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "91",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "92",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "93",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "94",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "95",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "96",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "97",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "98",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "BE",
+      "prefix": "99",
+      "profile_id": "BE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "01",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "02",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "03",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "04",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "05",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "06",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "07",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "08",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "09",
+      "profile_id": "DE_CENTER"
+    },
+    {
+      "country": "DE",
+      "prefix": "10",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "11",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "12",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "13",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "14",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "15",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "16",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "17",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "18",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "19",
+      "profile_id": "DE_EAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "20",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "21",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "22",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "23",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "24",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "25",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "26",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "27",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "28",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "29",
+      "profile_id": "DE_NORTH"
+    },
+    {
+      "country": "DE",
+      "prefix": "30",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "31",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "32",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "33",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "34",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "35",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "36",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "37",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "38",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "39",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "40",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "41",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "42",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "43",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "44",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "45",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "46",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "47",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "48",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "49",
+      "profile_id": "DE_NORTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "50",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "51",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "52",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "53",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "54",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "55",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "56",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "57",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "58",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "59",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "60",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "61",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "62",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "63",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "64",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "65",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "66",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "67",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "68",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "69",
+      "profile_id": "DE_WEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "70",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "71",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "72",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "73",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "74",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "75",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "76",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "77",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "78",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "79",
+      "profile_id": "DE_SOUTHWEST"
+    },
+    {
+      "country": "DE",
+      "prefix": "80",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "81",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "82",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "83",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "84",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "85",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "86",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "87",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "88",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "89",
+      "profile_id": "DE_ALPINE"
+    },
+    {
+      "country": "DE",
+      "prefix": "90",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "91",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "92",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "93",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "94",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "95",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "96",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "97",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "98",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "DE",
+      "prefix": "99",
+      "profile_id": "DE_SOUTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "01",
+      "profile_id": "FR_SOUTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "02",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "03",
+      "profile_id": "FR_SOUTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "04",
+      "profile_id": "FR_SOUTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "05",
+      "profile_id": "FR_SOUTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "06",
+      "profile_id": "FR_MEDITERRANEAN"
+    },
+    {
+      "country": "FR",
+      "prefix": "07",
+      "profile_id": "FR_SOUTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "08",
+      "profile_id": "FR_NORTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "09",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "10",
+      "profile_id": "FR_NORTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "11",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "12",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "13",
+      "profile_id": "FR_MEDITERRANEAN"
+    },
+    {
+      "country": "FR",
+      "prefix": "14",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "15",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "16",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "17",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "18",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "19",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "20",
+      "profile_id": "FR_CORSICA"
+    },
+    {
+      "country": "FR",
+      "prefix": "21",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "22",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "23",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "24",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "25",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "26",
+      "profile_id": "FR_SOUTHEAST"
+    },
+    {
+      "country": "FR",
+      "prefix": "27",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "28",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "29",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "30",
+      "profile_id": "FR_MEDITERRANEAN"
+    },
+    {
+      "country": "FR",
+      "prefix": "31",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "32",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "33",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "34",
+      "profile_id": "FR_MEDITERRANEAN"
+    },
+    {
+      "country": "FR",
+      "prefix": "35",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "36",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "37",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "38",
+      "profile_id": "FR_ALPINE"
+    },
+    {
+      "country": "FR",
+      "prefix": "39",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "40",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "41",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "42",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "43",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "44",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "45",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "46",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "47",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "48",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "49",
+      "profile_id": "FR_SOUTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "50",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "51",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "52",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "53",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "54",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "55",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "56",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "57",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "58",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "59",
+      "profile_id": "FR_NORTHWEST"
+    },
+    {
+      "country": "FR",
+      "prefix": "60",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "61",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "62",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "63",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "64",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "65",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "66",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "67",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "68",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "69",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "70",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "71",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "72",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "73",
+      "profile_id": "FR_ALPINE"
+    },
+    {
+      "country": "FR",
+      "prefix": "74",
+      "profile_id": "FR_ALPINE"
+    },
+    {
+      "country": "FR",
+      "prefix": "75",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "76",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "77",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "78",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "79",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "80",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "81",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "82",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "83",
+      "profile_id": "FR_MEDITERRANEAN"
+    },
+    {
+      "country": "FR",
+      "prefix": "84",
+      "profile_id": "FR_MEDITERRANEAN"
+    },
+    {
+      "country": "FR",
+      "prefix": "85",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "86",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "87",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "88",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "89",
+      "profile_id": "FR_NORTH"
+    },
+    {
+      "country": "FR",
+      "prefix": "90",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "91",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "92",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "93",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "94",
+      "profile_id": "FR_CENTER"
+    },
+    {
+      "country": "FR",
+      "prefix": "95",
+      "profile_id": "FR_CENTER"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+FloraSelector Europe Starter 1.0.1 data notice.
+
+All postcode files used by Europe Starter are packaged inside this add-on. The exact NL/BE/DE/FR postcode datasets are derived from GeoNames Postal Code Data. GeoNames attribution must be retained. The remaining country files in this release contain FloraSelector regional postcode validation/routing configuration rather than verbatim full postal-code dumps.
+
+GeoNames: https://www.geonames.org/
+Postal-code download/readme: https://download.geonames.org/export/zip/

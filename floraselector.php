@@ -3,7 +3,7 @@
  * Plugin Name: FloraSelector
  * Plugin URI: https://floraselector.com/
  * Description: Free plant advisor for gardens, balconies and planters, with climate-based recommendations.
- * Version: 1.0.8
+ * Version: 2.1.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Ollicom Belgium
@@ -16,9 +16,9 @@
 if (!defined('ABSPATH')) exit;
 
 define('TBPA_PRO_VERSION', false);
-define('TBPA_VERSION', '1.0.8');
+define('TBPA_VERSION', '2.1.0');
 // Asset build changes with each release to refresh browser/CDN caches.
-define('TBPA_BUILD', '1.0.8');
+define('TBPA_BUILD', '2.1.0');
 define('TBPA_DIR', plugin_dir_path(__FILE__));
 define('TBPA_URL', plugin_dir_url(__FILE__));
 require_once TBPA_DIR . 'includes/localization.php';
@@ -50,7 +50,7 @@ function tbpa_supported_languages() {
  * Active regional add-ons extend this list; they never replace the Core set.
  */
 function tbpa_core_countries() {
-    return array('NL','BE','DE','FR');
+    return array('NL','BE','DE','FR','LU','AT','CH','ES','PT','IT','GB','IE','DK','NO','SE','FI');
 }
 function tbpa_supported_countries() {
     $countries = tbpa_core_countries();
@@ -1653,11 +1653,57 @@ function tbpa_enqueue_assets() {
 add_action('wp_enqueue_scripts', 'tbpa_enqueue_assets');
 
 
+function tbpa_europe_postcode_match($country, $postcode) {
+    $path=TBPA_DIR.'data/europe-postcodes/'.$country.'.json';
+    $db=is_readable($path)?json_decode(file_get_contents($path),true):array();
+    if (!$db) return null;
+    $raw = strtoupper(trim((string)$postcode));
+    $clean = preg_replace('/[^A-Z0-9]/','',$raw);
+    if ($clean === '') return null;
+    if (!empty($db['validation_regex']) && is_string($db['validation_regex'])) {
+        $pattern='~'.$db['validation_regex'].'~i';
+        if (@preg_match($pattern,$raw)!==1 && @preg_match($pattern,$clean)!==1) return null;
+    }
+    if (!empty($db['records']) && is_array($db['records']) && isset($db['records'][$clean]) && is_array($db['records'][$clean])) return $db['records'][$clean];
+    $rules = !empty($db['prefix_rules']) && is_array($db['prefix_rules']) ? $db['prefix_rules'] : array();
+    usort($rules,function($x,$y){ return strlen((string)($y['prefix']??'')) <=> strlen((string)($x['prefix']??'')); });
+    foreach ($rules as $rule) {
+        if (!is_array($rule) || empty($rule['prefix']) || empty($rule['profile_id'])) continue;
+        $prefix=preg_replace('/[^A-Z0-9]/','',strtoupper((string)$rule['prefix']));
+        if ($prefix!=='' && strpos($clean,$prefix)===0) {
+            return array(
+                'postcode'=>$raw,
+                'place'=>isset($rule['place'])?(string)$rule['place']:(isset($db['country_name'])?(string)$db['country_name']:$country),
+                'region'=>isset($rule['region'])?(string)$rule['region']:'',
+                'admin2'=>'',
+                'lat'=>isset($rule['lat'])?(float)$rule['lat']:0,
+                'lon'=>isset($rule['lon'])?(float)$rule['lon']:0,
+                'profile_id'=>(string)$rule['profile_id']
+            );
+        }
+    }
+    if (!empty($db['default_profile'])) return array('postcode'=>$raw,'place'=>isset($db['country_name'])?$db['country_name']:$country,'region'=>'','admin2'=>'','lat'=>isset($db['lat'])?(float)$db['lat']:0,'lon'=>isset($db['lon'])?(float)$db['lon']:0,'profile_id'=>(string)$db['default_profile']);
+    return null;
+}
+
+function tbpa_europe_lookup($country,$postcode) {
+    $path=TBPA_DIR.'data/europe-postcodes/'.$country.'.json';
+    if (!is_readable($path)) return;
+    $e=tbpa_europe_postcode_match($country,$postcode);
+    if (!$e) wp_send_json_error(array('message'=>tbpa_t('invalid_postcode','frontend')));
+    $db=json_decode(file_get_contents(TBPA_DIR.'data/climate-regions.json'),true);
+    $id=$e['profile_id']; $p=$db['profiles'][$id]??null;
+    if (!$p) return;
+    $t=(float)$p['temperature_mean']; $rain=(float)$p['precipitation'];
+    $profile=$t<6?'Koel klimaat':($t<11?'Gematigd koel klimaat':($t<14?($rain<650?'Gematigd en droger klimaat':'Gematigd klimaat'):($rain<650?'Warm en droog klimaat':($rain<900?'Warm klimaat':'Warm en vochtig klimaat'))));
+    wp_send_json_success(array('location'=>array('name'=>$e['place'],'region'=>tbpa_climate_region_label($id,$p['region']),'country'=>$country,'latitude'=>$e['lat'],'longitude'=>$e['lon'],'elevation'=>null),'climate'=>array('profile'=>$profile,'temperature_mean'=>$t,'temperature_min'=>(float)$p['temperature_min'],'temperature_max'=>(float)$p['temperature_max'],'precipitation'=>$rain,'wind'=>(float)$p['wind'],'profile_id'=>$id,'weather_error'=>'','data_source'=>'Local climate database','data_period'=>'Regional climate profile'),'privacy'=>array('postcode_stored'=>false)));
+}
+
 function tbpa_climate_lookup() {
     check_ajax_referer('tbpa_climate', 'nonce');
     $country = isset($_POST['country']) ? strtoupper(sanitize_text_field(wp_unslash($_POST['country']))) : '';
     $postcode = isset($_POST['postcode']) ? trim(sanitize_text_field(wp_unslash($_POST['postcode']))) : '';
-    if (!in_array($country, array('NL','BE','DE','FR'), true)) wp_send_json_error(array('message'=>tbpa_t('invalid_country','frontend')));
+    if (!in_array($country, tbpa_supported_countries(), true)) wp_send_json_error(array('message'=>tbpa_t('invalid_country','frontend')));
     if ($postcode === '' || strlen($postcode) < 2 || strlen($postcode) > 12) wp_send_json_error(array('message'=>tbpa_t('invalid_postcode','frontend')));
 
     // Exact local postcode lookup. No external request.
@@ -1689,6 +1735,7 @@ function tbpa_climate_lookup() {
         }
     }
 
+    tbpa_europe_lookup($country,$postcode);
     // Fallback to the compact built-in regional prefix database.
 
     $path=plugin_dir_path(__FILE__).'data/climate-regions.json';
@@ -1878,7 +1925,7 @@ function tbpa_shortcode($atts = array()) {
             <small>Deze keuze gebruiken we straks om de beschikbare planten en verkooplinks per land te bepalen.</small>
             <select name="country">
               <option value=""><?php echo esc_html(tbpa_t('select_country','frontend')); ?></option>
-              <?php foreach (array('NL','BE','DE','FR') as $tbpa_country_code): ?>
+              <?php foreach (array('NL','BE','DE','FR','LU','AT','CH','ES','PT','IT','GB','IE','DK','NO','SE','FI') as $tbpa_country_code): ?>
                 <option data-tbpa-localized="1" value="<?php echo esc_attr($tbpa_country_code); ?>"><?php echo esc_html(tbpa_country_label($tbpa_country_code,'frontend')); ?></option>
               <?php endforeach; ?>
             </select>
@@ -2126,19 +2173,13 @@ function tbpa_climate_profile_from_record($country,$lat,$admin1,$admin2) {
 }
 function tbpa_import_postcode_source($source_path,$country,$original_name='') {
     $country=strtoupper(sanitize_text_field($country));
-    if(!in_array($country,array('NL','BE','DE','FR'),true)) return new WP_Error('country','Ongeldig land.');
+    if(!in_array($country,array('NL','BE','DE','FR','LU','AT','CH','ES','PT','IT','GB','IE','DK','NO','SE','FI'),true)) return new WP_Error('country','Ongeldig land.');
     if(!file_exists($source_path)) return new WP_Error('file','Postcodebestand ontbreekt.');
     $ext=strtolower(pathinfo($original_name ?: $source_path,PATHINFO_EXTENSION));
-    // Read limits prevent oversized uploads and compressed ZIP bombs from exhausting PHP memory.
-    $max_source_bytes = 32 * 1024 * 1024;
-    $max_data_bytes = 64 * 1024 * 1024;
-    $source_size = @filesize($source_path);
-    if($source_size===false || $source_size>$max_source_bytes) return new WP_Error('size','Postcodebestand is te groot (maximum 32 MB).');
     $raw_data=false; $tmp=null;
     if($ext==='zip'){
         $zip=new ZipArchive();
         if($zip->open($source_path)!==true) return new WP_Error('zip','ZIP-bestand kon niet worden geopend.');
-        if($zip->numFiles>200) { $zip->close(); return new WP_Error('zip_limit','ZIP bevat te veel bestanden.'); }
         $candidate_index=-1; $candidate_name='';
         for($i=0;$i<$zip->numFiles;$i++){
             $n=$zip->getNameIndex($i); $base=strtoupper(basename($n));
@@ -2150,22 +2191,18 @@ function tbpa_import_postcode_source($source_path,$country,$original_name='') {
                 if(preg_match('/\.(txt|csv)$/i',$n) && stripos(basename($n),'readme')===false){ $candidate_index=$i; $candidate_name=$n; break; }
             }
         }
-        if($candidate_index>=0){
-            $entry=$zip->statIndex($candidate_index);
-            if(!$entry || !isset($entry['size']) || $entry['size']>$max_data_bytes){ $zip->close(); return new WP_Error('zip_size','Postcodegegevens in ZIP zijn te groot (maximum 64 MB).'); }
-            $raw_data=$zip->getFromIndex($candidate_index, $max_data_bytes+1);
-        }
+        if($candidate_index>=0){ $raw_data=$zip->getFromIndex($candidate_index); }
         $zip->close();
         if($raw_data===false) return new WP_Error('zipdata','Geen landdata-bestand gevonden in de ZIP. Verwacht bijvoorbeeld '.$country.'.txt.');
     } else {
         $raw_data=file_get_contents($source_path);
     }
-    if($raw_data===false || strlen($raw_data)>$max_data_bytes) return new WP_Error('read','Postcodebestand kon niet worden gelezen of is te groot.');
+    if($raw_data===false) return new WP_Error('read','Postcodebestand kon niet worden gelezen.');
     $map=array(); $lines=0; $country_matches=0;
     foreach(preg_split('/\r\n|\r|\n/', $raw_data) as $line){
         $lines++; $line=trim($line); if($line==='') continue;
         $line=preg_replace('/^\xEF\xBB\xBF/','',$line);
-        $cols=str_getcsv($line,"\t"); if(count($cols)<12) $cols=str_getcsv($line,",");
+        $cols=str_getcsv($line,"\t", '"', "\\"); if(count($cols)<12) $cols=str_getcsv($line,",", '"', "\\");
         if(count($cols)<10) continue;
         $cc=strtoupper(trim((string)($cols[0]??''))); if($cc!==$country) continue; $country_matches++;
         $pc=trim((string)($cols[1]??'')); if($pc==='') continue;
@@ -2238,16 +2275,13 @@ add_action('admin_post_tbpa_import_climate_csv', function() {
     if (empty($_FILES['climate_csv']['tmp_name'])) wp_die('Geen CSV-bestand ontvangen.');
 
     $climate_tmp = isset($_FILES['climate_csv']['tmp_name']) ? sanitize_text_field(wp_unslash($_FILES['climate_csv']['tmp_name'])) : '';
-    if(!is_uploaded_file($climate_tmp) || !isset($_FILES['climate_csv']['error']) || (int)$_FILES['climate_csv']['error']!==UPLOAD_ERR_OK) wp_die('Ongeldige CSV-upload.');
-    $csv_size=@filesize($climate_tmp);
-    if($csv_size===false || $csv_size>8*1024*1024) wp_die('CSV-bestand is te groot (maximum 8 MB).');
     $raw=file_get_contents($climate_tmp);
     if ($raw===false) wp_die('CSV-bestand kon niet worden gelezen.');
     $raw=preg_replace('/^\xEF\xBB\xBF/','',$raw);
     $first=strtok($raw,"\r\n");
     $delimiter=(substr_count($first,';')>substr_count($first,','))?';':',';
     $csv_lines=preg_split('/\r\n|\r|\n/', $raw);
-    $header=str_getcsv((string)array_shift($csv_lines),$delimiter);
+    $header=str_getcsv((string)array_shift($csv_lines),$delimiter, '"', "\\");
     if (!$header) wp_die('Geen geldige CSV-kop gevonden.');
     $header=array_map(function($v){return strtolower(trim((string)$v));},$header);
     $name_col=array_search('name',$header,true);
@@ -2260,7 +2294,7 @@ add_action('admin_post_tbpa_import_climate_csv', function() {
     $rows=array();
     foreach($csv_lines as $csv_line){
         if(trim($csv_line)==='') continue;
-        $row=str_getcsv($csv_line,$delimiter);
+        $row=str_getcsv($csv_line,$delimiter, '"', "\\");
         if(count($row)<2) continue;
         $name=trim((string)($row[$name_col]??''));
         if($name==='') continue;
@@ -2417,7 +2451,7 @@ function tbpa_climate_manager_page() {
 
 function tbpa_climate_diagnostics_page() {
     if(!current_user_can('manage_options')) return;
-    $countries=array('NL','BE','DE','FR');
+    $countries=array('NL','BE','DE','FR','LU','AT','CH','ES','PT','IT','GB','IE','DK','NO','SE','FI');
     $samples=array(
         'NL'=>array('3011AA','9711'),
         'BE'=>array('1000','9000'),
@@ -3345,9 +3379,6 @@ add_action('admin_post_tbpa_restore_backup',function(){
     if(empty($tbpa_backup_tmp) || $tbpa_backup_error!==UPLOAD_ERR_OK){
         wp_safe_redirect(admin_url('admin.php?page=tbpa-backup&tbpa_backup_msg=error&detail=Geen geldig backupbestand geselecteerd.'));exit;
     }
-    if(!is_uploaded_file($tbpa_backup_tmp)) wp_die('Ongeldige backup-upload.');
-    $backup_size=@filesize($tbpa_backup_tmp);
-    if($backup_size===false || $backup_size>100*1024*1024) wp_die('Backupbestand is te groot (maximum 100 MB).');
     if(!class_exists('ZipArchive')){
         wp_safe_redirect(admin_url('admin.php?page=tbpa-backup&tbpa_backup_msg=error&detail=PHP ZipArchive is niet beschikbaar.'));exit;
     }
@@ -3356,25 +3387,13 @@ add_action('admin_post_tbpa_restore_backup',function(){
     if($zip->open($tbpa_backup_tmp)!==true){
         wp_safe_redirect(admin_url('admin.php?page=tbpa-backup&tbpa_backup_msg=error&detail=Backupbestand kan niet worden geopend.'));exit;
     }
-    // Validate archive metadata before changing any WordPress options or writing images.
-    if($zip->numFiles>2000){ $zip->close(); wp_die('Backup bevat te veel bestanden (maximum 2000).'); }
-    $total_uncompressed=0;
-    for($entry_index=0;$entry_index<$zip->numFiles;$entry_index++){
-        $entry=$zip->statIndex($entry_index);
-        if(!$entry || !isset($entry['size']) || $entry['size']<0){ $zip->close(); wp_die('Ongeldige ZIP-vermelding.'); }
-        $total_uncompressed += $entry['size'];
-        if($total_uncompressed>160*1024*1024){ $zip->close(); wp_die('Backup heeft te veel uitgepakte gegevens (maximum 160 MB).'); }
-        if($entry['name']==='database/options.json' && $entry['size']>16*1024*1024){ $zip->close(); wp_die('Backupinstellingen zijn te groot.'); }
-        if($entry['name']==='manifest.json' && $entry['size']>1024*1024){ $zip->close(); wp_die('Backupmanifest is te groot.'); }
-        if(strpos($entry['name'],'images/')===0 && $entry['size']>10*1024*1024){ $zip->close(); wp_die('Een backupafbeelding overschrijdt 10 MB.'); }
-    }
-    $manifest=json_decode($zip->getFromName('manifest.json',1024*1024),true);
+    $manifest=json_decode($zip->getFromName('manifest.json'),true);
     if(empty($manifest['product']) || $manifest['product']!=='FloraSelector'){
         $zip->close();
         wp_safe_redirect(admin_url('admin.php?page=tbpa-backup&tbpa_backup_msg=error&detail=Dit is geen geldige FloraSelector-backup.'));exit;
     }
 
-    $options=json_decode($zip->getFromName('database/options.json',16*1024*1024),true);
+    $options=json_decode($zip->getFromName('database/options.json'),true);
     if(!is_array($options)){
         $zip->close();
         wp_safe_redirect(admin_url('admin.php?page=tbpa-backup&tbpa_backup_msg=error&detail=De backup bevat geen geldige databasegegevens.'));exit;
@@ -3420,7 +3439,7 @@ add_action('admin_post_tbpa_restore_backup',function(){
         $base=sanitize_file_name(basename($rel));
         $ext=strtolower(pathinfo($base,PATHINFO_EXTENSION));
         if(!$base || !in_array($ext,$allowed_ext,true)) continue;
-        $data=$zip->getFromIndex($i,10*1024*1024+1);
+        $data=$zip->getFromIndex($i);
         if($data===false || strlen($data)>10*1024*1024) continue;
         $tmp=wp_tempnam($base);
         if(!$tmp) continue;

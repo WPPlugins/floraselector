@@ -1,0 +1,1 @@
+{"version":"1.0","country":"IE","country_name":"Ierland","source":"FloraSelector Europe Starter regional postcode climate mapping","mapping_level":"postcode prefix / regional","validation_regex":"^[A-Z0-9]{3}(?: ?[A-Z0-9]{4})?$","default_profile":"IE_GENERIC","lat":53.2,"lon":-8.2,"records":{},"prefix_rules":[]}
