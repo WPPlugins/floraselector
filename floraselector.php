@@ -3,7 +3,7 @@
  * Plugin Name: FloraSelector
  * Plugin URI: https://floraselector.com/
  * Description: Free plant advisor for gardens, balconies and planters, with climate-based recommendations.
- * Version: 2.1.0
+ * Version: 2.1.11
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Ollicom Belgium
@@ -16,9 +16,9 @@
 if (!defined('ABSPATH')) exit;
 
 define('TBPA_PRO_VERSION', false);
-define('TBPA_VERSION', '2.1.0');
+define('TBPA_VERSION', '2.1.11');
 // Asset build changes with each release to refresh browser/CDN caches.
-define('TBPA_BUILD', '2.1.0');
+define('TBPA_BUILD', '2.1.11');
 define('TBPA_DIR', plugin_dir_path(__FILE__));
 define('TBPA_URL', plugin_dir_url(__FILE__));
 require_once TBPA_DIR . 'includes/localization.php';
@@ -175,7 +175,7 @@ function tbpa_language_from_locale($locale) {
  * A forced plugin language wins. In automatic mode the frontend checks
  * common multilingual plugins first, then falls back to the WordPress locale.
  */
-function tbpa_current_language($context = 'frontend') {
+function tbpa_current_language($context = 'frontend', $ignore_visitor = false) {
     $forced = tbpa_language_mode($context === 'admin' ? 'admin' : 'frontend');
 
     // Frontend visitor language preference. "Automatic" removes this cookie
@@ -183,14 +183,21 @@ function tbpa_current_language($context = 'frontend') {
     // A visitor cookie is intentionally considered only in Automatic mode. A
     // fixed administrator setting must always win, including for visitors who
     // previously selected another language.
-    if ($context === 'frontend' && $forced === 'auto' && isset($_COOKIE['tbpa_frontend_lang'])) {
+    if (!$ignore_visitor && $context === 'frontend' && $forced === 'auto' && isset($_COOKIE['tbpa_frontend_lang']) && is_string($_COOKIE['tbpa_frontend_lang'])) {
         $visitor_lang = sanitize_key(wp_unslash($_COOKIE['tbpa_frontend_lang']));
         if (in_array($visitor_lang, array_keys(tbpa_supported_languages()), true)) {
             return $visitor_lang;
         }
     }
 
-    if ($forced !== 'auto') return $forced;
+    if ($forced !== 'auto' && !($context === 'frontend' && $ignore_visitor)) return $forced;
+    // The translated page's language is sent by the cacheable shell. AJAX has no page locale.
+    if (!$ignore_visitor && $context === 'frontend' && wp_doing_ajax()) {
+        $action = isset($_POST['action']) && is_string($_POST['action']) ? sanitize_key(wp_unslash($_POST['action'])) : '';
+        $lang = isset($_POST['tbpa_page_language']) && is_string($_POST['tbpa_page_language']) ? sanitize_key(wp_unslash($_POST['tbpa_page_language'])) : '';
+        if (in_array($action, array('tbpa_advisor_bootstrap','tbpa_advisor_catalogue','tbpa_climate_lookup'), true)
+            && in_array($lang, array_keys(tbpa_supported_languages()), true)) return $lang;
+    }
 
     if ($context === 'frontend' && !is_admin()) {
         if (function_exists('pll_current_language')) {
@@ -996,9 +1003,10 @@ function tbpa_i18n_catalog() {
 
 function tbpa_t($key, $context = 'frontend') {
     static $resolving = false;
+    static $catalog = null;
     if ($resolving) return (string) $key;
     $resolving = true;
-    $catalog = tbpa_i18n_catalog();
+    if ($catalog === null) $catalog = tbpa_i18n_catalog();
     $lang = tbpa_current_language($context);
     $value = isset($catalog[$lang][$key])
         ? $catalog[$lang][$key]
@@ -1201,13 +1209,15 @@ register_activation_hook(__FILE__, function() {
 });
 
 function tbpa_load_seed_plants() {
+    static $seed = null;
+    if ($seed !== null) return $seed;
     $file = TBPA_DIR . 'assets/plants.json';
     if (!file_exists($file)) return array();
     $data = json_decode(file_get_contents($file), true);
     if (!is_array($data)) return array();
     foreach ($data as $id => &$plant) $plant['_tbpa_i18n_id'] = (string)$id;
     unset($plant);
-    return $data;
+    return $seed = $data;
 }
 
 function tbpa_normalize_safety_name($value) {
@@ -1449,6 +1459,47 @@ function tbpa_get_repository_standard_images() {
     return $cache;
 }
 
+function tbpa_repository_filename_index($reset = false) {
+    static $index = null;
+    static $hooks_registered = false;
+    if ($reset === true) { $index = null; return array(); }
+    if ($index !== null) return $index;
+    $index = array();
+    $attachments = get_posts(array(
+        'post_type' => 'attachment', 'post_status' => 'inherit',
+        'posts_per_page' => -1, 'fields' => 'ids',
+        'meta_query' => array(array('key' => '_floraselector_image_status', 'value' => 'standard', 'compare' => '='))
+    ));
+    foreach ((array)$attachments as $attachment_id) {
+        $attachment_id = (int)$attachment_id;
+        $attached = get_attached_file($attachment_id);
+        if (!$attached) continue;
+        $filename = strtolower(pathinfo(wp_basename($attached), PATHINFO_FILENAME));
+        $filename = preg_replace('/^\d{3}-/', '', $filename);
+        // Keep all candidate IDs in their original query order.
+        $index[$filename][] = $attachment_id;
+    }
+    // A media edit in the same request must not reuse stale filenames.
+    if (!$hooks_registered) {
+        $hooks_registered = true;
+        foreach (array('added_post_meta','updated_post_meta','deleted_post_meta') as $hook) {
+            add_action($hook, 'tbpa_repository_filename_meta_changed', 10, 4);
+        }
+        foreach (array('add_attachment','edit_attachment','delete_attachment','deleted_post') as $hook) {
+            add_action($hook, 'tbpa_repository_filename_index_reset', 10, 0);
+        }
+    }
+    return $index;
+}
+function tbpa_repository_filename_index_reset() {
+    tbpa_repository_filename_index(true);
+}
+function tbpa_repository_filename_meta_changed($meta_id, $object_id, $meta_key, $value = null) {
+    if (in_array($meta_key, array('_wp_attached_file','_floraselector_image_status','_floraselector_plant_id'), true)) {
+        tbpa_repository_filename_index_reset();
+    }
+}
+
 function tbpa_repository_image_for_plant($plant) {
     if (!is_array($plant)) return array();
     $map = tbpa_get_repository_standard_images();
@@ -1468,22 +1519,10 @@ function tbpa_repository_image_for_plant($plant) {
         // Final direct lookup: Repository imports standard images as
         // 001-lavendel.webp while the legacy catalogue stores
         // fs-lavendel.webp. Match the actual imported attachment filename.
-        $attachments = get_posts(array(
-            'post_type' => 'attachment', 'post_status' => 'inherit',
-            'posts_per_page' => -1, 'fields' => 'ids',
-            'meta_query' => array(array('key' => '_floraselector_image_status', 'value' => 'standard', 'compare' => '='))
-        ));
-        foreach ((array)$attachments as $attachment_id) {
-            $attached = get_attached_file((int)$attachment_id);
-            if (!$attached) continue;
-            $filename = strtolower(pathinfo(wp_basename($attached), PATHINFO_FILENAME));
-            $filename = preg_replace('/^\d{3}-/', '', $filename);
-            if ($filename === $base) {
-                $url = wp_get_attachment_url((int)$attachment_id);
-                if ($url) {
-                    return array('url'=>$url, 'plant_id'=>(string)get_post_meta((int)$attachment_id, '_floraselector_plant_id', true), 'attachment_id'=>(int)$attachment_id);
-                }
-            }
+        $index = tbpa_repository_filename_index();
+        foreach ($index[$base] ?? array() as $attachment_id) {
+            $url = wp_get_attachment_url($attachment_id);
+            if ($url) return array('url'=>$url, 'plant_id'=>(string)get_post_meta($attachment_id, '_floraselector_plant_id', true), 'attachment_id'=>$attachment_id);
         }
     }
     return array();
@@ -1501,9 +1540,9 @@ function tbpa_master_image_url($plant) {
     return !empty($info['url']) ? $info['url'] : '';
 }
 
-function tbpa_apply_approved_bundled_image($plant) {
+function tbpa_apply_approved_bundled_image($plant, $info = null) {
     if (!is_array($plant) || empty($plant['name'])) return $plant;
-    $info = tbpa_repository_image_for_plant($plant);
+    if ($info === null) $info = tbpa_repository_image_for_plant($plant);
     if (!empty($info['url'])) {
         $plant['image_url'] = $info['url'];
         $plant['image_source'] = 'repository_standard';
@@ -1555,8 +1594,12 @@ function tbpa_get_plants() {
         }
 
         $repo_info = tbpa_repository_image_for_plant($plant);
-        if (!empty($repo_info['plant_id'])) $plant['plant_id'] = (string)$repo_info['plant_id'];
-        $plant = tbpa_apply_approved_bundled_image($plant);
+        if (!empty($repo_info['plant_id']) && (string)($plant['plant_id'] ?? '') !== (string)$repo_info['plant_id']) {
+            // Preserve the original second lookup if the resolved ID changes.
+            $plant['plant_id'] = (string)$repo_info['plant_id'];
+            $repo_info = tbpa_repository_image_for_plant($plant);
+        }
+        $plant = tbpa_apply_approved_bundled_image($plant, $repo_info);
 
         $seen[$key] = true;
         $clean[] = $plant;
@@ -1598,19 +1641,42 @@ function tbpa_get_local_image_map() {
     return $out;
 }
 
+require_once TBPA_DIR . 'includes/advisor-cache.php';
+
+function tbpa_register_assets() {
+    $build_version = defined('TBPA_BUILD') ? TBPA_BUILD : TBPA_VERSION;
+    if (!wp_style_is('tbpa-style', 'registered')) {
+        wp_register_style('tbpa-style', TBPA_URL . 'assets/style.css', array(), $build_version);
+    }
+    if (!wp_script_is('tbpa-advisor-loader', 'registered')) {
+        wp_register_script('tbpa-advisor-loader', TBPA_URL . 'assets/advisor-loader.js', array(), $build_version, true);
+    }
+    if (!wp_script_is('tbpa-app', 'registered')) {
+        wp_register_script('tbpa-app', TBPA_URL . 'assets/app.js', array('tbpa-advisor-loader'), $build_version, true);
+    }
+}
+function tbpa_page_contains_advisor_shortcode() {
+    if (!is_singular()) return false;
+    $post = get_queried_object();
+    return $post instanceof WP_Post && has_shortcode($post->post_content, 'tuin_plantenadviseur');
+}
+function tbpa_prepare_assets() {
+    tbpa_register_assets();
+    if (tbpa_page_contains_advisor_shortcode()) wp_enqueue_style('tbpa-style');
+}
 function tbpa_enqueue_assets() {
-    $asset_version = defined('TBPA_BUILD') ? TBPA_BUILD : TBPA_VERSION;
-    wp_enqueue_style('tbpa-style', TBPA_URL . 'assets/style.css', array(), $asset_version);
-    wp_enqueue_script('tbpa-app', TBPA_URL . 'assets/app.js', array(), $asset_version, true);
-    wp_localize_script('tbpa-app', 'TBPA_DATA', array(
-        'plantsUrl' => TBPA_URL . 'assets/plants.json',
-        'plantsData' => tbpa_frontend_localized_plants(),
+    tbpa_register_assets();
+    wp_enqueue_style('tbpa-style');
+    wp_enqueue_script('tbpa-app');
+}
+function tbpa_advisor_frontend_config() {
+    return array(
         'monthNames' => tbpa_month_labels('frontend'),
+        'licensePlan' => 'free',
         'regionLabels' => tbpa_localized_region_labels('frontend'),
         'countryLabels' => tbpa_localized_country_labels('frontend'),
         'plantImagesBaseUrl' => '',
         'customImageBaseUrl' => tbpa_custom_image_url(),
-                'approvedImages' => tbpa_get_local_image_map(),
                 'imageVersion' => TBPA_VERSION,
         'ajaxUrl' => admin_url('admin-ajax.php'),
         'nonce' => wp_create_nonce('tbpa_click'),
@@ -1648,14 +1714,44 @@ function tbpa_enqueue_assets() {
             'location' => tbpa_t('location', 'frontend'),
         ),
 
-    ));
+    );
 }
-add_action('wp_enqueue_scripts', 'tbpa_enqueue_assets');
+add_action('wp_enqueue_scripts', 'tbpa_prepare_assets');
 
+function tbpa_climate_profiles_registry() {
+    $profiles=array();
+    $base_path=plugin_dir_path(__FILE__).'data/climate-regions.json';
+    if(is_readable($base_path)){
+        $base=json_decode((string)file_get_contents($base_path),true);
+        if(is_array($base) && !empty($base['profiles']) && is_array($base['profiles'])) $profiles=$base['profiles'];
+    }
+    if(function_exists('tbpa_addon_climate_profiles')) $profiles=array_merge($profiles,tbpa_addon_climate_profiles());
+    return $profiles;
+}
 
-function tbpa_europe_postcode_match($country, $postcode) {
-    $path=TBPA_DIR.'data/europe-postcodes/'.$country.'.json';
-    $db=is_readable($path)?json_decode(file_get_contents($path),true):array();
+function tbpa_climate_profiles_for_country($country) {
+    $country=strtoupper((string)$country);
+    $out=array();
+    foreach(tbpa_climate_profiles_registry() as $id=>$profile){
+        if(!is_array($profile)) continue;
+        $pcountry=!empty($profile['country']) ? strtoupper((string)$profile['country']) : strtoupper(substr((string)$id,0,2));
+        if($pcountry===$country) $out[$id]=$profile;
+    }
+    return $out;
+}
+
+function tbpa_climate_country_referenced_profile_ids($country,$db=null) {
+    if($db===null) $db=tbpa_climate_country_db($country);
+    $ids=array();
+    if(is_array($db)){
+        if(!empty($db['records']) && is_array($db['records'])) foreach($db['records'] as $r) if(is_array($r)&&!empty($r['profile_id'])) $ids[]=(string)$r['profile_id'];
+        if(!empty($db['prefix_rules']) && is_array($db['prefix_rules'])) foreach($db['prefix_rules'] as $r) if(is_array($r)&&!empty($r['profile_id'])) $ids[]=(string)$r['profile_id'];
+        if(!empty($db['default_profile'])) $ids[]=(string)$db['default_profile'];
+    }
+    return array_values(array_unique(array_filter($ids)));
+}
+
+function tbpa_postcode_match_db($country, $postcode, $db) {
     if (!$db) return null;
     $raw = strtoupper(trim((string)$postcode));
     $clean = preg_replace('/[^A-Z0-9]/','',$raw);
@@ -1664,11 +1760,21 @@ function tbpa_europe_postcode_match($country, $postcode) {
         $pattern='~'.$db['validation_regex'].'~i';
         if (@preg_match($pattern,$raw)!==1 && @preg_match($pattern,$clean)!==1) return null;
     }
-    if (!empty($db['records']) && is_array($db['records']) && isset($db['records'][$clean]) && is_array($db['records'][$clean])) return $db['records'][$clean];
+    // Strip optional international prefixes only where the regional format permits them.
+    $prefixes=array('LU'=>'L','AT'=>'A','CH'=>'CH','DK'=>'DK','FI'=>'FI');
+    if(isset($prefixes[$country])) $clean=preg_replace('/^'.$prefixes[$country].'(?=[0-9])/','',$clean);
+    if (!empty($db['records']) && is_array($db['records'])) {
+        if(isset($db['records'][$clean]) && is_array($db['records'][$clean])) return $db['records'][$clean];
+        // Dutch bundled data is indexed by the four-digit postal district.
+        if($country==='NL' && preg_match('/^[0-9]{4}[A-Z]{2}$/D',$clean)) {
+            $district=substr($clean,0,4);
+            if(isset($db['records'][$district]) && is_array($db['records'][$district])) return $db['records'][$district];
+        }
+    }
     $rules = !empty($db['prefix_rules']) && is_array($db['prefix_rules']) ? $db['prefix_rules'] : array();
     usort($rules,function($x,$y){ return strlen((string)($y['prefix']??'')) <=> strlen((string)($x['prefix']??'')); });
     foreach ($rules as $rule) {
-        if (!is_array($rule) || empty($rule['prefix']) || empty($rule['profile_id'])) continue;
+        if (!is_array($rule) || !isset($rule['prefix']) || (string)$rule['prefix']==='' || empty($rule['profile_id'])) continue;
         $prefix=preg_replace('/[^A-Z0-9]/','',strtoupper((string)$rule['prefix']));
         if ($prefix!=='' && strpos($clean,$prefix)===0) {
             return array(
@@ -1684,6 +1790,10 @@ function tbpa_europe_postcode_match($country, $postcode) {
     }
     if (!empty($db['default_profile'])) return array('postcode'=>$raw,'place'=>isset($db['country_name'])?$db['country_name']:$country,'region'=>'','admin2'=>'','lat'=>isset($db['lat'])?(float)$db['lat']:0,'lon'=>isset($db['lon'])?(float)$db['lon']:0,'profile_id'=>(string)$db['default_profile']);
     return null;
+}
+
+function tbpa_europe_postcode_match($country,$postcode) {
+    return tbpa_postcode_match_db($country,$postcode,tbpa_climate_country_db($country));
 }
 
 function tbpa_europe_lookup($country,$postcode) {
@@ -1703,45 +1813,45 @@ function tbpa_climate_lookup() {
     check_ajax_referer('tbpa_climate', 'nonce');
     $country = isset($_POST['country']) ? strtoupper(sanitize_text_field(wp_unslash($_POST['country']))) : '';
     $postcode = isset($_POST['postcode']) ? trim(sanitize_text_field(wp_unslash($_POST['postcode']))) : '';
-    if (!in_array($country, tbpa_supported_countries(), true)) wp_send_json_error(array('message'=>tbpa_t('invalid_country','frontend')));
+    if (!in_array($country, tbpa_enabled_countries(), true)) wp_send_json_error(array('message'=>tbpa_t('invalid_country','frontend')));
     if ($postcode === '' || strlen($postcode) < 2 || strlen($postcode) > 12) wp_send_json_error(array('message'=>tbpa_t('invalid_postcode','frontend')));
 
-    // Exact local postcode lookup. No external request.
+    // Exact local postcode lookup. No external request. Add-ons may also provide
+    // validated postcode-prefix rules and their own climate profiles.
+    $base_path=plugin_dir_path(__FILE__).'data/climate-regions.json';
+    $base=is_readable($base_path)?json_decode((string)file_get_contents($base_path),true):array();
+    if(!is_array($base)) $base=array();
+    if(empty($base['rules']) || !is_array($base['rules'])) $base['rules']=array();
+    $base['profiles']=tbpa_climate_profiles_registry();
+
     $exact_db=tbpa_climate_country_db($country);
-    if(!empty($exact_db['records'])){
-        if(is_array($exact_db) && !empty($exact_db['records'])){
-            $clean=preg_replace('/[^A-Z0-9]/','',strtoupper($postcode));
-            if(isset($exact_db['records'][$clean])){
-                $e=$exact_db['records'][$clean];
-                $base_path=plugin_dir_path(__FILE__).'data/climate-regions.json';
-                $base=json_decode(file_get_contents($base_path),true);
-                $profile_id=$e['profile_id'];
-                if(isset($base['profiles'][$profile_id])){
-                    $p=$base['profiles'][$profile_id];
-                    $t=(float)$p['temperature_mean']; $rain=(float)$p['precipitation'];
-                    if($t<6) $profile='Koel klimaat';
-                    elseif($t<11) $profile='Gematigd koel klimaat';
-                    elseif($t<14) $profile=($rain<650)?'Gematigd en droger klimaat':'Gematigd klimaat';
-                    elseif($rain<650) $profile='Warm en droog klimaat';
-                    elseif($rain<900) $profile='Warm klimaat';
-                    else $profile='Warm en vochtig klimaat';
-                    wp_send_json_success(array(
-                        'location'=>array('name'=>$e['place'],'region'=>$e['region'],'country'=>$country,'latitude'=>(float)$e['lat'],'longitude'=>(float)$e['lon'],'elevation'=>null),
-                        'climate'=>array('profile'=>$profile,'temperature_mean'=>(float)$p['temperature_mean'],'temperature_min'=>(float)$p['temperature_min'],'temperature_max'=>(float)$p['temperature_max'],'precipitation'=>(float)$p['precipitation'],'wind'=>(float)$p['wind'],'data_source'=>'Lokale klimaatdatabase','data_period'=>'Regionaal klimaatprofiel','weather_error'=>'','profile_id'=>$profile_id),
-                        'privacy'=>array('postcode_stored'=>false,'purpose'=>'Klimaatbepaling')
-                    ));
-                }
-            }
+    $e=tbpa_postcode_match_db($country,$postcode,$exact_db);
+    if(is_array($e) && !empty($e['profile_id'])){
+        $profile_id=$e['profile_id'];
+        if(isset($base['profiles'][$profile_id])){
+            $p=$base['profiles'][$profile_id];
+            $t=(float)$p['temperature_mean']; $rain=(float)$p['precipitation'];
+            if($t<6) $profile='Koel klimaat';
+            elseif($t<11) $profile='Gematigd koel klimaat';
+            elseif($t<14) $profile=($rain<650)?'Gematigd en droger klimaat':'Gematigd klimaat';
+            elseif($rain<650) $profile='Warm en droog klimaat';
+            elseif($rain<900) $profile='Warm klimaat';
+            else $profile='Warm en vochtig klimaat';
+            wp_send_json_success(array(
+                'location'=>array('name'=>isset($e['place'])?$e['place']:$country,'region'=>tbpa_climate_region_label($profile_id, $p['region'] ?? ($e['region'] ?? ''), 'frontend'),'country'=>$country,'latitude'=>isset($e['lat'])?(float)$e['lat']:null,'longitude'=>isset($e['lon'])?(float)$e['lon']:null,'elevation'=>null),
+                'climate'=>array('profile'=>$profile,'temperature_mean'=>(float)$p['temperature_mean'],'temperature_min'=>(float)$p['temperature_min'],'temperature_max'=>(float)$p['temperature_max'],'precipitation'=>(float)$p['precipitation'],'wind'=>(float)$p['wind'],'data_source'=>tbpa_t('local_climate_database','frontend'),'data_period'=>tbpa_t('regional_climate_profile','frontend'),'weather_error'=>'','profile_id'=>$profile_id),
+                'privacy'=>array('postcode_stored'=>false,'purpose'=>tbpa_t('climate_determination','frontend'))
+            ));
         }
     }
 
-    tbpa_europe_lookup($country,$postcode);
-    // Fallback to the compact built-in regional prefix database.
+    if(is_array($exact_db) && $exact_db){
+        wp_send_json_error(array('message'=>tbpa_t('postcode_not_found','frontend')));
+    }
 
-    $path=plugin_dir_path(__FILE__).'data/climate-regions.json';
-    if(!file_exists($path)) wp_send_json_error(array('message'=>tbpa_translate_display_piece('De lokale klimaatdatabase ontbreekt.',tbpa_display_phrase_map(tbpa_current_language('frontend')))));
-    $db=json_decode(file_get_contents($path),true);
-    if(!is_array($db) || empty($db['rules']) || empty($db['profiles'])) wp_send_json_error(array('message'=>tbpa_translate_display_piece('De lokale klimaatdatabase kan niet worden gelezen.',tbpa_display_phrase_map(tbpa_current_language('frontend')))));
+    // Fallback to the compact built-in regional prefix database.
+    $db=$base;
+    if(!is_array($db) || empty($db['rules']) || empty($db['profiles'])) wp_send_json_error(array('message'=>tbpa_t('climate_db_unreadable','frontend')));
 
     $clean=preg_replace('/[^A-Z0-9]/','',strtoupper($postcode));
     $prefix=substr($clean,0,2);
@@ -1749,7 +1859,7 @@ function tbpa_climate_lookup() {
     foreach($db['rules'] as $rule){
         if($rule['country']===$country && $rule['prefix']===$prefix){ $profile_id=$rule['profile_id']; break; }
     }
-    if(!$profile_id || empty($db['profiles'][$profile_id])) wp_send_json_error(array('message'=>tbpa_translate_display_piece('Deze postcode valt nog niet binnen de lokale klimaatdatabase.',tbpa_display_phrase_map(tbpa_current_language('frontend')))));
+    if(!$profile_id || empty($db['profiles'][$profile_id])) wp_send_json_error(array('message'=>tbpa_t('postcode_outside_climate_db','frontend')));
 
     $p=$db['profiles'][$profile_id];
     $t=(float)$p['temperature_mean']; $rain=(float)$p['precipitation'];
@@ -1762,8 +1872,8 @@ function tbpa_climate_lookup() {
 
     wp_send_json_success(array(
         'location'=>array(
-            'name'=>$p['region'],
-            'region'=>$p['region'],
+            'name'=>tbpa_climate_region_label($profile_id, $p['region'], 'frontend'),
+            'region'=>tbpa_climate_region_label($profile_id, $p['region'], 'frontend'),
             'country'=>$country,
             'latitude'=>null,
             'longitude'=>null,
@@ -1776,12 +1886,12 @@ function tbpa_climate_lookup() {
             'temperature_max'=>(float)$p['temperature_max'],
             'precipitation'=>(float)$p['precipitation'],
             'wind'=>(float)$p['wind'],
-            'data_source'=>'Lokale klimaatdatabase',
-            'data_period'=>'Regionaal klimaatprofiel',
+            'data_source'=>tbpa_t('local_climate_database','frontend'),
+            'data_period'=>tbpa_t('regional_climate_profile','frontend'),
             'weather_error'=>'',
             'profile_id'=>$profile_id
         ),
-        'privacy'=>array('postcode_stored'=>false,'purpose'=>'Klimaatbepaling')
+        'privacy'=>array('postcode_stored'=>false,'purpose'=>tbpa_t('climate_determination','frontend'))
     ));
 }
 
@@ -1908,10 +2018,17 @@ function tbpa_translate_frontend_html($html) {
 }
 
 function tbpa_shortcode($atts = array()) {
-    if (!defined('DONOTCACHEPAGE')) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WordPress cache-control constant.
-        define('DONOTCACHEPAGE', true); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WordPress cache-control constant.
-    }
-    if (!headers_sent()) nocache_headers();
+    tbpa_enqueue_assets();
+    // Public, cacheable shell. No nonces, account data, licence features,
+    // catalogue, or visitor-language cookie values are rendered here.
+    $language = tbpa_current_language('frontend', true);
+    return '<div class="tbpa-advisor-shell" data-tbpa-shell data-page-language="' . esc_attr($language)
+        . '" data-ajax-url="' . esc_url(admin_url('admin-ajax.php')) . '" aria-busy="true">'
+        . '<p class="tbpa-advisor-loading" role="status">FloraSelector…</p>'
+        . '<noscript>FloraSelector requires JavaScript.</noscript></div>';
+}
+function tbpa_render_advisor_html() {
+    // Only rendered by the private bootstrap endpoint, never in page cache.
     ob_start(); ?>
     <div class="tbpa-app" data-tbpa data-language="<?php echo esc_attr(tbpa_current_language('frontend')); ?>" data-license-plan="free" data-build="<?php echo esc_attr(defined('TBPA_BUILD') ? TBPA_BUILD : TBPA_VERSION); ?>">
       <div class="tbpa-language-selector" data-tbpa-language-selector><label for="tbpa-language-select"><strong><?php echo esc_html(tbpa_t('language_settings','frontend')); ?></strong></label><select id="tbpa-language-select"><option value=""><?php echo esc_html(tbpa_t('automatic','frontend')); ?></option><?php foreach (tbpa_supported_languages() as $tbpa_language_code => $tbpa_language_name): ?><option data-tbpa-localized="1" value="<?php echo esc_attr($tbpa_language_code); ?>"><?php echo esc_html($tbpa_language_name); ?></option><?php endforeach; ?></select><span class="tbpa-language-brand">FloraSelector</span></div>
@@ -1925,7 +2042,7 @@ function tbpa_shortcode($atts = array()) {
             <small>Deze keuze gebruiken we straks om de beschikbare planten en verkooplinks per land te bepalen.</small>
             <select name="country">
               <option value=""><?php echo esc_html(tbpa_t('select_country','frontend')); ?></option>
-              <?php foreach (array('NL','BE','DE','FR','LU','AT','CH','ES','PT','IT','GB','IE','DK','NO','SE','FI') as $tbpa_country_code): ?>
+              <?php foreach (tbpa_enabled_countries() as $tbpa_country_code): ?>
                 <option data-tbpa-localized="1" value="<?php echo esc_attr($tbpa_country_code); ?>"><?php echo esc_html(tbpa_country_label($tbpa_country_code,'frontend')); ?></option>
               <?php endforeach; ?>
             </select>
@@ -2113,31 +2230,48 @@ function tbpa_climate_country_file($country) {
 function tbpa_climate_country_option($country) {
     return 'tbpa_climate_postcodes_'.strtoupper($country);
 }
+function tbpa_climate_db_available($db) {
+    return is_array($db) && (!empty($db['records']) || !empty($db['prefix_rules']) || !empty($db['default_profile']));
+}
 function tbpa_climate_country_db($country) {
-    $country=strtoupper($country);
-    $db=get_option(tbpa_climate_country_option($country),null);
-    if(is_array($db) && !empty($db['records'])) return $db;
+    $country=strtoupper((string)$country);
+    if(!preg_match('/^[A-Z]{2}$/D',$country)) return array();
 
-    // Built-in standard database is authoritative on a fresh installation.
-    // The JSON files are packaged with FloraSelector so no manual import is required.
-    $bundled=TBPA_DIR.'data/standard/postcodes/'.$country.'.json';
-    if(file_exists($bundled)){
-        $db=json_decode(file_get_contents($bundled),true);
-        if(is_array($db) && !empty($db['records'])){
-            update_option(tbpa_climate_country_option($country),$db,false);
-            return $db;
-        }
+    // Preserve active add-on and previously imported data; the bundled data is
+    // always available without installing an add-on or importing a database.
+    if(function_exists('tbpa_addon_postcode_db')) {
+        $db=tbpa_addon_postcode_db($country);
+        if(tbpa_climate_db_available($db)) { $db['_tbpa_origin']='addon'; return $db; }
     }
+    $db=get_option(tbpa_climate_country_option($country),null);
+    if(tbpa_climate_db_available($db)) { $db['_tbpa_origin']='stored'; return $db; }
 
-    $file=tbpa_climate_country_file($country);
-    if(file_exists($file)){
-        $db=json_decode(file_get_contents($file),true);
-        if(is_array($db) && !empty($db['records'])){
-            update_option(tbpa_climate_country_option($country),$db,false);
-            return $db;
-        }
+    foreach(array('postcodes','europe-postcodes','standard/postcodes') as $dir) {
+        $path=TBPA_DIR.'data/'.$dir.'/'.$country.'.json';
+        if(!is_readable($path)) continue;
+        $db=json_decode((string)file_get_contents($path),true);
+        if(tbpa_climate_db_available($db)) { $db['_tbpa_origin']='core'; return $db; }
+    }
+    $legacy=tbpa_climate_country_file($country);
+    if($legacy && is_readable($legacy)){
+        $db=json_decode((string)file_get_contents($legacy),true);
+        if(tbpa_climate_db_available($db)){ $db['_tbpa_origin']='stored'; return $db; }
     }
     return array();
+}
+function tbpa_climate_db_source_label($db) {
+    if(!tbpa_climate_db_available($db)) return 'Niet beschikbaar';
+    $source=(string)($db['source']??'');
+    if(($db['_tbpa_origin']??'')==='core' && empty($db['records'])) return 'FloraSelector Core – regionale postcodekoppeling';
+    return $source!==''?$source:'Lokale postcodegegevens';
+}
+function tbpa_climate_db_mapping_label($db) {
+    $records=is_array($db['records']??null)?count($db['records']):0;
+    $rules=is_array($db['prefix_rules']??null)?count($db['prefix_rules']):0;
+    if($records) return number_format_i18n($records).' postcode-records';
+    if($rules) return number_format_i18n($rules).' regionale prefixregels';
+    if(!empty($db['default_profile'])) return 'Landprofiel (regionale benadering)';
+    return 'Niet beschikbaar';
 }
 function tbpa_climate_profile_from_record($country,$lat,$admin1,$admin2) {
     $lat=(float)$lat;
@@ -2231,30 +2365,35 @@ function tbpa_import_postcode_source($source_path,$country,$original_name='') {
 
 function tbpa_climate_import_page() {
     if(!current_user_can('manage_options')) return;
-    $bundled=array('NL'=>'NL.json','BE'=>'BE.json','DE'=>'DE.json','FR'=>'FR.json');
-    $labels=array('NL'=>'Nederland','BE'=>'België','DE'=>'Duitsland','FR'=>'Frankrijk');
+    $countries=tbpa_supported_countries();
+    usort($countries,static function($a,$b){return strnatcasecmp(tbpa_country_label($a,'admin'),tbpa_country_label($b,'admin'));});
     ?>
     <div class="wrap">
       <h1>Klimaat / postcodes</h1>
-      <p>De postcode- en klimaatdatabase is standaard onderdeel van FloraSelector. Er hoeft bij een nieuwe installatie niets te worden geïmporteerd.</p>
+      <p>FloraSelector Core bevat standaard postcode- en klimaatkoppelingen voor 16 Europese landen. De overige landen kunnen via add-ons worden toegevoegd.</p>
       <div style="background:#fff;border:1px solid #dcdcde;padding:18px;margin:15px 0;max-width:900px">
-        <h2 style="margin-top:0">Standaard postcodegegevens</h2>
-        <p>De volledige lokale postcodegegevens voor de vier ondersteunde landen zijn al in de plugin opgenomen en worden automatisch gebruikt.</p>
-        <table class="widefat striped"><thead><tr><th>Land</th><th>Status</th><th>Records</th></tr></thead><tbody>
-        <?php foreach($bundled as $cc=>$file):
+        <h2 style="margin-top:0">Actieve postcodegegevens</h2>
+        <?php if(!$countries): ?>
+          <p>Er zijn geen postcodegegevens beschikbaar.</p>
+        <?php else: ?>
+        <table class="widefat striped"><thead><tr><th>Land</th><th>Status</th><th>Records / regels</th><th>Bron</th></tr></thead><tbody>
+        <?php foreach($countries as $cc):
             $db=tbpa_climate_country_db($cc);
-            $count=is_array($db)&&!empty($db['records'])?count($db['records']):0;
-            $ok=$count>0;
+            $records=is_array($db)&&!empty($db['records'])&&is_array($db['records'])?count($db['records']):0;
+            $rules=is_array($db)&&!empty($db['prefix_rules'])&&is_array($db['prefix_rules'])?count($db['prefix_rules']):0;
+            $ok=$records>0 || $rules>0 || !empty($db['default_profile']);
+            $count=tbpa_climate_db_mapping_label($db);
+            $source=tbpa_climate_db_source_label($db);
         ?>
-          <tr><td><?php echo esc_html($labels[$cc]); ?></td><td><?php echo $ok ? '<span style="color:#008a20;font-weight:600">✓ Ingebouwd en actief</span>' : '<span style="color:#b32d2e;font-weight:600">✗ Ontbreekt</span>'; ?></td><td><?php echo esc_html(number_format_i18n($count)); ?></td></tr>
+          <tr><td><?php echo esc_html(tbpa_country_label($cc,'admin')); ?></td><td><?php echo $ok ? '<span style="color:#008a20;font-weight:600">✓ Beschikbaar</span>' : '<span style="color:#b32d2e;font-weight:600">✗ Ontbreekt</span>'; ?></td><td><?php echo esc_html($count); ?></td><td><?php echo esc_html($source); ?></td></tr>
         <?php endforeach; ?></tbody></table>
-        <p style="margin-bottom:0"><em>Bron: GeoNames Postal Code Data. GeoNames-attributie is vereist wanneer deze data wordt gebruikt.</em></p>
+        <?php endif; ?>
+        <p><em>Bron: GeoNames Postal Code Data. GeoNames-attributie is vereist wanneer deze data wordt gebruikt.</em></p>
       </div>
       <div style="background:#f6f7f7;border-left:4px solid #2271b1;padding:14px 16px;max-width:900px">
-        <strong>Geen import nodig</strong><br>
-        Deze gegevens zijn onderdeel van de FloraSelector-installatie. De frontend gebruikt de lokale postcodegegevens direct voor de klimaatbepaling.
+        <strong>Geen losse postcode-import nodig</strong><br>
+        Voor de 16 standaardlanden is geen add-on of import nodig. Nederland, België, Duitsland en Frankrijk gebruiken postcode-records; de overige standaardlanden gebruiken regionale prefixregels of een landprofiel.
       </div>
-      <p style="margin-top:18px">Een actuele kopie van de standaardbestanden is beschikbaar via <a href="https://floraselector.com/files" target="_blank" rel="noopener">floraselector.com/files</a>.</p>
     </div>
     <?php
 }
@@ -2451,105 +2590,80 @@ function tbpa_climate_manager_page() {
 
 function tbpa_climate_diagnostics_page() {
     if(!current_user_can('manage_options')) return;
-    $countries=array('NL','BE','DE','FR','LU','AT','CH','ES','PT','IT','GB','IE','DK','NO','SE','FI');
+    $countries=tbpa_supported_countries();
+    usort($countries,static function($a,$b){return strnatcasecmp(tbpa_country_label($a,'admin'),tbpa_country_label($b,'admin'));});
     $samples=array(
-        'NL'=>array('3011AA','9711'),
-        'BE'=>array('1000','9000'),
-        'DE'=>array('20095','80331'),
-        'FR'=>array('75001','13001')
+        'NL'=>array('3011AA','9711'),'BE'=>array('1000','9000'),'DE'=>array('20095','80331'),'FR'=>array('75001','13001'),
+        'LU'=>array('L-1234'),'AT'=>array('1010'),'CH'=>array('8001'),'ES'=>array('28001'),'PT'=>array('1000-001'),'IT'=>array('00100'),
+        'GB'=>array('SW1A 1AA'),'IE'=>array('D02 X285'),'DK'=>array('1050'),'NO'=>array('0150'),'SE'=>array('111 20'),'FI'=>array('00100')
     );
-    $rows=array(); $total=0;
+    $rows=array(); $total=0; $total_rules=0;
     foreach($countries as $c){
-        $file=tbpa_climate_country_file($c);
-        $count=0; $status='Ontbreekt'; $profiles=0;
-        // The WordPress database is authoritative; the JSON file is only a
-        // legacy/cache representation and may be replaced during plugin updates.
         $db=tbpa_climate_country_db($c);
-        if(is_array($db) && !empty($db['records']) && is_array($db['records'])){
-            $count=count($db['records']); $status='OK';
-            $profiles=count(array_unique(array_map(function($r){return is_array($r) ? ($r['profile_id']??'') : '';},$db['records'])));
-        } elseif(file_exists($file)) {
-            $status='Kan niet worden gelezen';
-        }
+        $count=is_array($db)&&!empty($db['records'])&&is_array($db['records'])?count($db['records']):0;
+        $rules=is_array($db)&&!empty($db['prefix_rules'])&&is_array($db['prefix_rules'])?count($db['prefix_rules']):0;
+        $has_default=is_array($db)&&!empty($db['default_profile']);
+        $defined=tbpa_climate_profiles_for_country($c);
+        $refs=tbpa_climate_country_referenced_profile_ids($c,$db);
+        $missing=array_values(array_filter($refs,function($id) use($defined){return !isset($defined[$id]);}));
+        $status=($count||$rules||$has_default) && $defined && !$missing ? 'OK' : (($count||$rules||$has_default)?'Klimaatprofiel ontbreekt':'Postcodekoppeling ontbreekt');
         $tests=array();
-        foreach($samples[$c] as $pc){
-            $clean=preg_replace('/[^A-Z0-9]/','',strtoupper($pc));
-            $found=false; $region='';
-            if(is_array($db) && isset($db['records'][$clean])){
-                $found=true; $region=$db['records'][$clean]['region']??($db['records'][$clean]['place']??'');
-            }
-            $tests[]=array('postcode'=>$pc,'found'=>$found,'region'=>$region);
+        foreach(isset($samples[$c])?$samples[$c]:array() as $pc){
+            $match=tbpa_postcode_match_db($c,$pc,$db);
+            $found=is_array($match)&&!empty($match['profile_id'])&&isset($defined[$match['profile_id']]);
+            $region=is_array($match)?($match['region']??($match['place']??'')):'';
+            $tests[]=array('postcode'=>$pc,'found'=>$found,'region'=>$region,'profile_id'=>is_array($match)?($match['profile_id']??''):'');
         }
-        $rows[$c]=array('count'=>$count,'status'=>$status,'profiles'=>$profiles,'tests'=>$tests);
-        $total += $count;
+        $rows[$c]=array('count'=>$count,'rules'=>$rules,'default'=>$has_default,'status'=>$status,'profiles'=>count($defined),'referenced'=>count($refs),'missing'=>$missing,'tests'=>$tests,'source'=>tbpa_climate_db_source_label($db),'mapping'=>tbpa_climate_db_mapping_label($db));
+        $total += $count; $total_rules += $rules;
     }
 
     $plants=tbpa_get_plants();
-    $required=array('temp_profile','winter_profile','heat_tolerance','rain_profile','water_need',
-                    'drought_tolerance','waterlogging_tolerance','wind_tolerance');
+    $required=array('temp_profile','winter_profile','heat_tolerance','rain_profile','water_need','drought_tolerance','waterlogging_tolerance','wind_tolerance');
     $complete=0; $incomplete=0;
     foreach($plants as $p){
         $ok=!empty($p['name']);
         foreach($required as $f){ if(!$ok || !isset($p[$f]) || trim((string)$p[$f])===''){ $ok=false; break; } }
         $ok ? $complete++ : $incomplete++;
     }
-
-    // Static check of the plugin package for external climate request code.
-    $external=array();
-    foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator(TBPA_DIR,FilesystemIterator::SKIP_DOTS)) as $f){
-        if(!$f->isFile() || strtolower($f->getExtension())!=='php') continue;
-        $txt=@file_get_contents($f->getPathname());
-        if($txt!==false && (stripos($txt,'wp_remote_')!==false || stripos($txt,'curl_exec')!==false || stripos($txt,'file_get_contents(\'http')!==false)){
-            $external[]=$f->getFilename();
-        }
-    }
     ?>
     <div class="wrap">
       <h1>🔎 Klimaat – technische controle</h1>
-      <p>Controle van de ingebouwde lokale postcodegegevens, klimaatprofielen, plantdata en externe klimaataanvragen.</p>
+      <p>Controle van standaard en toegevoegde postcodegegevens, regionale klimaatprofielen en plant-klimaatdata.</p>
 
       <div class="tbpa-admin-card" style="margin-top:18px">
-        <h2>Postcodebestanden</h2>
+        <h2>Landen, postcodes en klimaatprofielen</h2>
         <table class="widefat striped">
-          <thead><tr><th>Land</th><th>Status</th><th>Postcodes</th><th>Profielen</th><th>Testpostcodes</th></tr></thead>
+          <thead><tr><th>Land</th><th>Status</th><th>Postcodes / regels</th><th>Profielen</th><th>Testpostcodes</th><th>Bron</th></tr></thead>
           <tbody>
           <?php foreach($rows as $c=>$r): ?>
             <tr>
-              <td><strong><?php echo esc_html($c); ?></strong></td>
-              <td><?php echo $r['status']==='OK' ? '✓ OK' : '⚠ '.esc_html($r['status']); ?></td>
-              <td><?php echo esc_html(number_format_i18n($r['count'])); ?></td>
-              <td><?php echo esc_html(number_format_i18n($r['profiles'])); ?></td>
+              <td><strong><?php echo esc_html(tbpa_country_label($c,'admin')); ?></strong> <code><?php echo esc_html($c); ?></code></td>
+              <td><?php echo $r['status']==='OK' ? '<span style="color:#008a20;font-weight:600">✓ OK</span>' : '<span style="color:#b32d2e;font-weight:600">⚠ '.esc_html($r['status']).'</span>'; ?><?php if($r['missing']): ?><br><small>Ontbrekend: <?php echo esc_html(implode(', ',$r['missing'])); ?></small><?php endif; ?></td>
+              <td><?php echo esc_html($r['mapping']); ?></td>
+              <td><?php echo esc_html($r['profiles']); ?> gedefinieerd<br><small><?php echo esc_html($r['referenced']); ?> gebruikt</small></td>
               <td>
                 <?php foreach($r['tests'] as $t): ?>
-                  <div><?php echo $t['found']?'✓':'✗'; ?> <?php echo esc_html($t['postcode']); ?><?php echo $t['region']?' — '.esc_html($t['region']):''; ?></div>
+                  <div><?php echo $t['found']?'✓':'✗'; ?> <?php echo esc_html($t['postcode']); ?><?php echo $t['region']?' — '.esc_html($t['region']):''; ?><?php echo $t['profile_id']?' ['.esc_html($t['profile_id']).']':''; ?></div>
                 <?php endforeach; ?>
               </td>
+              <td><small><?php echo esc_html($r['source']); ?></small></td>
             </tr>
           <?php endforeach; ?>
           </tbody>
         </table>
-        <p><strong>Totaal beschikbare postcode-records:</strong> <?php echo esc_html(number_format_i18n($total)); ?></p>
+        <p><strong>Totaal:</strong> <?php echo esc_html(number_format_i18n($total)); ?> exacte postcode-records · <?php echo esc_html(number_format_i18n($total_rules)); ?> regionale prefixregels · <?php echo esc_html(count(tbpa_climate_profiles_registry())); ?> actieve klimaatprofielen.</p>
       </div>
 
       <div class="tbpa-admin-card" style="margin-top:18px">
         <h2>Plant-klimaatdata</h2>
-        <p><strong><?php echo esc_html($complete); ?></strong> compleet · <strong><?php echo esc_html($incomplete); ?></strong> onvolledig.</p>
+        <p><strong><?php echo esc_html($complete); ?></strong> compleet · <strong><?php echo esc_html($incomplete); ?></strong> onvolledig · <strong><?php echo esc_html(count($plants)); ?></strong> planten totaal.</p>
         <p><a class="button" href="<?php echo esc_url(admin_url('admin.php?page=tbpa-climate-manager')); ?>">Klimaatdata planten openen</a></p>
       </div>
 
       <div class="tbpa-admin-card" style="margin-top:18px">
-        <h2>Externe klimaataanvragen</h2>
-        <?php if(empty($external)): ?>
-          <p>✓ Geen externe klimaat-requestcode aangetroffen in de PHP-bestanden. De postcodecontrole gebruikt de lokale database.</p>
-        <?php else: ?>
-          <p>⚠ Mogelijke externe requestcode gevonden in: <?php echo esc_html(implode(', ',$external)); ?></p>
-        <?php endif; ?>
-      </div>
-
-      <div class="tbpa-admin-card" style="margin-top:18px">
-        <h2>Importveiligheid</h2>
-        <p>De standaard postcodegegevens zijn ingebouwd in de plugin en worden lokaal gebruikt. Handmatige import is niet nodig voor een nieuwe installatie.</p>
-        <p><strong>Backuplocatie:</strong> <code>data/postcodes/backups/</code></p>
+        <h2>Add-onarchitectuur</h2>
+        <p>FloraSelector Core bevat standaard postcode- en klimaatkoppelingen voor 16 Europese landen. De overige landen kunnen via add-ons worden toegevoegd.</p>
       </div>
     </div>
     <?php
@@ -5543,4 +5657,4 @@ function tbpa_floraselector_integrated_repository_page() {
 }
 
 
-/* Clear scheduled license validation when the plugin is deactivated. */
+

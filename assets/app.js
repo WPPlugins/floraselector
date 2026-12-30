@@ -184,7 +184,7 @@ function tbpaTranslateFrontend(root) {
 
 /* TBPA Engine Build: 1.3.86 — PDF includes selectable logo */
 /* TBPA Engine Build: 1.3.67 — climate layer enabled, climate not yet used for scoring */
-(function(){
+window.tbpaOnAdvisorReady(function(){
 "use strict";
 const app=document.querySelector("[data-tbpa]"); if(!app)return;
 const steps=[...app.querySelectorAll(".tbpa-step")], bar=app.querySelector(".tbpa-progress-bar");
@@ -225,19 +225,8 @@ function tbpaNormalizePlant(p){
 }
 function tbpaPlantImageUrl(p){const key=String(p&&(p._tbpaSourceName||p.name)||"").trim().toLowerCase();const isCustom=String(p&&p.source||"").toLowerCase()==="custom"||!!(p&&p.is_custom);const custom=(TBPA_DATA.customImages||{})[key];const customBase=String(TBPA_DATA.customImageBaseUrl||"");const file=String(p&&p.image_file||"").trim();if(isCustom){if(custom&&custom.url)return String(custom.url);if(file&&customBase)return customBase+encodeURIComponent(file);if(p&&p.image_url)return String(p.image_url);if(p&&p.image)return String(p.image);}const masters=(TBPA_DATA.approvedImages||{});const master=String(masters[key]||"").trim();if(master)return master;if(p&&p.image_url)return String(p.image_url);if(custom&&custom.url)return String(custom.url);return file?(String(TBPA_DATA.plantImagesBaseUrl||"")+file):String(p&&p.image||"");}
 function tbpaPlantImageHtml(p){const url=tbpaPlantImageUrl(p); const name=esc(p&&p.name||"Plant"); const key=String(p&&(p._tbpaSourceName||p.name)||"").trim().toLowerCase(); const c=(TBPA_DATA.customImages||{})[key]; const credit=c&&c.credit?`<div class="tbpa-image-credit">${esc(c.credit)}</div>`:""; return `<div class="tbpa-card-image-wrap"><img class="tbpa-plant-image" src="${esc(url)}" alt="${name}" loading="lazy" decoding="async" onerror="this.style.display='none';">${credit}</div>`;}
-// Prefer the server-provided catalogue; fall back to the bundled catalogue if
-// the localized payload is absent or invalid (e.g. a stale optimization cache).
-const loadPlants = (async function(){
-  const inline=TBPA_DATA && TBPA_DATA.plantsData;
-  if(Array.isArray(inline) && inline.some(p=>p && typeof p==='object' && p.name)) return inline;
-  const url=TBPA_DATA && TBPA_DATA.plantsUrl;
-  if(!url) throw new Error('Missing FloraSelector plant catalogue URL');
-  const response=await fetch(url,{credentials:'same-origin',cache:'no-store'});
-  if(!response.ok) throw new Error('Plant data HTTP '+response.status);
-  const data=await response.json();
-  if(!Array.isArray(data) || !data.some(p=>p && typeof p==='object' && p.name)) throw new Error('Empty or invalid plant catalogue');
-  return data;
-})();
+// Current Free catalogue, retrieved only when needed.
+const loadPlants = () => window.tbpaLoadAdvisorCatalogue();
 let tbpaPlantsReady=false, tbpaPlantsError=null;
 const tbpaColors={
   en:{blue:"Blue",yellow:"Yellow",mixed:"Mixed",green:"Green",orange:"Orange",purple:"Purple",red:"Red",pink:"Pink",white:"White",silver:"Silver"},
@@ -256,7 +245,11 @@ function tbpaColorLabel(color){
  const lang=String(TBPA_DATA.language||"en").toLowerCase().replace("-","_").split("_")[0];
  return (tbpaColors[lang]||tbpaColors.en)[normalized]||String(color||"");
 }
-const tbpaPlantsPromise=loadPlants.then(data=>{
+let tbpaPlantsPromise=null;
+function tbpaEnsureCatalogue(){
+ if(tbpaPlantsPromise && !tbpaPlantsError) return tbpaPlantsPromise;
+ tbpaPlantsError=null;
+ tbpaPlantsPromise=loadPlants().then(data=>{
   if(!Array.isArray(data))throw new Error("Invalid plant data");
   // A malformed individual translation must not disable all recommendations.
   plants=data.map((p,i)=>{
@@ -270,6 +263,10 @@ const tbpaPlantsPromise=loadPlants.then(data=>{
   if(sel)colors.forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=tbpaColorLabel(c);sel.appendChild(o)});
   tbpaPlantsReady=true;
 }).catch(e=>{tbpaPlantsError=e;console.error("FloraSelector: plant loading failed",e);});
+ return tbpaPlantsPromise;
+}
+window.tbpaEnsureCatalogue=async function(){ await tbpaEnsureCatalogue(); if(tbpaPlantsError) throw tbpaPlantsError; };
+
 function tbpaInsight(event,dimension,value){
   const cfg=TBPA_DATA.insights||{}; if(!cfg.enabled||!cfg.nonce) return;
   const body=new URLSearchParams({action:"tbpa_insights_track",nonce:cfg.nonce,event:String(event||"")});
@@ -279,7 +276,16 @@ function tbpaInsight(event,dimension,value){
 let tbpaInsightsStarted=false;
 function tbpaInsightStart(){if(tbpaInsightsStarted)return;tbpaInsightsStarted=true;tbpaInsight("selector_started");}
 function show(i){current=i;steps.forEach((s,n)=>s.classList.toggle("is-active",n===i));bar.style.width=((i+1)/steps.length*100)+"%";window.scrollTo({top:app.offsetTop-20,behavior:"smooth"})}
-app.querySelectorAll(".tbpa-next").forEach(b=>b.onclick=()=>{tbpaInsightStart();show(current+1)});
+app.querySelectorAll(".tbpa-next").forEach(b=>b.onclick=async ()=>{
+  tbpaInsightStart();
+  const pending=tbpaEnsureCatalogue();
+  if(current===0){show(1);return;}
+  // Give the catalogue time to populate the color choices before Step 3.
+  if(b.disabled)return;
+  b.disabled=true;b.setAttribute("aria-busy","true");
+  try {await pending; if(current===1)show(2);}
+  finally {b.disabled=false;b.removeAttribute("aria-busy");}
+});
 app.querySelectorAll(".tbpa-back").forEach(b=>b.onclick=()=>show(current-1));
 const tbpaResultsButton=app.querySelector(".tbpa-results");
 if(tbpaResultsButton){
@@ -292,7 +298,7 @@ if(tbpaResultsButton){
   if(!message){message=document.createElement("p");message.className="tbpa-results-error";message.setAttribute("role","alert");tbpaResultsButton.parentNode.appendChild(message);}
   message.textContent="";
   try{
-   await tbpaPlantsPromise;
+   await tbpaEnsureCatalogue();
    if(tbpaPlantsError)throw tbpaPlantsError;
    if(!tbpaPlantsReady)throw new Error("Plant data not ready");
    tbpaInsightStart();
@@ -1015,7 +1021,7 @@ function renderCombination(){
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
-})();
+});
 
 (function(){
   
@@ -1068,6 +1074,7 @@ function tbpaClimateLookup(){
 
     var data=new URLSearchParams();
     data.append('action','tbpa_climate_lookup');
+    data.append('tbpa_page_language',TBPA_DATA.pageLanguage||'en');
     data.append('nonce',TBPA_DATA.climateNonce);
     data.append('country',country.value);
     data.append('postcode',value);
@@ -1098,7 +1105,7 @@ function tbpaClimateLookup(){
   function escapeHtml(s){
     return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c];});
   }
-  document.addEventListener('DOMContentLoaded',function(){
+  window.tbpaOnAdvisorReady(function(){
     var app=document.querySelector('[data-tbpa]');
     if(!app) return;
     var country=app.querySelector('[name="country"]');
@@ -1115,7 +1122,7 @@ function tbpaClimateLookup(){
 })();
 
 
-document.addEventListener('DOMContentLoaded', function(){
+window.tbpaOnAdvisorReady(function(){
   const app=document.querySelector('[data-tbpa]');
   if(!app) return;
   tbpaTranslateFrontend(app);
@@ -1140,7 +1147,7 @@ function tbpaPlantDisplayTranslation(plant, index) {
 }
 
 
-document.addEventListener('DOMContentLoaded', function(){
+window.tbpaOnAdvisorReady(function(){
   const climateSelectors=['.tbpa-climate','.tbpa-climate-profile','.tbpa-climate-result','[data-climate]'];
   climateSelectors.forEach(function(sel){
     document.querySelectorAll(sel).forEach(function(el){ tbpaTranslateFrontend(el); });
@@ -1173,9 +1180,9 @@ function tbpaApplyStructuredResultLabels(){
   const count=app.querySelector(".tbpa-combination-selected-count");
   if(count && /^\s*0\b/.test(count.textContent||"")) count.textContent="0 "+tbpaR("selected","selected");
 }
-document.addEventListener("DOMContentLoaded",tbpaApplyStructuredResultLabels);
+window.tbpaOnAdvisorReady(tbpaApplyStructuredResultLabels);
 
-document.addEventListener('DOMContentLoaded', function(){
+window.tbpaOnAdvisorReady(function(){
   var select = document.getElementById('tbpa-language-select');
   if (!select) return;
   var match = document.cookie.match(/(?:^|;\s*)tbpa_frontend_lang=([^;]+)/);
@@ -1192,7 +1199,7 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 
 // Persistent frontend country choice. No country is assumed for new visitors.
-document.addEventListener('DOMContentLoaded', function(){
+window.tbpaOnAdvisorReady(function(){
   var app = document.querySelector('[data-tbpa]');
   if (!app) return;
   var select = app.querySelector('[name="country"]');

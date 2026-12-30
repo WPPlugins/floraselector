@@ -4,7 +4,7 @@ Tags: plants, garden, balcony, plant advisor, climate
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ FloraSelector helps visitors find plants that match their garden, balcony or pla
 The Free edition includes:
 
 * Climate-based plant recommendations
-* Postal-code climate support for 16 European countries
+* Postal-code climate support for 16 European countries (exact postcode records for NL, BE, DE and FR; regional prefix or country profiles for the remaining 12)
 * Standard FloraSelector plant database
 * Standard FloraSelector image repository
 * Plant safety information
@@ -96,6 +96,22 @@ No. The commercial editions are distributed separately and their premium impleme
 FloraSelector Free supports Unlimited custom plants and custom images.
 
 == Changelog ==
+
+= 2.1.11 =
+* Update the edition information in eight languages to reflect unlimited custom plants and images in all editions. Free functionality and postcode support are unchanged.
+
+= 2.1.10 =
+* Show all 16 bundled countries in climate/postcode administration and diagnostics; distinguish exact records, regional prefix rules and country profiles.
+* Sync local postcode lookup with the commercial edition, including Dutch postcode districts and optional country prefixes.
+* Preserve stored and legacy postcode data; update edition information in eight languages.
+
+= 2.1.9 =
+* Cache-compatible advisor shell, same-origin private AJAX bootstrap and on-demand public Free catalogue. The shared page contains no session nonces or plant data.
+* Frontend scripts load only when the advisor renders, with stylesheet preparation for literal shortcodes.
+* Request-local repository filename index and translation pattern/seed reuse. Optional bounded five-minute object-cache reuse for guest catalogue data, invalidated on relevant configuration and media changes.
+* Preserves the existing Free feature set, all stored plants and images, the plugin directory, main file, shortcode and eight languages. No commercial licensing or paid modules are included.
+* Purge existing page/CDN and optimization caches after update. The two advisor AJAX responses are private and must not be cached.
+
 
 = 2.1.0 =
 * Unified release numbering; functionality unchanged from 1.0.8.

@@ -17,15 +17,17 @@ function tbpa_ui_dictionary($section, $lang) {
     return isset($data[$section][$lang]) ? $data[$section][$lang] : ($data[$section]['en'] ?? array());
 }
 function tbpa_display_phrase_map($lang) {
+    static $cache = array();
+    if (isset($cache[$lang])) return $cache[$lang];
     $rows = tbpa_translation_data('display-i18n');
     $out = array();
     foreach ($rows as $source => $translations) {
         $out[$source] = isset($translations[$lang]) ? $translations[$lang] : $source;
     }
-    return $out;
+    return $cache[$lang] = $out;
 }
 /** One pass, Unicode word boundaries; never translate a fragment inside a name. */
-function tbpa_translate_display_piece($piece, $map) {
+function tbpa_translate_display_piece($piece, $map, $pattern_key = null) {
     if ($piece === '' || !$map) return $piece;
     $trimmed = trim($piece);
     if (array_key_exists($trimmed, $map)) {
@@ -33,7 +35,7 @@ function tbpa_translate_display_piece($piece, $map) {
         return substr_replace($piece, $map[$trimmed], $offset, strlen($trimmed));
     }
     static $patterns = array();
-    $key = md5(serialize($map));
+    $key = $pattern_key ?? md5(serialize($map));
     if (!isset($patterns[$key])) {
         $keys = array_keys($map);
         usort($keys, static function($a, $b) { return strlen($b) <=> strlen($a); });
@@ -69,6 +71,7 @@ function tbpa_translate_display_piece($piece, $map) {
 }
 /** Skip scripts, styles and editable source content. Translate only UI attributes. */
 function tbpa_translate_display_html($html, $map) {
+    $pattern_key = md5(serialize($map));
     $protected = array();
     $html = preg_replace_callback('~<(script|style|textarea|code|pre)\b[^>]*>[\s\S]*?</\1>|<span\b[^>]*data-tbpa-localized[^>]*>[\s\S]*?</span>~i', static function($m) use (&$protected) {
         $key = "\x1A" . count($protected) . "\x1A";
@@ -80,18 +83,18 @@ function tbpa_translate_display_html($html, $map) {
         if ($part === '') continue;
         if ($part[0] !== '<') {
             $decoded = html_entity_decode($part, ENT_QUOTES, 'UTF-8');
-            $translated = tbpa_translate_display_piece($decoded, $map);
+            $translated = tbpa_translate_display_piece($decoded, $map, $pattern_key);
             if ($translated !== $decoded) $part = htmlspecialchars($translated, ENT_NOQUOTES, 'UTF-8');
             continue;
         }
-        $part = preg_replace_callback('/\b(placeholder|aria-label|title|alt)=(["\'])(.*?)\2/is', static function($m) use ($map) {
+        $part = preg_replace_callback('/\b(placeholder|aria-label|title|alt)=(["\'])(.*?)\2/is', static function($m) use ($map, $pattern_key) {
             $text = html_entity_decode($m[3], ENT_QUOTES, 'UTF-8');
-            $text = tbpa_translate_display_piece($text, $map);
+            $text = tbpa_translate_display_piece($text, $map, $pattern_key);
             return $m[1] . '=' . $m[2] . htmlspecialchars($text, ENT_QUOTES, 'UTF-8') . $m[2];
         }, $part);
         if (preg_match('/^<input\b/i', $part) && preg_match('/\btype=["\'](?:submit|button)["\']/i', $part)) {
-            $part = preg_replace_callback('/\bvalue=(["\'])(.*?)\1/is', static function($m) use ($map) {
-                return 'value=' . $m[1] . htmlspecialchars(tbpa_translate_display_piece(html_entity_decode($m[2], ENT_QUOTES, 'UTF-8'), $map), ENT_QUOTES, 'UTF-8') . $m[1];
+            $part = preg_replace_callback('/\bvalue=(["\'])(.*?)\1/is', static function($m) use ($map, $pattern_key) {
+                return 'value=' . $m[1] . htmlspecialchars(tbpa_translate_display_piece(html_entity_decode($m[2], ENT_QUOTES, 'UTF-8'), $map, $pattern_key), ENT_QUOTES, 'UTF-8') . $m[1];
             }, $part);
         }
     }

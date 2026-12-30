@@ -340,3 +340,7 @@ grid-template-columns:minmax(160px,2fr) minmax(120px,1.2fr) 70px 70px;
 .tbpa-image-lightbox-close{position:fixed;top:18px;right:22px;width:44px;height:44px;padding:0;border:0;border-radius:50%;font-size:32px;line-height:40px;background:#fff;color:#222;cursor:pointer;z-index:1}
 body.tbpa-image-lightbox-open{overflow:hidden}
 @media(max-width:600px){.tbpa-top20-thumb{flex-basis:58px;width:58px;height:48px}.tbpa-image-lightbox{padding:18px}.tbpa-image-lightbox-close{top:10px;right:10px}}
+
+.tbpa-advisor-shell[aria-busy="true"] { min-height: 280px; display: grid; place-items: center; }
+.tbpa-advisor-loading { color: #52645a; font-size: 1rem; text-align: center; }
+.tbpa-advisor-shell[aria-busy="false"] > button { cursor: pointer; }

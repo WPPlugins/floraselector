@@ -11178,5 +11178,135 @@
     "nb": "mislyktes:",
     "da": "mislykkedes:",
     "es": "ha fallado:"
+  },
+  "✓ Beschikbaar": {
+    "nl": "✓ Beschikbaar",
+    "en": "✓ Available",
+    "fr": "✓ Disponible",
+    "de": "✓ Verfügbar",
+    "sv": "✓ Tillgänglig",
+    "nb": "✓ Tilgjengelig",
+    "da": "✓ Tilgængelig",
+    "es": "✓ Disponible"
+  },
+  "Niet beschikbaar": {
+    "nl": "Niet beschikbaar",
+    "en": "Not available",
+    "fr": "Non disponible",
+    "de": "Nicht verfügbar",
+    "sv": "Inte tillgänglig",
+    "nb": "Ikke tilgjengelig",
+    "da": "Ikke tilgængelig",
+    "es": "No disponible"
+  },
+  "postcode-records": {
+    "nl": "postcode-records",
+    "en": "postal code records",
+    "fr": "codes postaux",
+    "de": "Postleitzahldatensätze",
+    "sv": "postnummerposter",
+    "nb": "postnummerposter",
+    "da": "postnummerposter",
+    "es": "registros de códigos postales"
+  },
+  "Landprofiel (regionale benadering)": {
+    "nl": "Landprofiel (regionale benadering)",
+    "en": "Country profile (regional approximation)",
+    "fr": "Profil national (approximation régionale)",
+    "de": "Länderprofil (regionale Annäherung)",
+    "sv": "Landsprofil (regional uppskattning)",
+    "nb": "Landsprofil (regional tilnærming)",
+    "da": "Landeprofil (regional tilnærmelse)",
+    "es": "Perfil nacional (aproximación regional)"
+  },
+  "FloraSelector Core – regionale postcodekoppeling": {
+    "nl": "FloraSelector Core – regionale postcodekoppeling",
+    "en": "FloraSelector Core – regional postal code mapping",
+    "fr": "FloraSelector Core – correspondance régionale des codes postaux",
+    "de": "FloraSelector Core – regionale Postleitzahlzuordnung",
+    "sv": "FloraSelector Core – regional postnummerkoppling",
+    "nb": "FloraSelector Core – regional postnummerkobling",
+    "da": "FloraSelector Core – regional postnummerkobling",
+    "es": "FloraSelector Core – asignación regional de códigos postales"
+  },
+  "Lokale postcodegegevens": {
+    "nl": "Lokale postcodegegevens",
+    "en": "Local postal code data",
+    "fr": "Données locales de codes postaux",
+    "de": "Lokale Postleitzahldaten",
+    "sv": "Lokala postnummerdata",
+    "nb": "Lokale postnummerdata",
+    "da": "Lokale postnummerdata",
+    "es": "Datos locales de códigos postales"
+  },
+  "FloraSelector Core bevat standaard postcode- en klimaatkoppelingen voor 16 Europese landen. De overige landen kunnen via add-ons worden toegevoegd.": {
+    "nl": "FloraSelector Core bevat standaard postcode- en klimaatkoppelingen voor 16 Europese landen. De overige landen kunnen via add-ons worden toegevoegd.",
+    "en": "FloraSelector Core includes postal code and climate mappings for 16 European countries. Other countries can be added via add-ons.",
+    "fr": "FloraSelector Core inclut les correspondances postales et climatiques de 16 pays européens. Les autres pays peuvent être ajoutés via des extensions.",
+    "de": "FloraSelector Core enthält standardmäßig Postleitzahl- und Klimazuordnungen für 16 europäische Länder. Weitere Länder können per Add-on ergänzt werden.",
+    "sv": "FloraSelector Core innehåller postnummer- och klimatkopplingar för 16 europeiska länder. Övriga länder kan läggas till via tillägg.",
+    "nb": "FloraSelector Core inkluderer postnummer- og klimakoblinger for 16 europeiske land. Andre land kan legges til via tillegg.",
+    "da": "FloraSelector Core indeholder postnummer- og klimakoblinger for 16 europæiske lande. Andre lande kan tilføjes via tilføjelser.",
+    "es": "FloraSelector Core incluye asociaciones postales y climáticas para 16 países europeos. Se pueden añadir otros países mediante complementos."
+  },
+  "Voor de 16 standaardlanden is geen add-on of import nodig. Nederland, België, Duitsland en Frankrijk gebruiken postcode-records; de overige standaardlanden gebruiken regionale prefixregels of een landprofiel.": {
+    "nl": "Voor de 16 standaardlanden is geen add-on of import nodig. Nederland, België, Duitsland en Frankrijk gebruiken postcode-records; de overige standaardlanden gebruiken regionale prefixregels of een landprofiel.",
+    "en": "No add-on or import is needed for the 16 standard countries. The Netherlands, Belgium, Germany and France use postal code records; the other standard countries use regional prefix rules or a country profile.",
+    "fr": "Aucune extension ni importation n’est nécessaire pour les 16 pays standard. Les Pays-Bas, la Belgique, l’Allemagne et la France utilisent des codes postaux enregistrés ; les autres utilisent des règles de préfixe ou un profil national.",
+    "de": "Für die 16 Standardländer sind weder Add-on noch Import nötig. Die Niederlande, Belgien, Deutschland und Frankreich verwenden Postleitzahldatensätze; die übrigen nutzen regionale Präfixregeln oder ein Länderprofil.",
+    "sv": "Inget tillägg eller import behövs för de 16 standardländerna. Nederländerna, Belgien, Tyskland och Frankrike använder postnummerposter; övriga använder regionala prefixregler eller landsprofil.",
+    "nb": "Ingen tillegg eller import er nødvendig for de 16 standardlandene. Nederland, Belgia, Tyskland og Frankrike bruker postnummerposter; øvrige bruker regionale prefiksregler eller landsprofil.",
+    "da": "Ingen tilføjelse eller import er nødvendig for de 16 standardlande. Nederlandene, Belgien, Tyskland og Frankrig bruger postnummerposter; øvrige bruger regionale præfiksregler eller landeprofil.",
+    "es": "No se necesita complemento ni importación para los 16 países estándar. Países Bajos, Bélgica, Alemania y Francia usan registros postales; los demás usan reglas regionales de prefijo o un perfil nacional."
+  },
+  "Controle van standaard en toegevoegde postcodegegevens, regionale klimaatprofielen en plant-klimaatdata.": {
+    "nl": "Controle van standaard en toegevoegde postcodegegevens, regionale klimaatprofielen en plant-klimaatdata.",
+    "en": "Check built-in and added postal code data, regional climate profiles and plant climate data.",
+    "fr": "Vérification des codes postaux intégrés et ajoutés, profils climatiques régionaux et données climatiques des plantes.",
+    "de": "Prüfung integrierter und ergänzter Postleitzahldaten, regionaler Klimaprofile und Pflanzenklimadaten.",
+    "sv": "Kontroll av inbyggda och tillagda postnummerdata, regionala klimatprofiler och växtklimatdata.",
+    "nb": "Kontroll av innebygde og tillagte postnummerdata, regionale klimaprofiler og planteklimadata.",
+    "da": "Kontrol af indbyggede og tilføjede postnummerdata, regionale klimaprofiler og planteklimadata.",
+    "es": "Comprueba datos postales integrados y añadidos, perfiles climáticos regionales y datos climáticos de plantas."
+  },
+  "Er zijn geen postcodegegevens beschikbaar.": {
+    "nl": "Er zijn geen postcodegegevens beschikbaar.",
+    "en": "No postal code data is available.",
+    "fr": "Aucune donnée de code postal disponible.",
+    "de": "Keine Postleitzahldaten verfügbar.",
+    "sv": "Inga postnummerdata tillgängliga.",
+    "nb": "Ingen postnummerdata tilgjengelig.",
+    "da": "Ingen postnummerdata tilgængelige.",
+    "es": "No hay datos de códigos postales disponibles."
+  },
+  "Ontbrekend:": {
+    "nl": "Ontbrekend:",
+    "en": "Missing:",
+    "fr": "Manquant :",
+    "de": "Fehlend:",
+    "sv": "Saknas:",
+    "nb": "Mangler:",
+    "da": "Mangler:",
+    "es": "Falta:"
+  },
+  "Klimaatprofiel ontbreekt": {
+    "nl": "Klimaatprofiel ontbreekt",
+    "en": "Climate profile missing",
+    "fr": "Profil climatique manquant",
+    "de": "Klimaprofil fehlt",
+    "sv": "Klimatprofil saknas",
+    "nb": "Klimaprofil mangler",
+    "da": "Klimaprofil mangler",
+    "es": "Falta perfil climático"
+  },
+  "Postcodekoppeling ontbreekt": {
+    "nl": "Postcodekoppeling ontbreekt",
+    "en": "Postal code mapping missing",
+    "fr": "Correspondance postale manquante",
+    "de": "Postleitzahlzuordnung fehlt",
+    "sv": "Postnummerkoppling saknas",
+    "nb": "Postnummerkobling mangler",
+    "da": "Postnummerkobling mangler",
+    "es": "Falta asignación postal"
   }
 }

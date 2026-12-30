@@ -1,6 +1,6 @@
-# FloraSelector 2.1.0 — Final
+# FloraSelector Free 2.1.11
 
-Tested up to: 7.2 (developer practical testing).
+WordPress compatibility metadata is preserved from the previous release. Run the new cache and frontend regression checks on a staging site before publishing.
 
 See readme.txt for current release notes.
 
